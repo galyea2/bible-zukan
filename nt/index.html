@@ -49,7 +49,7 @@ main{margin-left:var(--nav)}
 .kvlogo .vol::before,.kvlogo .vol::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .kvlogo .vol b{color:var(--gold);font-weight:500}
 .kvc{position:absolute;z-index:4;transform:translateX(-50%)}
-.kvc img{width:100%;filter:drop-shadow(0 18px 22px rgba(0,15,22,.55))}
+.kvc img{width:auto;max-width:none;filter:drop-shadow(0 18px 22px rgba(0,15,22,.55))}
 .kvc .fl{animation:float 6s ease-in-out infinite}
 .kvc .tag{position:absolute;right:-18%;top:12%}
 .scroll{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:7;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -110,20 +110,18 @@ section{position:relative}
 .era.has-bg .eimg{display:block}
 .era .eimg>img{width:100%;height:100%;object-fit:cover}
 .stage{position:absolute;left:4%;right:4%;bottom:9%;height:46%;display:flex;justify-content:center;align-items:flex-end;gap:2%}
-.stage .pc{width:25%;margin:0!important}
-.stage .pc .fig{height:auto}
-.stage .pc .fig img{max-height:none;width:100%;height:auto}
+.era .eimg{container-type:inline-size}
+.stage .pc{min-width:0;margin:0!important}
+.stage .pc .fig img{width:auto;height:var(--sh)!important}
 .stage .pc .bub{right:-10%;bottom:-4%;width:86px;height:86px}
 .era.has-bg .side{display:none}
 .era.has-bg::before{content:"";position:absolute;left:-5%;right:-5%;top:-3vw;height:14vw;background:var(--frontimg) center/100% auto no-repeat;opacity:.85;filter:blur(.5px);pointer-events:none;z-index:1}
 .era .lead{max-width:600px;margin:22px auto 0;font-size:15px;line-height:2.2;text-align:center;padding:0 24px}
 .era .chap{display:block;font-size:22px;color:var(--gold);margin-bottom:6px}
-.grid{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 26px;max-width:1100px;margin:60px auto 0;padding:0 20px}
-.pc{position:relative;width:180px;display:block}
-.pc:nth-child(3n+2){margin-top:56px}
-.pc:nth-child(3n){margin-top:22px}
-.pc .fig{height:250px;display:flex;align-items:flex-end;justify-content:center}
-.pc .fig img{max-height:100%;width:auto;filter:drop-shadow(0 14px 16px rgba(0,15,22,.5));transition:.4s}
+.grid{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:40px 30px;max-width:1100px;margin:60px auto 0;padding:0 20px}
+.pc{position:relative;min-width:120px;display:block}
+.pc .fig{display:flex;align-items:flex-end;justify-content:center}
+.pc .fig img{max-width:none;width:auto;filter:drop-shadow(0 14px 16px rgba(0,15,22,.5));transition:.4s}
 .pc:hover .fig img{transform:translateY(-6px) scale(1.03);filter:drop-shadow(0 20px 20px rgba(0,15,22,.55)) brightness(1.06)}
 .pc .fl{animation:float 6s ease-in-out infinite}
 .pc .bub{position:absolute;right:-24px;bottom:-18px;width:100px;height:100px}
@@ -138,13 +136,14 @@ section{position:relative}
 .vn:hover .md{box-shadow:0 0 0 5px rgba(216,196,138,.4);transform:translateY(-4px)}
 .vn .sc{display:block;font-size:14px;color:var(--gold)}
 /* pickup */
+var PKS=matchMedia('(max-width:960px)').matches?0.9:1.32;
 #pickup{padding:120px 20px}
 .pks{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1080px;margin:0 auto}
 .pk{position:relative;padding:18px 18px 22px;text-align:center;background:linear-gradient(180deg,rgba(232,246,243,.1),rgba(232,246,243,.03));border:1px solid rgba(232,246,243,.45);border-radius:140px 140px 10px 10px;transition:.4s}
 .pk::before{content:"";position:absolute;inset:7px;border:1px solid rgba(232,246,243,.22);border-radius:132px 132px 6px 6px;pointer-events:none}
 .pk:hover{transform:translateY(-6px);border-color:var(--gold)}
-.pk .fig{height:260px;display:flex;align-items:flex-end;justify-content:center}
-.pk .fig img{max-height:100%;width:auto}
+.pk .fig{height:270px;display:flex;align-items:flex-end;justify-content:center}
+.pk .fig img{width:auto;max-width:none}
 .pk .sc{display:block;font-size:22px;color:var(--gold);margin-top:10px}
 .pk h3{font-size:20px;letter-spacing:.2em}
 .pk p{font-size:13px;line-height:1.9;margin-top:6px;opacity:.9}
@@ -250,17 +249,15 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
  .scroll{display:none}
  #kv.has-front .front{bottom:-7%;left:-12%;right:-12%}
  .kvc.k-out{display:none}
- .pc{width:44%;max-width:180px}
- .pc:nth-child(3n+2),.pc:nth-child(3n){margin-top:0}
- .pc:nth-child(2n){margin-top:40px}
- .pc .fig{height:210px}
+ .pc{min-width:0;max-width:48%}
+ .grid{gap:34px 14px}
  .pc .bub{right:-8px;width:88px;height:88px}
  .pc .bub .e{font-size:10px}.pc .bub .j{font-size:11px}
  .vine{grid-template-columns:repeat(4,1fr);row-gap:24px}
  .vine::before{display:none}
  .pks{grid-template-columns:1fr 1fr;gap:16px}
  .pk{border-radius:100px 100px 8px 8px;padding:14px 10px 18px}.pk::before{border-radius:94px 94px 5px 5px}
- .pk .fig{height:190px}
+ .pk .fig{height:185px}
  .frame{padding:56px 22px}
  .has-frame .frame{border-width:84px 44px 76px 44px;padding:0 10px 6px}
  #story .lamb{width:130px;left:-10px;bottom:-26px}
@@ -358,35 +355,38 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 <div id="pm" role="dialog" aria-modal="true"><div class="box"><button class="x" aria-label="閉じる">×</button><div class="fig"><img alt=""></div><div class="tx"></div></div></div>
 <div id="notice"><div class="box"><span class="sc">Welcome</span>この図鑑の文章や絵は、有志が手づくりしたものです。<br>聖書についてくわしく知りたいときは、聖書そのものや、教会など聖書にくわしい方にもぜひ聞いてみてください。<br><button>はじめる</button></div></div>
 
-<script src="data.js?v=6"></script>
+<script src="data.js?v=7"></script>
 <script src="detail.js?v=1"></script>
 <script>
 (function(){
 var E=NT_ERAS,P=NT_PEOPLE,ROMAN=['I','II','III','IV','V','VI','VII'];
 var byId={};P.forEach(function(p){byId[p.id]=p});
 function img(id,s){return 'img/c_'+id+(s?'_s':'')+'.webp'}
+/* 全員同じ倍率：画像の高さ = 倍率 × 実寸 ÷ (足の位置 − 頭の位置) */
+function hgt(id,k,u){var z=(window.NT_SIZE||{})[id]||[165,0];return (k*z[0]/(0.985-z[1])).toFixed(2)+u}
 function bub(p){return '<span class="bub'+(p.n.length>6?' lg':'')+'"><span class="e">'+p.en+'</span><span class="j">'+p.n+'</span><span class="ar">↗</span></span>'}
 
 /* KV characters */
-var KV=[['magi',9,20,13,'k-out'],['mary',23,11,11.5,''],['peter',36,8,16,''],['jesus',50,7,19,''],['paul',64,8,16,''],['zacchaeus',77,11,14,''],['shepherds',91,20,13,'k-out']];
+var KV=[['magi',8,20,13,'k-out'],['mary',22,11,11.5,''],['peter',36,8,16,''],['jesus',50,7,19,''],['paul',64,8,16,''],['zacchaeus',77,11,14,''],['shepherds',91,20,13,'k-out']];
 var kvh='';
 KV.forEach(function(k,i){
  var mob=matchMedia('(max-width:960px)').matches;
  var w=mob?(k[3]*2.5):k[3];
  var left=mob?({mary:17,peter:38,jesus:60,paul:82}[k[0]]||k[1]):k[1];
  if(mob&&k[0]==='zacchaeus')return;
- kvh+='<a class="kvc '+k[4]+'" href="#p/'+k[0]+'" style="left:'+left+'%;bottom:'+(mob?({jesus:5,mary:9,peter:4,paul:6}[k[0]]):k[2])+'%;width:'+(mob?'min('+w+'vw,'+(k[3]*1.55)+'vh)':w+'vw')+';max-width:'+(k[0]==='jesus'?300:240)+'px"><div class="fl" style="animation-delay:-'+(i*0.9)+'s"><img src="'+img(k[0])+'" alt="'+byId[k[0]].n+'"></div></a>';
+ kvh+='<a class="kvc '+k[4]+'" href="#p/'+k[0]+'" style="left:'+left+'%;bottom:'+(mob?6:8)+'%"><div class="fl" style="animation-delay:-'+(i*0.9)+'s"><img style="height:'+hgt(k[0],mob?0.205:0.27,'vh')+'" src="'+img(k[0])+'" alt="'+byId[k[0]].n+'"></div></a>';
 });
 document.getElementById('kvchars').innerHTML=kvh;
 
 /* eras */
+var GS=matchMedia('(max-width:960px)').matches?1.02:1.3;
 var ph='';
 E.forEach(function(e,i){
  var ps=P.filter(function(p){return p.era===i});
  ph+='<section class="era" id="'+e.id+'"><div class="side l" data-px=".08"></div><div class="side r" data-px=".08"></div>'+
  '<div class="head rv"><span class="chap sc">Chapter '+ROMAN[i]+'</span><span class="sc">'+e.en+'</span><div style="margin-top:14px"><span class="ribbon">'+e.ja+'</span></div></div>'+
  '<p class="lead rv">'+e.txt+'</p><div class="eimg rv"><img data-src="img/bg2_'+e.id+'.webp" alt=""><div class="stage"></div></div><div class="grid">'+
- ps.map(function(p,j){return '<a class="pc rv" href="#p/'+p.id+'" style="transition-delay:'+(j%4*0.08)+'s"><div class="fig fl" style="animation-delay:-'+(j*0.7%6)+'s"><img loading="lazy" src="'+img(p.id,1)+'" alt="'+p.n+'"></div>'+bub(p)+'</a>'}).join('')+
+ ps.map(function(p,j){return '<a class="pc rv" data-id="'+p.id+'" href="#p/'+p.id+'" style="transition-delay:'+(j%4*0.08)+'s"><div class="fig fl" style="animation-delay:-'+(j*0.7%6)+'s"><img loading="lazy" style="height:'+hgt(p.id,GS,'px')+'" src="'+img(p.id,1)+'" alt="'+p.n+'"></div>'+bub(p)+'</a>'}).join('')+
  '</div></section>';
 });
 document.getElementById('people').innerHTML=ph;
@@ -396,8 +396,9 @@ var lead=['mary','johnb','peter','zacchaeus','simonc','stephen','paul'];
 document.getElementById('vine').innerHTML=E.map(function(e,i){return '<a class="vn" href="#'+e.id+'"><span class="md"><img src="'+img(lead[i],1)+'" alt=""></span><span class="sc">'+ROMAN[i]+'</span>'+e.ja+'</a>'}).join('');
 
 /* pickup */
+var PKS=matchMedia('(max-width:960px)').matches?0.9:1.32;
 var PK=[['peter','つまずいても、なんどでも立ち上がった漁師。弟子たちのリーダーの物語。'],['paul','イエス様に出会って、迫害する人から伝える人へ。海をこえた旅の物語。'],['zacchaeus','木の上から見ていた取税人の家に、イエス様がやってきた日の物語。'],['mary','「お言葉どおり、この身になりますように」。救い主の母の物語。']];
-document.getElementById('pks').innerHTML=PK.map(function(k){var p=byId[k[0]];return '<a class="pk rv" href="#p/'+p.id+'"><div class="fig"><img loading="lazy" src="'+img(p.id,1)+'" alt=""></div><span class="sc">'+p.en+'</span><h3>'+p.n+'</h3><p>'+k[1]+'</p><span class="soon">'+((window.NT_DETAIL||{})[p.id]?'くわしく読む ↗':'準備中')+'</span></a>'}).join('');
+document.getElementById('pks').innerHTML=PK.map(function(k){var p=byId[k[0]];return '<a class="pk rv" href="#p/'+p.id+'"><div class="fig"><img loading="lazy" style="height:'+hgt(p.id,PKS,'px')+'" src="'+img(p.id,1)+'" alt=""></div><span class="sc">'+p.en+'</span><h3>'+p.n+'</h3><p>'+k[1]+'</p><span class="soon">'+((window.NT_DETAIL||{})[p.id]?'くわしく読む ↗':'準備中')+'</span></a>'}).join('');
 
 /* person modal via hash */
 var pm=document.getElementById('pm'),last=null;
@@ -466,7 +467,7 @@ tryImg('img/ribbon.webp',function(s){document.body.style.setProperty('--ribbonim
 function dove(){return '<div class="rig dove"><div class="dove-fly" style="position:absolute;inset:0"><img class="w2" src="img/parts/dove3.webp" alt=""><img class="bd" src="img/parts/dove1.webp" alt=""><img class="w1" src="img/parts/dove2.webp" alt=""></div></div>'}
 if(HAS.indexOf('parts')>=0){document.getElementById('kv').insertAdjacentHTML('beforeend',dove());var hw=document.querySelector('#story .house-wrap');hw.insertAdjacentHTML('beforeend','<div class="rig lamb"><img class="tl" src="img/parts/lamb3.webp" alt=""><img class="bd" src="img/parts/lamb1.webp" alt=""><img class="hd" src="img/parts/lamb2.webp" alt=""></div>'+dove())}
 tryImg('img/frame.webp',function(s){document.body.style.setProperty('--frameimg','url('+s+')');document.body.classList.add('has-frame')});
-document.querySelectorAll('.eimg>img').forEach(function(im){tryImg(im.getAttribute('data-src'),function(s){im.src=s;var era=im.closest('.era');era.classList.add('has-bg');var st=era.querySelector('.stage'),pcs=era.querySelectorAll('.grid .pc'),n=Math.min(3,pcs.length);for(var i=0;i<n;i++){var pc=pcs[i];pc.classList.remove('rv');pc.querySelector('img').src=pc.querySelector('img').src.replace('_s.webp','.webp');st.appendChild(pc)}})});
+document.querySelectorAll('.eimg>img').forEach(function(im){tryImg(im.getAttribute('data-src'),function(s){im.src=s;var era=im.closest('.era');era.classList.add('has-bg');var st=era.querySelector('.stage'),pcs=era.querySelectorAll('.grid .pc'),n=Math.min(3,pcs.length);for(var i=0;i<n;i++){var pc=pcs[i];pc.classList.remove('rv');var im2=pc.querySelector('img');im2.src=im2.src.replace('_s.webp','.webp');im2.style.setProperty('--sh',hgt(pc.getAttribute('data-id'),0.205,'cqw'));st.appendChild(pc)}})});
 tryImg('img/footer.webp',function(s){document.body.classList.add('has-footer')});
 })();
 </script>

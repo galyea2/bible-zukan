@@ -69,3 +69,15 @@ window.NT_PEOPLE=[
 
 // ChatGPTで作った背景素材を img/ に入れたら、ここにファイル名を追加
 window.NT_ASSETS=['kv_pc.webp','kv_sp.webp','kv_front2.webp','story_house.webp','ribbon.webp','footer.webp','bg2_e1.webp','bg2_e2.webp','bg2_e3.webp','bg2_e4.webp','bg2_e5.webp','bg2_e6.webp','bg2_e7.webp','frame.webp','parts'];
+
+// 実寸（cm、頭のてっぺん〈帽子・冠をふくむ〉まで。座る・かがむ人はその姿勢の高さ）と、
+// 画像の中で頭のてっぺんがある位置（上から何割か）。全員を同じ倍率で表示するために使う。
+window.NT_SIZE={
+ mary:[154,0],josephnt:[168,0],zechariahnt:[160,.02],elizabeth:[150,0],shepherds:[150,.02],magi:[178,.02],simeon:[155,0],anna:[138,.11],herodg:[172,0],
+ johnb:[170,.04],jesus:[168,0],
+ peter:[172,0],andrew:[166,0],jamesz:[170,.03],johna:[160,0],philip:[165,0],bartholomew:[165,.04],matthew:[163,0],thomas:[166,0],jamesa:[162,0],thaddaeus:[164,.04],simonz:[168,.03],judas:[165,0],
+ zacchaeus:[145,.26],nicodemus:[165,0],samaritan:[155,.03],martha:[155,0],maryb:[153,0],lazarus:[165,.04],marym:[156,0],jairus:[166,0],bartimaeus:[163,.10],centurion:[174,.10],
+ caiaphas:[182,0],pilate:[170,0],herodantipas:[130,.03],barabbas:[170,0],simonc:[160,.08],josepha:[166,0],
+ stephen:[167,.08],philipe:[165,0],barnabas:[168,0],cornelius:[172,0],tabitha:[152,0],gamaliel:[160,0],matthias:[165,0],
+ paul:[158,0],silas:[166,.06],timothy:[165,0],lydia:[157,0],priscilla:[165,0],apollos:[168,.05],luke:[165,0],titus:[165,.06],philemon:[165,0],jamesb:[165,0]
+};
