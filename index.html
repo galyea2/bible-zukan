@@ -844,7 +844,7 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
 <a class="pagetop" href="#" id="ptop">▲<br>PAGE<br>TOP</a>
 <div class="menu" id="menu"><div class="in tex"><button class="x" id="close" aria-label="とじる">✕</button><h2>もくじ</h2><ul id="toc"></ul></div></div>
 <main id="view"></main>
-<footer><div class="wrap">聖書のことばは『口語訳聖書』（日本聖書協会、1955年）より。人物の絵と背景は、AIを使って描いたイメージです。聖書の時代の人々の写真や肖像画は残っていないため、聖書の記事と当時の暮らしをもとに想像して描きました。地図の位置はおおよそです。</div></footer>
+<footer><div class="wrap">※人物の絵は、AIを使って描いたイメージです。聖書の時代の人の写真や肖像画は残っていないので、聖書の記事と当時の暮らしをもとに想像して描きました。地図の位置はおおよそです。</div></footer>
 
 <script src="data.js"></script><script src="links.js"></script><script src="noah.js"></script><script src="abraham.js"></script><script src="isaac.js"></script>
 <script>
@@ -1016,7 +1016,7 @@ function cover(){
     </div></div>
     <div class="side"><a class="mbtn" href="#era-0">時代でめぐる <b>➜</b></a><a class="mbtn map" href="#map">地図でめぐる <b>➜</b></a><a class="mbtn note" href="#notes">学習記録 <b>✎</b></a></div>
    </div>
-   <p class="scrollhint">下へスクロールして、時代をめぐろう</p></div></section>${E.map((e,i)=>eraScene(i)).join("")}${nextVol()}<section class="endnote"><p>※人物の絵は、AIを使って描いたイメージです。聖書の時代の人の写真や肖像画は残っていないので、聖書の記事と当時の暮らしをもとに想像して描きました。地図の位置はおおよそです。</p></section>`;
+   <p class="scrollhint">下へスクロールして、時代をめぐろう</p></div></section>${E.map((e,i)=>eraScene(i)).join("")}${nextVol()}`;
 }
 function about(){
   return `<section class="cover land" style="min-height:auto;padding-bottom:60px">${bg(3,false)}<div class="in wrap"><span class="cloudtag">${L('b_about','この図鑑について','',32)}</span>
