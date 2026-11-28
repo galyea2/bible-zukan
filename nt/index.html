@@ -458,10 +458,12 @@ function bub(p){var L=nmLines(p.n),mx=Math.max.apply(null,L.map(function(x){retu
 /* トップ：イエス様を中央に、左右2人ずつ（奥ほど少し後ろに立つV字） */
 var KV=[['johna',21,3,1],['peter',35.5,5,2],['jesus',50,10,5],['paul',64.5,5,2],['stephen',79,3,1]];
 var KVM={johna:[11,12],peter:[30,14],jesus:[50,18],paul:[70,14],stephen:[89,12]};
+/* トップ専用のポーズ画像（届いた人から差し替え） */
+var KVIMG=['johna','peter','jesus','stephen'];
 var kvh='',kmob=matchMedia('(max-width:960px)').matches;
 KV.forEach(function(k,i){
  var left=kmob?KVM[k[0]][0]:k[1],bot=kmob?KVM[k[0]][1]:k[2];
- kvh+='<a class="kvc" id="kv-'+k[0]+'" href="#p/'+k[0]+'" style="left:'+left+'%;bottom:'+(bot+(kmob?4:6))+'%;z-index:'+(6+k[3])+'"><div class="fl" style="animation-delay:-'+(i*1.1)+'s"><img style="height:'+hgt(k[0],kmob?0.172:0.255,'vh')+'" src="'+img(k[0])+'" alt="'+byId[k[0]].n+'"></div><span class="stone"><b>'+byId[k[0]].n.replace('イエス様','イエス')+'</b><i class="sc">'+byId[k[0]].en+'</i></span></a>';
+ kvh+='<a class="kvc" id="kv-'+k[0]+'" href="#p/'+k[0]+'" style="left:'+left+'%;bottom:'+(bot+(kmob?4:6))+'%;z-index:'+(6+k[3])+'"><div class="fl" style="animation-delay:-'+(i*1.1)+'s"><img style="height:'+hgt(k[0],kmob?0.172:0.255,'vh')+'" src="'+(KVIMG.indexOf(k[0])>=0?'img/kv_'+k[0]+'.webp':img(k[0]))+'" alt="'+byId[k[0]].n+'"></div><span class="stone"><b>'+byId[k[0]].n.replace('イエス様','イエス')+'</b><i class="sc">'+byId[k[0]].en+'</i></span></a>';
 });
 document.getElementById('kvchars').innerHTML=kvh;
 
