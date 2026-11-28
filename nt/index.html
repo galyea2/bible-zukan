@@ -6,8 +6,8 @@
 <title>聖書図鑑 Vol.2 新約聖書</title>
 <meta name="description" content="新約聖書に登場する人物を、時代ごとにたどる絵本のような図鑑。">
 <style>
-@font-face{font-family:'SMB1';src:url(fonts/smb1-500.woff2?v=4) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'SMB1';src:url(fonts/smb1-700.woff2?v=4) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'SMB1';src:url(fonts/smb1-500.woff2?v=5) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'SMB1';src:url(fonts/smb1-700.woff2?v=5) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'PFS';src:url(fonts/pfs.woff2) format('woff2');font-display:swap}
 :root{--ink:#0a2f3a;--deep:#0a4550;--teal:#0f4c56;--tq:#3f9ea2;--mist:#cfeeea;--silver:#e8f6f3;--gold:#d8c48a;--nav:220px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -36,7 +36,9 @@ img{display:block;max-width:100%}
 main{margin-left:var(--nav)}
 /* KV */
 #kv{position:relative;height:100vh;min-height:640px;overflow:hidden}
-#kv .bg{position:absolute;inset:-6% -3%;background:url(svg/roots_kv.svg) center/cover no-repeat;opacity:.9}
+#kv .bg{position:absolute;inset:-6% -3%;background:url(svg/roots_kv.svg) center/cover no-repeat;opacity:.9;-webkit-mask-image:linear-gradient(#000 62%,transparent 96%);mask-image:linear-gradient(#000 62%,transparent 96%)}
+#kv{overflow:visible!important;z-index:1}
+#kv .bgclip{position:absolute;inset:0;overflow:hidden}
 #kv.has-kv .bg{background-image:var(--kvimg)}
 #kv .shade{position:absolute;left:50%;top:22%;width:80%;height:34%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(6,50,60,.45),transparent);z-index:3;pointer-events:none}
 #kv .glow{position:absolute;left:50%;top:44%;width:70vmin;height:70vmin;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(220,250,245,.38),rgba(160,225,220,.08) 45%,transparent 70%);border-radius:50%;animation:breathe 7s ease-in-out infinite}
@@ -56,9 +58,15 @@ main{margin-left:var(--nav)}
 .scroll i{width:1px;height:46px;background:linear-gradient(var(--silver),transparent);animation:drip 2.2s infinite}
 /* bubble */
 .bub{width:112px;height:112px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.25;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.34),rgba(200,240,236,.12) 60%,rgba(160,220,215,.08));border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 8px 24px rgba(0,20,28,.35),inset 0 0 18px rgba(255,255,255,.12);transition:.35s;color:#fff}
-.bub .e{font-family:'PFS';font-size:13px;letter-spacing:0;opacity:.95;max-width:96px}
-.bub .j{font-size:13px;font-weight:700;letter-spacing:.08em;margin:3px 0 1px;max-width:96px}
-.bub.lg .j{font-size:10.5px!important;letter-spacing:.02em}.bub .ar{font-size:13px;opacity:.85}
+.bub .e{font-family:'PFS';font-size:13px;letter-spacing:0;opacity:.95;max-width:86%;line-height:1.15;text-wrap:balance}
+.bub .j{font-size:13px;font-weight:700;letter-spacing:.08em;margin:3px 0 4px;line-height:1.3;white-space:nowrap}
+.bub.s1 .j{font-size:12px!important;letter-spacing:.05em}.bub.s2 .j{font-size:11px!important;letter-spacing:.03em}.bub.s3 .j{font-size:10px!important;letter-spacing:0}
+.bub.le .e{font-size:10px!important}
+.bub .ar{display:flex;align-items:center;justify-content:center;width:34px;height:16px;border-radius:10px;background:rgba(216,196,138,.9);transition:.3s}
+.bub .ar svg{width:20px;height:9px;fill:none;stroke:#0b4652;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+a:hover .bub .ar{background:#f3e2a8}a:hover .bub .ar svg{transform:translateX(3px)}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateX(3px)}90%{transform:translateX(0)}}
+.bub .ar svg{animation:nudge 3.2s ease-in-out infinite}
 a:hover .bub,.bub:hover{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(216,196,138,.3) 70%);transform:scale(1.06)}
 /* section heads */
 section{position:relative}
@@ -66,7 +74,9 @@ section{position:relative}
 .head .sc{display:block;font-size:clamp(34px,4.4vw,58px);line-height:1.1;color:#fff;text-shadow:0 0 20px rgba(150,230,225,.35)}
 .head .ja{display:inline-block;margin-top:8px;font-size:14px;letter-spacing:.4em}
 .ribbon{position:relative;display:inline-block;padding:10px 64px 12px;font-size:clamp(18px,2vw,24px);font-weight:700;letter-spacing:.25em;color:var(--ink);background:linear-gradient(180deg,#f4fbfa,#c9e7e3 55%,#a9d3ce);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
-.has-ribbon .ribbon{display:inline-flex;align-items:center;justify-content:center;width:min(440px,92vw);aspect-ratio:3/1;padding:0 0 4%;background:var(--ribbonimg) center/contain no-repeat;clip-path:none;filter:drop-shadow(0 6px 10px rgba(0,30,38,.35));text-shadow:none;color:#0b4652;font-size:clamp(17px,2vw,23px);animation:rib 5s ease-in-out infinite}
+.has-ribbon .ribbon svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.has-ribbon .ribbon text{fill:#0b4652;font-family:'SMB1',serif;font-weight:700}
+.has-ribbon .ribbon{display:inline-block;position:relative;width:min(540px,94vw);aspect-ratio:3/1;padding:0;background:var(--ribbonimg) center/contain no-repeat;clip-path:none;filter:drop-shadow(0 6px 10px rgba(0,30,38,.35));text-shadow:none;color:#0b4652;font-size:clamp(17px,2vw,23px);animation:rib 5s ease-in-out infinite}
 /* 長い見出しは帯の中に収める */
 .ribbon.long{letter-spacing:.06em;font-size:clamp(15px,1.6vw,19px)}
 .has-ribbon .ribbon.long{font-size:clamp(13px,1.55vw,18px);padding-left:12%;padding-right:12%}
@@ -101,6 +111,25 @@ section{position:relative}
 .lamb .tl{left:74.9%;top:31.4%;width:28.3%;transform-origin:8% 70%;animation:wag .6s ease-in-out infinite alternate}
 @keyframes nod{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}60%{transform:rotate(3deg)}}
 @keyframes wag{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+#kv .olivebr{position:absolute;right:0;top:17%;width:clamp(200px,23vw,340px);z-index:6;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,30,40,.4));transform-origin:100% 40%;animation:sway 7s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-1.2deg)}}
+/* 五旬節の演出 */
+.windfx{position:absolute;left:0;right:0;bottom:4%;height:66%;z-index:9;pointer-events:none}
+.windfx svg{width:100%;height:100%}
+.windfx path{fill:none;stroke:#e9fffb;stroke-linecap:round;stroke-dasharray:170 1400;stroke-dashoffset:170;opacity:0;filter:drop-shadow(0 0 4px rgba(255,255,255,.8))}
+.windfx.go path{animation:wind 1.7s ease-in forwards}
+@keyframes wind{0%{stroke-dashoffset:170;opacity:0}15%{opacity:.75}100%{stroke-dashoffset:-1300;opacity:0}}
+.kvc.gust img{animation:gust 1.3s ease-in-out 2;transform-origin:50% 100%}
+@keyframes gust{0%,100%{transform:none}40%{transform:skewX(-2.5deg) translateX(-5px)}70%{transform:skewX(1deg)}}
+.kvc img{transition:filter 2s ease}
+.kvc.filled img{filter:drop-shadow(0 18px 22px rgba(0,15,22,.55)) drop-shadow(0 0 18px rgba(255,238,175,.75))}
+.kvc .fl{position:relative}
+.tongue{position:absolute;width:32px;height:32px;margin-left:-16px;transform:scale(0);animation:tin .9s cubic-bezier(.2,1.4,.4,1) forwards;pointer-events:none}
+.tongue i{position:absolute;inset:0;border-radius:50% 0 50% 50%;transform:rotate(-45deg);background:radial-gradient(circle at 62% 38%,#fffef4 0,#fff3b8 26%,#ffc65a 56%,rgba(255,126,40,.0) 78%);box-shadow:0 0 16px 6px rgba(255,214,120,.55),0 0 36px 12px rgba(255,190,90,.25);animation:flick 1.1s ease-in-out .9s infinite alternate}
+@keyframes tin{to{transform:scale(1)}}
+@keyframes flick{0%{transform:rotate(-45deg) scale(1,1)}50%{transform:rotate(-41deg) scale(.92,1.1)}100%{transform:rotate(-49deg) scale(1.06,.95)}}
+#kv .spiritlight{position:absolute;left:50%;top:-10%;width:90%;height:90%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0,rgba(255,246,210,.45),rgba(255,240,200,.12) 45%,transparent 70%);opacity:0;transition:opacity 2.5s ease;z-index:2;pointer-events:none}
+#kv.spirit .spiritlight{opacity:1}
 #kv .dove{width:clamp(70px,6.5vw,110px);left:0;top:0;z-index:12;opacity:0;will-change:transform}
 #kv .dove.fly{opacity:1}
 #kv .dove.fly img{filter:drop-shadow(0 0 6px #fffbe0) drop-shadow(0 0 18px rgba(255,248,205,.85))}
@@ -114,8 +143,20 @@ section{position:relative}
 #story .lamb{width:clamp(110px,13vw,180px);left:-120px;bottom:-30px}
 #story .dove{width:clamp(80px,9vw,130px);right:-90px;top:-30px}
 #story .house-wrap{position:relative;max-width:560px;margin:0 auto}
+/* 漫画のナレーション枠 */
+.nbox{position:absolute;z-index:5;padding:16px 12px;background:linear-gradient(160deg,#fbf6e9,#efe5cc);border:2.5px solid #0b3f49;box-shadow:5px 6px 0 rgba(4,30,36,.55),0 10px 24px rgba(0,20,26,.35);opacity:0;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.nbox::before{content:"";position:absolute;inset:4px;border:1px solid rgba(11,63,73,.45);pointer-events:none}
+.nbox span{display:block;writing-mode:vertical-rl;font-family:'SMB1',serif;font-weight:700;font-size:23px;letter-spacing:.2em;line-height:1.2;color:#0b3f49;text-shadow:none;white-space:nowrap}
+.nbox.n1{top:7%;right:-7%;transform:translate(16px,-10px) rotate(1.5deg)}
+.nbox.n2{top:36%;left:50%;transform:translate(-50%,14px) scale(.92);padding:20px 15px}
+.nbox.n2 span{font-size:30px;letter-spacing:.26em}
+.nbox.n3{bottom:6%;left:-7%;transform:translate(-16px,10px) rotate(-1.5deg)}
+.house-wrap.show .nbox{opacity:1}
+.house-wrap.show .n1{transform:rotate(1.5deg);transition-delay:.4s}
+.house-wrap.show .n2{transform:translate(-50%,0) scale(1);transition-delay:1.3s}
+.house-wrap.show .n3{transform:rotate(-1.5deg);transition-delay:2.2s}
 /* eras */
-.era{padding:120px 0 140px;overflow:hidden}
+.era{padding:120px 0 140px;overflow-x:clip;overflow-y:visible}
 .era .side{position:absolute;top:0;bottom:0;width:38%;background:url(svg/roots_side.svg) left top/100% auto repeat-y;opacity:.55;pointer-events:none}
 .era .side.l{left:-6%}.era .side.r{right:-6%;transform:scaleX(-1)}
 .era .eimg{display:none;position:relative;width:min(640px,92vw);margin:50px auto 0;aspect-ratio:3/4;border-radius:320px 320px 12px 12px/220px 220px 12px 12px;overflow:hidden;border:1px solid rgba(255,255,255,.6);box-shadow:0 0 0 8px rgba(255,255,255,.1),0 30px 60px rgba(0,30,38,.4)}
@@ -128,11 +169,15 @@ section{position:relative}
 .stage .pc .bub{right:auto;left:50%;transform:translateX(-50%);bottom:-62px;width:80px;height:80px}
 .stage{gap:4%}
 .era.has-bg .side{display:none}
-.era.has-bg::before{content:"";position:absolute;left:-5%;right:-5%;top:-3vw;height:14vw;background:var(--frontimg) center/100% auto no-repeat;opacity:.85;filter:blur(.5px);pointer-events:none;z-index:1}
+.era.has-bg::before{content:"";position:absolute;left:-6%;right:-6%;top:-17vw;aspect-ratio:3/1;background:url(img/kv_front2.webp) center/100% 100% no-repeat;filter:drop-shadow(0 18px 16px rgba(0,25,32,.5)) drop-shadow(0 -4px 10px rgba(180,240,235,.12));pointer-events:none;z-index:2}
+.era{position:relative}
+#story{position:relative;overflow:visible!important}
 .era .lead{max-width:600px;margin:22px auto 0;font-size:15px;line-height:2.2;text-align:center;padding:0 24px}
 .era .chap{display:block;font-size:22px;color:var(--gold);margin-bottom:6px}
 .grid{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:46px 84px;max-width:1100px;margin:60px auto 0;padding:0 20px}
-.pc{position:relative;min-width:120px;display:block}
+.pc{position:relative;min-width:120px;display:flex;flex-direction:column;align-items:center}
+.wd{display:inline-block;margin-bottom:8px;padding:3px 14px 4px;border:1px solid rgba(216,196,138,.85);border-radius:20px;background:rgba(6,48,58,.6);color:#f3e2a8;font-size:14px;font-weight:700;letter-spacing:.22em;line-height:1.4;white-space:nowrap;text-shadow:none;box-shadow:0 2px 8px rgba(0,25,30,.3)}
+.wd::before,.wd::after{content:"";display:inline-block;width:5px;height:5px;margin:0 7px 2px;transform:rotate(45deg);background:var(--gold);vertical-align:middle}
 .pc .fig{display:flex;align-items:flex-end;justify-content:center}
 .pc .fig img{max-width:none;width:auto;filter:drop-shadow(0 14px 16px rgba(0,15,22,.5));transition:.4s}
 .pc:hover .fig img{transform:translateY(-6px) scale(1.03);filter:drop-shadow(0 20px 20px rgba(0,15,22,.55)) brightness(1.06)}
@@ -149,7 +194,6 @@ section{position:relative}
 .vn:hover .md{box-shadow:0 0 0 5px rgba(216,196,138,.4);transform:translateY(-4px)}
 .vn .sc{display:block;font-size:14px;color:var(--gold)}
 /* pickup */
-var PKS=matchMedia('(max-width:960px)').matches?0.9:1.32;
 #pickup{padding:120px 20px}
 .pks{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:1080px;margin:0 auto}
 .pk{position:relative;padding:18px 18px 22px;text-align:center;background:linear-gradient(180deg,rgba(232,246,243,.1),rgba(232,246,243,.03));border:1px solid rgba(232,246,243,.45);border-radius:140px 140px 10px 10px;transition:.4s}
@@ -232,9 +276,19 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 #notice .box{max-width:460px;padding:38px 30px 28px;text-align:center;border:1px solid rgba(232,246,243,.5);border-radius:14px;background:#0c3d48;font-size:14px;line-height:2}
 #notice .sc{font-size:26px;color:var(--gold);display:block;margin-bottom:6px}
 #notice button{margin-top:18px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--mist);border:none;border-radius:30px;padding:9px 30px;cursor:pointer;letter-spacing:.15em}
+/* 漫画枠を順番に */
+var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('show');hwo.unobserve(en.target)}})},{threshold:.35});hwo.observe(document.querySelector('#story .house-wrap'));
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .rv.is-show{opacity:1;transform:none}
+#eranav{position:fixed;right:0;top:50%;transform:translate(110%,-50%);z-index:45;display:flex;flex-direction:column;gap:7px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#eranav.on{transform:translate(0,-50%)}
+#eranav a{display:flex;align-items:center;justify-content:flex-start;gap:10px;height:42px;width:50px;padding-left:12px;border-radius:24px 0 0 24px;background:linear-gradient(90deg,rgba(232,246,243,.95),rgba(190,228,224,.95));color:#0b4652;box-shadow:0 3px 10px rgba(0,25,30,.35);overflow:hidden;white-space:nowrap;transition:width .35s cubic-bezier(.175,.885,.32,1.275),background .3s;text-shadow:none}
+#eranav a b{font-size:19px;min-width:26px;text-align:center;font-weight:400}
+#eranav a span{font-size:13px;font-weight:700;letter-spacing:.12em;opacity:0;transition:opacity .25s}
+#eranav a:hover{width:min(250px,70vw)}#eranav a:hover span{opacity:1}
+#eranav a.cur{background:linear-gradient(90deg,#f3e2a8,#d8c48a);width:60px}
+#eranav a.cur:hover{width:min(250px,70vw)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes breathe{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -276,6 +330,10 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
  #story .lamb{width:130px;left:-10px;bottom:-26px}
  #story .dove{width:70px;right:4px;top:-40px}
  #kv .dove{width:58px}
+ #kv .olivebr{top:31%;width:150px}
+ .tongue{width:16px;height:16px;margin-left:-8px}
+ .nbox span{font-size:16px}.nbox.n2 span{font-size:20px}.nbox{padding:11px 8px}.nbox.n1{right:3%}.nbox.n3{left:-2%}
+ .wd{font-size:12px;letter-spacing:.14em;padding:2px 10px 3px}
  .frame br,.copy br.d{display:none}
  .copy{font-size:14.5px}
  .frame p{font-size:14px}
@@ -290,6 +348,7 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
  #pm .intro p,#pm .life p{font-size:14.5px;text-align:left}
  #pm .sec{text-align:left}
  .era .side{width:60%;opacity:.35}
+ #eranav{gap:5px}#eranav a{height:30px;width:30px;padding-left:5px;opacity:.82}#eranav a b{font-size:13px;min-width:18px}#eranav a.cur{width:36px;opacity:1}
  .stage .pc .bub{width:64px;height:64px;bottom:-56px}
  .stage{bottom:13%}
  .stage .pc .bub .e{font-size:9px}.stage .pc .bub .j{font-size:10px}
@@ -307,30 +366,31 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
   <li><a href="#story" class="sc">Story <small>はじまり</small></a></li>
   <li><a href="#people" class="sc">People <small>人物</small></a></li>
   <li><a href="#flow" class="sc">Timeline <small>つながり</small></a></li>
-  <li><a href="#pickup" class="sc">Pick Up <small>特集</small></a></li>
   <li><a href="#about" class="sc">About <small>この図鑑</small></a></li>
  </ul>
  <a class="vol1" href="https://galyea2.github.io/bible-zukan/" target="_blank" rel="noopener">← Vol.1 旧約聖書へ</a>
  <button id="burger" aria-label="メニュー"><i></i><i></i><i></i></button>
 </nav>
 
+<nav id="eranav" aria-label="時代へジャンプ"></nav>
 <main>
 <section id="kv">
  <div class="bg" data-px=".25"></div>
- <div class="glow"></div><div class="shade"></div>
+ <div class="glow"></div><div class="shade"></div><div class="spiritlight"></div>
  <div class="kvlogo">
   <span class="en sc">The Illustrated Bible</span>
   <h1>聖書図鑑</h1>
   <span class="vol">Vol.2&nbsp;<b>新約聖書</b></span>
  </div>
  <div id="kvchars"></div>
+ <img class="olivebr" src="img/olive_branch.webp" alt="">
  <div class="front" data-px="-.12"></div>
  <a class="scroll sc" href="#story">Scroll<i></i></a>
 </section>
 
 <section id="story">
  <div class="head rv"><span class="sc">Story</span><span class="ja">新約聖書のものがたり</span></div>
- <div class="house-wrap"><div class="house rv" id="house"><div class="nat"><img src="img/c_shepherds_s.webp" alt=""><img src="img/c_mary_s.webp" alt=""><img src="img/c_josephnt_s.webp" alt=""><img src="img/c_magi_s.webp" alt=""></div><span class="star"></span></div></div>
+ <div class="house-wrap"><div class="nbox n1"><span>神様の新しい約束が</span></div><div class="nbox n2"><span>成されていく</span></div><div class="nbox n3"><span>旧約歴史を土台にして</span></div><div class="house rv" id="house"><div class="nat"><img src="img/c_shepherds_s.webp" alt=""><img src="img/c_mary_s.webp" alt=""><img src="img/c_josephnt_s.webp" alt=""><img src="img/c_magi_s.webp" alt=""></div><span class="star"></span></div></div>
  <div class="copy rv">
   <p>いまから約二千年前。<br>ユダヤの小さな町ベツレヘムで、<br>ひとりの赤ちゃんが生まれました。</p>
   <p>その名は、イエス・キリスト。<br>漁師も、取税人も、病気の人も、<br>イエスに出会って、人生の転機を迎えました。</p>
@@ -343,11 +403,6 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 <section id="flow">
  <div class="head rv"><span class="sc">Timeline</span><span class="ja">つながる7つの時代</span></div>
  <div class="vine rv" id="vine"></div>
-</section>
-
-<section id="pickup">
- <div class="head rv"><span class="sc">Pick Up</span><span class="ja">特集</span></div>
- <div class="pks" id="pks"></div>
 </section>
 
 <section id="about">
@@ -369,7 +424,7 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 <div id="pm" role="dialog" aria-modal="true"><div class="box"><button class="x" aria-label="閉じる">×</button><div class="fig"><img alt=""></div><div class="tx"></div></div></div>
 <div id="notice"><div class="box"><span class="sc">Welcome</span>この図鑑の文章や絵は、有志が手づくりしたものです。<br>聖書についてくわしく知りたいときは、聖書そのものや、教会など聖書にくわしい方にもぜひ聞いてみてください。<br><button>はじめる</button></div></div>
 
-<script src="data.js?v=11"></script>
+<script src="data.js?v=12"></script>
 <script src="detail.js?v=2"></script>
 <script src="detail2.js?v=2"></script>
 <script>
@@ -379,7 +434,15 @@ var byId={};P.forEach(function(p){byId[p.id]=p});
 function img(id,s){return 'img/c_'+id+(s?'_s':'')+'.webp'}
 /* 全員同じ倍率：画像の高さ = 倍率 × 実寸 ÷ (足の位置 − 頭の位置) */
 function hgt(id,k,u){var z=(window.NT_SIZE||{})[id]||[165,0];return (k*z[0]/(0.985-z[1])).toFixed(2)+u}
-function bub(p){return '<span class="bub'+(p.n.length>6?' lg':'')+'"><span class="e">'+p.en+'</span><span class="j">'+p.n+'</span><span class="ar">↗</span></span>'}
+function nmLines(n){var m;
+ if(n.indexOf('・')>0){var k=n.indexOf('・')+1;return [n.slice(0,k),n.slice(k)]}
+ if(n.length<=5)return [n];
+ if((m=n.match(/^(.+?と)(.+)$/)))return [m[1],m[2]];
+ var k=n.lastIndexOf('の');if(k>0&&k<n.length-1){var a=n.slice(0,k+1),b=n.slice(k+1);if(b.length===1||/^子/.test(b)){if(b.charAt(0)==='子'){a=n.slice(0,k+2);b=n.slice(k+2)}}return [a,b]}
+ return [n]}
+function bub(p){var L=nmLines(p.n),mx=Math.max.apply(null,L.map(function(x){return x.length})),cls=mx>=7?' s3':mx>=6?' s2':mx>=5?' s1':'';
+ var en=p.en.length>14?' le':'';
+ return '<span class="bub'+cls+en+'"><span class="e">'+p.en+'</span><span class="j">'+L.join('<br>')+'</span><span class="ar"><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24M19 1l6 5-6 5"/></svg></span></span>'}
 
 /* KV characters */
 /* トップ：イエス様を中央に、左右2人ずつ（奥ほど少し後ろに立つV字） */
@@ -400,19 +463,20 @@ E.forEach(function(e,i){
  ph+='<section class="era" id="'+e.id+'"><div class="side l" data-px=".08"></div><div class="side r" data-px=".08"></div>'+
  '<div class="head rv"><span class="chap sc">Chapter '+ROMAN[i]+'</span><span class="sc">'+e.en+'</span><div style="margin-top:14px"><span class="ribbon'+(e.ja.length>7?' long':'')+'">'+e.ja+'</span></div></div>'+
  '<p class="lead rv">'+e.txt+'</p><div class="eimg rv"><img data-src="img/bg2_'+e.id+'.webp" alt=""><div class="stage"></div></div><div class="grid">'+
- ps.map(function(p,j){return '<a class="pc rv" data-id="'+p.id+'" href="#p/'+p.id+'" style="transition-delay:'+(j%4*0.08)+'s"><div class="fig fl" style="animation-delay:-'+(j*0.7%6)+'s"><img style="height:'+hgt(p.id,GS,'px')+'" src="'+img(p.id,1)+'" alt="'+p.n+'"></div>'+bub(p)+'</a>'}).join('')+
+ ps.map(function(p,j){return '<a class="pc rv" data-id="'+p.id+'" href="#p/'+p.id+'" style="transition-delay:'+(j%4*0.08)+'s"><span class="wd">'+((window.NT_WORD||{})[p.id]||'')+'</span><div class="fig fl" style="animation-delay:-'+(j*0.7%6)+'s"><img style="height:'+hgt(p.id,GS,'px')+'" src="'+img(p.id,1)+'" alt="'+p.n+'"></div>'+bub(p)+'</a>'}).join('')+
  '</div></section>';
 });
 document.getElementById('people').innerHTML=ph;
 
+/* 右側の時代ジャンプ */
+var en=document.getElementById('eranav');
+en.innerHTML=E.map(function(e,i){return '<a href="#'+e.id+'" data-i="'+i+'"><b class="sc">'+ROMAN[i]+'</b><span>'+e.ja+'</span></a>'}).join('');
+var eo=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var i=E.findIndex(function(e){return e.id===x.target.id});[].forEach.call(en.children,function(a,k){a.classList.toggle('cur',k===i)})}})},{rootMargin:'-45% 0px -50% 0px'});
+E.forEach(function(e){eo.observe(document.getElementById(e.id))});
+addEventListener('scroll',function(){var e1=document.getElementById('e1');en.classList.toggle('on',scrollY>e1.offsetTop-innerHeight*.5)},{passive:true});
 /* timeline */
 var lead=['mary','johnb','peter','zacchaeus','simonc','stephen','paul'];
 document.getElementById('vine').innerHTML=E.map(function(e,i){return '<a class="vn" href="#'+e.id+'"><span class="md"><img src="'+img(lead[i],1)+'" alt=""></span><span class="sc">'+ROMAN[i]+'</span>'+e.ja+'</a>'}).join('');
-
-/* pickup */
-var PKS=matchMedia('(max-width:960px)').matches?0.9:1.32;
-var PK=[['peter','つまずいても、なんどでも立ち上がった漁師。弟子たちのリーダーの物語。'],['paul','イエス様に出会って、迫害する人から伝える人へ。海をこえた旅の物語。'],['zacchaeus','木の上から見ていた取税人の家に、イエス様がやってきた日の物語。'],['mary','「お言葉どおりこの身に成りますように」。救い主の母の物語。']];
-document.getElementById('pks').innerHTML=PK.map(function(k){var p=byId[k[0]];return '<a class="pk rv" href="#p/'+p.id+'"><div class="fig"><img style="height:'+hgt(p.id,PKS,'px')+'" src="'+img(p.id,1)+'" alt=""></div><span class="sc">'+p.en+'</span><h3>'+p.n+'</h3><p>'+k[1]+'</p><span class="soon">'+((window.NT_DETAIL||{})[p.id]?'くわしく読む ↗':'準備中')+'</span></a>'}).join('');
 
 /* person modal via hash */
 var pm=document.getElementById('pm'),last=null;
@@ -456,6 +520,8 @@ document.querySelectorAll('#nav ul a,#nav .vol1,#nav .logo').forEach(function(a)
 try{if(!localStorage.getItem('zukan2-notice-seen'))document.getElementById('notice').classList.add('on')}catch(e){}
 document.querySelector('#notice button').onclick=function(){document.getElementById('notice').classList.remove('on');try{localStorage.setItem('zukan2-notice-seen','1')}catch(e){}};
 
+/* 漫画枠を順番に */
+var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('show');hwo.unobserve(en.target)}})},{threshold:.35});hwo.observe(document.querySelector('#story .house-wrap'));
 /* reveal */
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-show');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
@@ -477,23 +543,37 @@ var mob=matchMedia('(max-width:960px)').matches,kv=document.getElementById('kv')
 tryImg(mob?'img/kv_sp.webp':'img/kv_pc.webp',function(s){kv.style.setProperty('--kvimg','url('+s+')');kv.classList.add('has-kv')});
 tryImg('img/kv_front2.webp',function(s){document.body.style.setProperty('--frontimg','url('+s+')');kv.classList.add('has-front')});
 tryImg('img/story_house.webp',function(s){var h=document.getElementById('house');h.classList.add('real');h.innerHTML='<img class="st" src="'+s+'" alt="新約聖書の物語の家">'});
-tryImg('img/ribbon.webp',function(s){document.body.style.setProperty('--ribbonimg','url('+s+')');document.body.classList.add('has-ribbon')});
+tryImg('img/ribbon.webp',function(s){document.body.style.setProperty('--ribbonimg','url('+s+')');document.body.classList.add('has-ribbon');
+ document.querySelectorAll('.ribbon').forEach(function(r,k){var t=r.textContent,long=t.length>7,fs=long?Math.min(58,700/t.length):62,ls=long?6:18;
+  r.innerHTML='<svg viewBox="0 0 1400 467" aria-label="'+t+'"><path id="rp'+k+'" d="M300,232 Q700,156 1100,232" fill="none"/><text font-size="'+fs.toFixed(0)+'" letter-spacing="'+ls+'" text-anchor="middle" dominant-baseline="central"><textPath href="#rp'+k+'" startOffset="50%">'+t+'</textPath></text></svg>'})});
 function kvDove(){
  var kv=document.getElementById('kv');kv.insertAdjacentHTML('beforeend','<div class="rig dove" id="kvdove"><img class="w2" src="img/parts/dove3.webp" alt=""><img class="bd" src="img/parts/dove1.webp" alt=""><img class="w1" src="img/parts/dove2.webp" alt=""></div>');
  var dv=document.getElementById('kvdove');
  function R(el){var r=el.getBoundingClientRect(),k=kv.getBoundingClientRect();return {x:r.left-k.left,y:r.top-k.top,w:r.width,h:r.height}}
- function olive(){var b=R(kv.querySelector('.bg')),W=kmob?941:1672,H=kmob?1672:941,sc=Math.max(b.w/W,b.h/H),ox=b.x+(b.w-W*sc)/2,oy=b.y+(b.h-H*sc)/2,f=kmob?[.70,.135]:[.72,.13];var x=ox+W*sc*f[0],y=oy+H*sc*f[1];var kw=kv.offsetWidth;return [Math.min(kw-50,Math.max(50,x)),Math.max(60,y)]}
+ function olive(){var ob=kv.querySelector('.olivebr');if(ob){var r=R(ob);return [r.x+r.w*.46,r.y+r.h*.43]}return olive0()}
+ function olive0(){var b=R(kv.querySelector('.bg')),W=kmob?941:1672,H=kmob?1672:941,sc=Math.max(b.w/W,b.h/H),ox=b.x+(b.w-W*sc)/2,oy=b.y+(b.h-H*sc)/2,f=kmob?[.70,.135]:[.72,.13];var x=ox+W*sc*f[0],y=oy+H*sc*f[1];var kw=kv.offsetWidth;return [Math.min(kw-50,Math.max(50,x)),Math.max(60,y)]}
  function go(){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){var o=olive();dv.style.transform='translate('+(o[0]-dv.offsetWidth/2)+'px,'+(o[1]-dv.offsetHeight*.8)+'px)';dv.classList.add('perch');return}
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){var o=olive();dv.style.transform='translate('+(o[0]-dv.offsetWidth/2)+'px,'+(o[1]-dv.offsetHeight*.8)+'px)';dv.classList.add('perch');flames(true);return}
   var J=R(kv.querySelector('#kv-jesus img')),kh=kv.offsetHeight,up=kh*.07;
   function head(id){var r=R(kv.querySelector('#kv-'+id+' img'));var z=NT_SIZE[id]||[0,0];return [r.x+r.w*.5,r.y+r.h*z[1]-up]}
-  var pts=[[J.x+J.w*.66,J.y+J.h*.2],[J.x+J.w*.62,J.y-up*.6],head('paul'),head('stephen'),[J.x+J.w*.5,J.y-kh*.2],head('johna'),head('peter'),[J.x+J.w*.35,J.y-up*1.2]].concat([olive()]);
+  var pts=[[J.x+J.w*.62,J.y+J.h*.17],[J.x+J.w*.62,J.y-up*.6],head('paul'),head('stephen'),[J.x+J.w*.5,J.y-kh*.2],head('johna'),head('peter'),[J.x+J.w*.35,J.y-up*1.2]].concat([olive()]);
   var w=dv.offsetWidth,h=dv.offsetHeight,fr=[];
   pts.forEach(function(p,i){var nx=(pts[i+1]||p)[0],px=(pts[i-1]||p)[0],dx=(i<pts.length-1?nx-p[0]:p[0]-px);var sx=dx>0?-1:1;var sc=i===0?.35:(i===pts.length-1?.8:1);fr.push({transform:'translate('+(p[0]-w/2)+'px,'+(p[1]-h*.8)+'px) scale('+(sx*sc)+','+sc+')',offset:i/(pts.length-1)})});
   dv.classList.add('fly');
   var an=dv.animate(fr,{duration:8200,easing:'ease-in-out',fill:'forwards'});
   var t=setInterval(function(){var r=R(dv);var sp=document.createElement('span');sp.className='spk';sp.style.left=(r.x+r.w*.45)+'px';sp.style.top=(r.y+r.h*.55)+'px';kv.appendChild(sp);setTimeout(function(){sp.remove()},1300)},70);
-  an.onfinish=function(){clearInterval(t);dv.classList.remove('fly');dv.classList.add('perch');setInterval(function(){dv.classList.add('flick');setTimeout(function(){dv.classList.remove('flick')},1000)},7000)};
+  an.onfinish=function(){clearInterval(t);dv.classList.remove('fly');dv.classList.add('perch');setTimeout(pentecost,700);setInterval(function(){dv.classList.add('flick');setTimeout(function(){dv.classList.remove('flick')},1000)},7000)};
+ }
+ var HX={johna:.44,peter:.45,jesus:.46,paul:.47,stephen:.39};
+ function flames(now){kv.classList.add('spirit');[].forEach.call(kv.querySelectorAll('.kvc'),function(c,i){var id=c.id.slice(3),z=NT_SIZE[id]||[0,0],fl=c.querySelector('.fl');c.classList.add('filled');var tg=document.createElement('span');tg.className='tongue';tg.innerHTML='<i></i>';tg.style.left=(HX[id]*100)+'%';tg.style.top='calc('+(z[1]*100)+'% - '+(kmob?24:36)+'px)';if(now){tg.style.animation='none';tg.style.transform='scale(1)'}else tg.style.animationDelay=(i*0.18)+'s';fl.appendChild(tg)})}
+ function pentecost(){
+  var w=document.createElement('div');w.className='windfx';
+  var P2=['M1040,60 C760,10 520,120 -40,40','M1040,130 C800,70 420,200 -40,110','M1040,200 C740,140 360,260 -40,190','M1040,250 C820,220 500,300 -40,240','M1040,95 C700,160 380,40 -40,150','M1040,300 C760,260 420,330 -40,290','M1040,170 C820,120 560,220 -40,170'];
+  w.innerHTML='<svg viewBox="0 0 1000 340" preserveAspectRatio="none">'+P2.map(function(d,i){return '<path d="'+d+'" stroke-width="'+(1.4+i%3*0.8)+'" style="animation-delay:'+(i*0.16)+'s"/>'}).join('')+'</svg>';
+  kv.appendChild(w);requestAnimationFrame(function(){w.classList.add('go')});
+  [].forEach.call(kv.querySelectorAll('.kvc'),function(c,i){setTimeout(function(){c.classList.add('gust')},300+i*120)});
+  setTimeout(function(){flames(false)},1700);
+  setTimeout(function(){w.remove();[].forEach.call(kv.querySelectorAll('.kvc'),function(c){c.classList.remove('gust')})},4500);
  }
  var imgs=[].slice.call(kv.querySelectorAll('.kvc img'));Promise.all(imgs.map(function(im){return im.complete?1:new Promise(function(r){im.onload=im.onerror=r})})).then(function(){setTimeout(go,1400)});
 }

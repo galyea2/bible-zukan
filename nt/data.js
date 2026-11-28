@@ -33,13 +33,13 @@ window.NT_PEOPLE=[
  {id:'simonz',era:2,n:'熱心党のシモン',en:'Simon the Zealot',one:'国を思う熱い心をもった弟子。'},
  {id:'judas',era:2,n:'イスカリオテのユダ',en:'Judas Iscariot',one:'財布をあずかり、イエス様を裏切った弟子。'},
  {id:'zacchaeus',era:3,n:'ザアカイ',en:'Zacchaeus',one:'いちじく桑の木に登って、イエス様を見た取税人。'},
- {id:'nicodemus',era:3,n:'ニコデモ',en:'Nicodemus',one:'夜にイエス様をたずねた、パリサイ人の教師。'},
+ {id:'jairus',era:3,n:'ヤイロと娘',en:'Jairus & his Daughter',one:'娘のいのちを、イエス様に願った会堂司。'},
  {id:'samaritan',era:3,n:'サマリヤの女',en:'The Samaritan Woman',one:'井戸のそばで、イエス様に生きた水のことを聞いた女性。'},
  {id:'martha',era:3,n:'マルタ',en:'Martha',one:'イエス様をもてなした、働き者の姉。'},
  {id:'maryb',era:3,n:'ベタニヤのマリア',en:'Mary of Bethany',one:'イエス様の足もとで話を聞いた、マルタの妹。'},
  {id:'lazarus',era:3,n:'ラザロ',en:'Lazarus',one:'死んで四日目に、よみがえらされた人。'},
  {id:'marym',era:3,n:'マグダラのマリア',en:'Mary Magdalene',one:'復活したイエス様に、最初に会った女性。'},
- {id:'jairus',era:3,n:'ヤイロと娘',en:'Jairus & his Daughter',one:'娘のいのちを、イエス様に願った会堂司。'},
+ {id:'nicodemus',era:3,n:'ニコデモ',en:'Nicodemus',one:'夜にイエス様をたずねた、パリサイ人の教師。'},
  {id:'bartimaeus',era:3,n:'バルテマイ',en:'Bartimaeus',one:'イエス様に呼ばれ、目が見えるようになった人。'},
  {id:'centurion',era:3,n:'百卒長',en:'The Centurion',one:'イエス様が「これほどの信仰を見たことがない」と言われたローマの隊長。'},
  {id:'caiaphas',era:4,n:'カヤパ',en:'Caiaphas',one:'イエス様を裁いた大祭司。'},
@@ -78,6 +78,15 @@ window.NT_SIZE={
  peter:[172,0],andrew:[166,0],jamesz:[170,.03],johna:[160,0],philip:[165,0],bartholomew:[165,.04],matthew:[163,0],thomas:[166,0],jamesa:[162,0],thaddaeus:[164,.04],simonz:[168,.03],judas:[165,0],
  zacchaeus:[145,.26],nicodemus:[165,0],samaritan:[155,.03],martha:[155,0],maryb:[153,0],lazarus:[165,.04],marym:[156,0],jairus:[166,0],bartimaeus:[163,.10],centurion:[174,.10],
  caiaphas:[182,0],pilate:[170,0],herodantipas:[130,.03],barabbas:[170,0],simonc:[160,.08],josepha:[166,0],
- stephen:[167,.08],philipe:[165,0],barnabas:[168,0],cornelius:[172,0],tabitha:[152,0],gamaliel:[160,0],matthias:[165,0],
+ stephen:[167,0],philipe:[165,0],barnabas:[168,0],cornelius:[172,0],tabitha:[152,0],gamaliel:[160,0],matthias:[165,0],
  paul:[158,0],silas:[166,.06],timothy:[165,0],lydia:[157,0],priscilla:[165,0],apollos:[168,.05],luke:[165,0],titus:[165,.06],philemon:[165,0],jamesb:[165,0]
 };
+
+// 各人物をひとことで
+window.NT_WORD={mary:'従順',josephnt:'誠実',zechariahnt:'祈り',elizabeth:'喜び',shepherds:'素朴',magi:'探求',simeon:'待望',anna:'感謝',herodg:'権力',
+johnb:'先駆け',jesus:'救い主',
+peter:'情熱',andrew:'案内',jamesz:'雷',johna:'愛',philip:'招き',bartholomew:'正直',matthew:'決断',thomas:'確信',jamesa:'謙虚',thaddaeus:'柔和',simonz:'熱心',judas:'裏切り',
+zacchaeus:'悔い改め',jairus:'信頼',samaritan:'渇き',martha:'奉仕',maryb:'傾聴',lazarus:'よみがえり',marym:'献身',nicodemus:'新生',bartimaeus:'叫び',centurion:'信仰',
+caiaphas:'策略',pilate:'迷い',herodantipas:'好奇心',barabbas:'赦免',simonc:'重荷',josepha:'勇気',
+stephen:'殉教',philipe:'伝道',barnabas:'慰め',cornelius:'敬虔',tabitha:'親切',gamaliel:'知恵',matthias:'選び',
+paul:'回心',silas:'賛美',timothy:'模範',lydia:'歓待',priscilla:'協力',apollos:'雄弁',luke:'記録',titus:'堅実',philemon:'和解',jamesb:'実践'};
