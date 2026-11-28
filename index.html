@@ -870,6 +870,31 @@ footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color
 .au .auopt{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px;font-size:13px;color:var(--sub)}
 .au .auopt select{font:13px "Noto Sans JP",sans-serif;border:2px solid var(--ink);border-radius:8px;padding:4px 6px;background:#fff;color:var(--ink);max-width:220px}
 .au .aunt{font-size:12px;color:var(--sub);line-height:1.7;margin:8px 0 0}
+
+.mbtn.au{background:#7a5aa8;box-shadow:0 4px 0 #533a7a}
+.aub{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;margin:2px 0 8px;text-decoration:none;background:#fff;color:#533a7a;border:2.5px solid #7a5aa8;border-radius:999px;padding:4px 12px;font:400 13px/1.3 "Mochiy Pop One",sans-serif;box-shadow:0 2px 0 #533a7a55}
+.aub small{font:11px "Noto Sans JP",sans-serif;color:var(--sub)}@media(max-width:760px){.aub small{display:none}}
+.row.tourhl .who{filter:drop-shadow(0 0 14px #ffe58a) drop-shadow(0 0 6px #fff);transition:filter .4s}
+.row.tourhl .info{box-shadow:0 0 0 4px #7a5aa8,0 8px 20px #0003;transition:box-shadow .4s}
+#tourbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:12px;background:#fffaf0;border:3px solid var(--ink);border-radius:999px;padding:8px 10px 8px 8px;box-shadow:4px 5px 0 #4e463644;width:min(520px,calc(100vw - 24px))}
+#tourbar .tp{flex:none;width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:#7a5aa8;color:#fff;font-size:20px;cursor:pointer;padding:0}
+#tourbar .tt{flex:1;min-width:0;line-height:1.35}
+#tourbar .tt b{display:block;font:400 14px/1.3 "Mochiy Pop One",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tourbar .tt small{font-size:11px;color:var(--sub)}
+#tourbar .tb{height:5px;border-radius:3px;background:#e9dfc6;margin-top:4px;overflow:hidden}#tourbar .tb i{display:block;height:100%;width:0;background:#7a5aa8}
+#tourbar .tx{flex:none;border:0;background:none;font-size:22px;cursor:pointer;color:var(--sub);padding:4px 8px}
+@media(max-width:760px){#tourbar{bottom:78px}}
+.aupg{max-width:820px;margin:0 auto;padding:30px 16px 60px}
+.aupg .tcard{display:flex;gap:16px;align-items:center;background:#fffaf0;border:3px solid var(--ink);border-radius:22px;padding:18px;box-shadow:5px 6px 0 #4e463622;text-decoration:none;color:var(--ink)}
+.aupg .tcard b.ic{flex:none;width:72px;height:72px;border-radius:50%;background:#7a5aa8;color:#fff;display:grid;place-items:center;font-size:30px;border:3px solid var(--ink)}
+.aupg .tcard span b{display:block;font:400 19px/1.4 "Mochiy Pop One",sans-serif}
+.aupg .tcard span small{font-size:13px;color:var(--sub);line-height:1.6;display:block}
+.aupg .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:22px}
+.aupg .grid a{display:block;text-align:center;text-decoration:none;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:10px 8px 12px}
+.aupg .grid img{height:120px;width:100%;object-fit:contain}
+.aupg .grid b{display:block;font:400 15px/1.4 "Mochiy Pop One",sans-serif}
+.aupg .grid small{font-size:12px;color:var(--sub)}
+.aupg h2{text-align:center}
 </style>
 </head>
 <body>
@@ -888,7 +913,7 @@ footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color
 <button type="button" id="nok">わかりました</button></div></div>
 <footer><div class="wrap">※人物の絵は、AIを使って描いたイメージです。聖書の時代の人の写真や肖像画は残っていないので、聖書の記事と当時の暮らしをもとに想像して描きました。地図の位置はおおよそです。<br><button type="button" class="nlink" id="nopen">この図鑑について（有志による制作です）</button></div></footer>
 
-<script src="data.js"></script><script src="links.js"></script><script src="noah.js"></script><script src="abraham.js"></script><script src="audio.js"></script>
+<script src="data.js"></script><script src="links.js"></script><script src="noah.js"></script><script src="abraham.js"></script><script src="audio.js"></script><script src="tour.js"></script>
 <script src="isaac.js"></script>
 <script>
 {
@@ -1034,7 +1059,7 @@ function eraRows(i){
     const nm=g.map(q=>`<span class="nmf">${esc(q.n)}</span>`).join('<span class="to">と</span>');
     const lks=(g.length>1?grpLinks(g):allLinks(p)).filter(([r,t])=>byId[t]&&!g.some(q=>q.id===t)).slice(0,4);
     const lkh=lks.length?`<div class="lk">${lks.map(([r,t])=>`<a href="#${t}"><span class="fc"><img src="${picS(byId[t])}" alt="" loading="lazy" decoding="async"></span><i>${esc(r)}</i><b>${esc(byId[t].n.replace(/（.*）/,''))}</b></a>`).join('')}</div>`:'';
-    return `<div class="row ${side}${['noah','abraham','isaac'].includes(p.id)?' pick':''} reveal">${who}<div class="info">${mystBtn(p.id)}${GAMES[p.id]?`<a class="gbadge" href="${GAMES[p.id]}" target="_blank" rel="noopener" aria-label="ダビデの3Dゲームをひらく"><b>🎮</b><span>ゲームあり</span></a>`:''}<div class="nm">${nm}<span class="en">${g.map(q=>esc(q.en)).join(' & ')}</span></div><p>${g.length>1?esc(GTXT.adam):esc(p.one)}</p>${lkh}${GAMES[p.id]?`<a class="go game" href="${GAMES[p.id]}" target="_blank" rel="noopener">🎮 3Dゲームであそぶ</a> `:''}${p.id==='noah'?`<a class="go" href="#noah" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読む箱舟の物語</a> `:p.id==='abraham'?`<a class="go" href="#abraham" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読むアブラハムの旅</a> `:p.id==='isaac'?`<a class="go" href="#isaac" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読むイサクの物語</a> `:''}<a class="go" href="#${p.id}">${g.length>1?'2人のページを見る':'くわしく見る'} ➜</a></div></div>`}).join('');
+    return `<div class="row ${side}${['noah','abraham','isaac'].includes(p.id)?' pick':''} reveal">${who}<div class="info">${mystBtn(p.id)}${GAMES[p.id]?`<a class="gbadge" href="${GAMES[p.id]}" target="_blank" rel="noopener" aria-label="ダビデの3Dゲームをひらく"><b>🎮</b><span>ゲームあり</span></a>`:''}<div class="nm">${nm}<span class="en">${g.map(q=>esc(q.en)).join(' & ')}</span></div><p>${g.length>1?esc(GTXT.adam):esc(p.one)}</p>${auHasFile(p.id)?`<a class="aub" href="#${p.id}">🎧 音声で学べる<small>約5分</small></a>`:''}${lkh}${GAMES[p.id]?`<a class="go game" href="${GAMES[p.id]}" target="_blank" rel="noopener">🎮 3Dゲームであそぶ</a> `:''}${p.id==='noah'?`<a class="go" href="#noah" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読む箱舟の物語</a> `:p.id==='abraham'?`<a class="go" href="#abraham" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読むアブラハムの旅</a> `:p.id==='isaac'?`<a class="go" href="#isaac" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読むイサクの物語</a> `:''}<a class="go" href="#${p.id}">${g.length>1?'2人のページを見る':'くわしく見る'} ➜</a></div></div>`}).join('');
 }
 function eraScene(i){
   const src=(BGCFG[i]&&BGCFG[i].v2)?`img/w/bg2_era${i}.webp`:`img/bg_era${i}.jpg`;
@@ -1057,7 +1082,7 @@ function cover(){
       <p class="pvc">まずはこの動画から ─ 約4分30秒・音が出ます</p>
       <div class="pvb"><button type="button" class="pbtn" data-pv="play">▶ ここで再生</button><button type="button" class="pbtn fs" data-pv="fs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>全画面で見る</button></div>
     </div></div>
-    <div class="side"><a class="mbtn" href="#era-0">時代でめぐる <b>➜</b></a><a class="mbtn map" href="#map">地図でめぐる <b>➜</b></a><a class="mbtn note" href="#notes">学習記録 <b>✎</b></a></div>
+    <div class="side"><a class="mbtn" href="#era-0">時代でめぐる <b>➜</b></a><a class="mbtn map" href="#map">地図でめぐる <b>➜</b></a><a class="mbtn au" href="#audio">音声で学ぶ <b>🎧</b></a><a class="mbtn note" href="#notes">学習記録 <b>✎</b></a></div>
    </div>
    <p class="scrollhint">下へスクロールして、時代をめぐろう</p></div></section>${E.map((e,i)=>eraScene(i)).join("")}${nextVol()}`;
 }
@@ -1221,6 +1246,27 @@ function auStep(g){if(g!==AU.gen||!AU.on)return;const o=AU.items[AU.i];if(!o){AU
   u.onerror=e=>{if(g!==AU.gen||e.error==='interrupted'||e.error==='canceled')return;AU.s++;setTimeout(()=>auStep(g),120)};
   speechSynthesis.speak(u)}
 
+function audioPage(){const ps=(window.VOICE_FILES||[]).map(id=>byId[id]).filter(Boolean);
+  return `<section class="sec2"><div class="aupg"><h2><span>音声で学ぶ</span></h2>
+  <a class="tcard" href="#tour"><b class="ic">▶</b><span><b>聖書図鑑 音声ツアー（約5分）</b><small>アダムからネヘミヤまで、主な人物を紹介しながら、図鑑のページが自動でスクロールします。</small></span></a>
+  <h2 style="margin-top:34px"><span>人物のお話（各5分）</span></h2>
+  <div class="grid">${ps.map(p=>`<a href="#${p.id}"><img src="${picS(p)}" alt="" loading="lazy" decoding="async"><b>${esc(p.n.replace(/（.*）/,''))}</b><small>🎧 約5分</small></a>`).join('')}</div>
+  <p class="aunt" style="text-align:center;margin-top:18px;color:var(--sub);font-size:13px">音声はAI（Kokoro）で読んでいます。ほかの人物も順に追加していきます。</p></div></section>`}
+const TR=window.TR={a:null,marks:null,i:-1};
+function tourStop(){if(TR.a){TR.a.pause();TR.a=null}TR.i=-1;document.getElementById('tourbar')?.remove();document.querySelectorAll('.row.tourhl').forEach(r=>r.classList.remove('tourhl'))}
+function tourGo(j){const tg=TOUR[j][0];document.querySelectorAll('.row.tourhl').forEach(r=>r.classList.remove('tourhl'));let el=null;
+  if(tg==='top')el=document.getElementById('top');else if(tg==='next')el=document.getElementById('next');else if(/^era-/.test(tg))el=document.getElementById(tg);
+  else{const w=document.querySelector(`.row a.who[href="#${tg}"]`)||(tg==='adam'?document.querySelector('.row .who.grp,.row .figs')?.closest('.row'):null);el=w?w.closest('.row'):null;if(el)el.classList.add('tourhl')}
+  if(el){const tgt=el.classList.contains('row')?(el.querySelector('.info')||el):el;const sc=(bh)=>{const off=el.classList.contains('row')?Math.max(70,(innerHeight-tgt.offsetHeight)/2.6):0;const y=tgt.getBoundingClientRect().top+scrollY-off;if(Math.abs(y-scrollY)>8)window.scrollTo({top:y,behavior:bh})};sc('smooth');[900,1700,2600].forEach(ms=>setTimeout(()=>{if(TR.i===j||TR.i<0)sc('smooth')},ms))}
+  const nm=/^era-(\d)$/.exec(tg)?E[+RegExp.$1][0]:byId[tg]?byId[tg].n.replace(/（.*）/,''):tg==='next'?'新約聖書へ':'聖書図鑑';const b=document.querySelector('#tourbar .tt b');if(b)b.textContent=nm}
+function tourStart(){tourStop();const bar=document.createElement('div');bar.id='tourbar';
+  bar.innerHTML='<button class="tp" aria-label="一時停止">❚❚</button><div class="tt"><b>聖書図鑑</b><small>音声ツアー（約5分）</small><div class="tb"><i></i></div></div><button class="tx" aria-label="ツアーを終える">×</button>';document.body.appendChild(bar);
+  const a=new Audio('media/voice_tour.mp3');TR.a=a;fetch('media/voice_tour.json').then(r=>r.json()).then(m=>{TR.marks=m});
+  const tp=bar.querySelector('.tp');tp.onclick=()=>a.paused?a.play():a.pause();bar.querySelector('.tx').onclick=()=>{tourStop()};
+  a.onplay=()=>{tp.textContent='❚❚';tp.setAttribute('aria-label','一時停止')};a.onpause=()=>{tp.textContent='▶';tp.setAttribute('aria-label','再生')};
+  a.ontimeupdate=()=>{if(!TR.marks)return;let j=0;for(let k=0;k<TR.marks.length;k++){if(TR.marks[k]<=a.currentTime+.1)j=k;else break}if(j!==TR.i){TR.i=j;tourGo(j)}bar.querySelector('.tb i').style.width=(a.currentTime/(a.duration||1)*100)+'%'};
+  a.onended=()=>{tp.textContent='▶';setTimeout(tourStop,1500)};
+  a.play().catch(()=>{tp.textContent='▶'})}
 function person(p){
   const k=P.indexOf(p), prev=P[k-1], next=P[k+1];
   const eps=p.life.map(([img,t,d])=>`<li><div class="bx">${img?`<img src="img/${img.replace(/\.jpg$/,'.webp')}" alt="" loading="lazy" decoding="async">`:''}<div><b>${esc(t)}</b><p>${esc(d)}</p></div></div></li>`).join('');
@@ -1251,14 +1297,17 @@ function route(){document.querySelectorAll('.mystbox').forEach(m=>m.remove());
   const h=decodeURIComponent(location.hash.slice(1));
   let t="聖書図鑑 Vol.1 旧約聖書";cur=null;
   if(h==='eve'){location.replace('#adam');return}
-  if(AU.file){try{AU.file.pause()}catch(_){}AU.file=null}if(TTS){AU.gen++;AU.on=false;speechSynthesis.cancel()}
+  if(byId[h]||h==='notes'||h==='map'||h==='about')tourStop();if(AU.file){try{AU.file.pause()}catch(_){}AU.file=null}if(TTS){AU.gen++;AU.on=false;speechSynthesis.cancel()}
   if(byId[h]){cur=byId[h];view.innerHTML=person(cur);auInit(cur);t=`${cur.n}｜${t}`;onCover=false;setDot(cur.era);window.scrollTo(0,0)}
   else if(h==="notes"){view.innerHTML=notesPage();onCover=false;setDot(-1);window.scrollTo(0,0);t=`学習記録｜${t}`}
+  else if(h==="audio"){tourStop();view.innerHTML=audioPage();onCover=false;setDot(-1);window.scrollTo(0,0);t=`音声で学ぶ｜${t}`}
   else if(h==="about"){view.innerHTML=about();onCover=false;setDot(-1);window.scrollTo(0,0)}
   else if(h==="map"){view.innerHTML=mapPage();onCover=false;setDot(-1);window.scrollTo(0,0);t=`地図でみる｜${t}`;mapEra=-1;
     const go=()=>layoutMap();document.querySelectorAll('.mp>img').forEach(im=>im.complete?0:im.addEventListener('load',go));requestAnimationFrame(go);setTimeout(go,400)}
   else{
+    if(h!=='tour'&&TR.a&&!/^era-|^top$|^$/.test(h))tourStop();
     if(!onCover){view.innerHTML=cover();onCover=true;watchEras()}
+    if(h==='tour'){history.replaceState(null,'','#top');setTimeout(tourStart,300)}
     const el=/^era-[0-6]$/.test(h)?document.getElementById(h):null;
     if(el)el.scrollIntoView();else window.scrollTo(0,0);
   }
