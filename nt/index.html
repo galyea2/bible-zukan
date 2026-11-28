@@ -196,7 +196,7 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
  .kvlogo{top:17%}
  #kv .glow{top:58%}
  .scroll{display:none}
- #kv.has-front .front{bottom:-6%;left:-20%;right:-20%}
+ #kv.has-front .front{bottom:-7%;left:-12%;right:-12%}
  .kvc.k-out{display:none}
  .pc{width:44%;max-width:180px}
  .pc:nth-child(3n+2),.pc:nth-child(3n){margin-top:0}
@@ -309,9 +309,9 @@ var kvh='';
 KV.forEach(function(k,i){
  var mob=matchMedia('(max-width:960px)').matches;
  var w=mob?(k[3]*2.5):k[3];
- var left=mob?({mary:13,peter:36,jesus:60,paul:84}[k[0]]||k[1]):k[1];
+ var left=mob?({mary:17,peter:38,jesus:60,paul:82}[k[0]]||k[1]):k[1];
  if(mob&&k[0]==='zacchaeus')return;
- kvh+='<a class="kvc '+k[4]+'" href="#p/'+k[0]+'" style="left:'+left+'%;bottom:'+(mob?({jesus:5,mary:9,peter:4,paul:6}[k[0]]):k[2])+'%;width:'+w+'vw;max-width:'+(k[0]==='jesus'?300:240)+'px"><div class="fl" style="animation-delay:-'+(i*0.9)+'s"><img src="'+img(k[0])+'" alt="'+byId[k[0]].n+'"></div></a>';
+ kvh+='<a class="kvc '+k[4]+'" href="#p/'+k[0]+'" style="left:'+left+'%;bottom:'+(mob?({jesus:5,mary:9,peter:4,paul:6}[k[0]]):k[2])+'%;width:'+(mob?'min('+w+'vw,'+(k[3]*1.55)+'vh)':w+'vw')+';max-width:'+(k[0]==='jesus'?300:240)+'px"><div class="fl" style="animation-delay:-'+(i*0.9)+'s"><img src="'+img(k[0])+'" alt="'+byId[k[0]].n+'"></div></a>';
 });
 document.getElementById('kvchars').innerHTML=kvh;
 
