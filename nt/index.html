@@ -320,7 +320,7 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 <div id="pm" role="dialog" aria-modal="true"><div class="box"><button class="x" aria-label="閉じる">×</button><div class="fig"><img alt=""></div><div class="tx"></div></div></div>
 <div id="notice"><div class="box"><span class="sc">Welcome</span>この図鑑の文章や絵は、有志が手づくりしたものです。<br>聖書についてくわしく知りたいときは、聖書そのものや、教会など聖書にくわしい方にもぜひ聞いてみてください。<br><button>はじめる</button></div></div>
 
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script>
 (function(){
 var E=NT_ERAS,P=NT_PEOPLE,ROMAN=['I','II','III','IV','V','VI','VII'];
@@ -405,7 +405,7 @@ rs();addEventListener('resize',rs);
 var HAS=window.NT_ASSETS||[];function tryImg(src,ok){if(HAS.indexOf(src.replace('img/',''))<0)return;var i=new Image();i.onload=function(){ok(src)};i.src=src}
 var mob=matchMedia('(max-width:960px)').matches,kv=document.getElementById('kv');
 tryImg(mob?'img/kv_sp.webp':'img/kv_pc.webp',function(s){kv.style.setProperty('--kvimg','url('+s+')');kv.classList.add('has-kv')});
-tryImg('img/kv_front.webp',function(s){document.body.style.setProperty('--frontimg','url('+s+')');kv.classList.add('has-front')});
+tryImg('img/kv_front2.webp',function(s){document.body.style.setProperty('--frontimg','url('+s+')');kv.classList.add('has-front')});
 tryImg('img/story_house.webp',function(s){var h=document.getElementById('house');h.classList.add('real');h.innerHTML='<img class="st" src="'+s+'" alt="新約聖書の物語の家">'});
 tryImg('img/ribbon.webp',function(s){document.body.style.setProperty('--ribbonimg','url('+s+')');document.body.classList.add('has-ribbon')});
 function dove(){return '<div class="rig dove"><div class="dove-fly" style="position:absolute;inset:0"><img class="w2" src="img/parts/dove3.webp" alt=""><img class="bd" src="img/parts/dove1.webp" alt=""><img class="w1" src="img/parts/dove2.webp" alt=""></div></div>'}
