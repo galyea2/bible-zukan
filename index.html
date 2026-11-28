@@ -1186,10 +1186,18 @@ function audioBox(p){const S=window.SCRIPTS&&SCRIPTS[p.id];if(!S)return'';const 
   return `<section class="sec2 alt"><div class="wrap"><h2><span>音声で学ぶ</span></h2><div class="au" id="au">
   <div class="autop"><button class="aupl" id="aupl" aria-label="再生">▶</button><div class="auti"><b>${esc(p.n.replace(/（.*）/,''))}のお話を聞く</b><small>約5分・聖書のことばは口語訳</small><div class="aubr"><i id="aubar"></i></div></div></div>
   <div class="auchs" id="auch">${chs}</div><div class="autr" id="autr">${tr}</div>
-  <div class="auopt">${TTS?`<label>はやさ <select id="aurate"><option value=".85">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.15">はやめ</option></select></label><label>声 <select id="auvoice"></select></label>`:''}</div>
-  <p class="aunt">${TTS?'お使いのスマホ・パソコンの読み上げ機能で読んでいます（無料）。声や読み方は端末によって変わります。':'この端末は読み上げ機能に対応していません。下の文を読んでみてください。'}</p></div></div></section>`}
+  <div class="auopt">${auHasFile(p.id)?`<label>はやさ <select id="aurate"><option value=".85">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.15">はやめ</option></select></label><audio id="auel" preload="none" src="media/voice_${p.id}.mp3"></audio>`:TTS?`<label>はやさ <select id="aurate"><option value=".85">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.15">はやめ</option></select></label><label>声 <select id="auvoice"></select></label>`:''}</div>
+  <p class="aunt">${auHasFile(p.id)?'AIの音声（Kokoro）で読んでいます。':TTS?'お使いのスマホ・パソコンの読み上げ機能で読んでいます（無料）。声や読み方は端末によって変わります。':'この端末は読み上げ機能に対応していません。下の文を読んでみてください。'}</p></div></div></section>`}
+function auHasFile(id){return (window.VOICE_FILES||[]).includes(id)}
+function auFileInit(p){const a=document.getElementById('auel'),pl=document.getElementById('aupl'),box=document.getElementById('au');AU.file=a;AU.marks=null;
+  fetch(`media/voice_${p.id}.json`).then(r=>r.json()).then(m=>{AU.marks=m}).catch(()=>{});
+  const sync=()=>{if(!AU.marks)return;const t=a.currentTime;let j=0;for(let k=0;k<AU.marks.length;k++){if(AU.marks[k]<=t+.05)j=k;else break}if(j!==AU.i){AU.i=j;auMark()}const bar=document.getElementById('aubar');if(bar&&a.duration)bar.style.width=(t/a.duration*100)+'%'};
+  a.ontimeupdate=sync;a.onplay=()=>{AU.on=true;auMark()};a.onpause=()=>{AU.on=false;auMark()};a.onended=()=>{AU.on=false;AU.i=0;auMark()};
+  pl.onclick=()=>{a.paused?a.play():a.pause()};
+  document.getElementById('aurate').onchange=e=>{a.playbackRate=+e.target.value};
+  box.querySelectorAll('[data-j]').forEach(el=>el.onclick=()=>{const go=()=>{if(AU.marks){a.currentTime=AU.marks[+el.dataset.j]||0;a.play()}};if(a.readyState<1){a.preload='auto';a.addEventListener('loadedmetadata',go,{once:true});a.load()}else go()});auMark()}
 function auInit(p){AU.gen++;if(TTS)speechSynthesis.cancel();AU.on=false;const S=window.SCRIPTS&&SCRIPTS[p.id];const box=document.getElementById('au');if(!S||!box)return;
-  AU.items=auParse(S);AU.i=0;AU.s=0;AU.pid=p.id;const pl=document.getElementById('aupl');if(!TTS){pl.disabled=true;pl.style.opacity=.4;return}
+  AU.items=auParse(S);AU.i=0;AU.s=0;AU.pid=p.id;if(AU.file){try{AU.file.pause()}catch(_){}AU.file=null}if(auHasFile(p.id)){auFileInit(p);return}const pl=document.getElementById('aupl');if(!TTS){pl.disabled=true;pl.style.opacity=.4;return}
   const fill=()=>{const sel=document.getElementById('auvoice');if(!sel)return;const vs=auPick();sel.innerHTML=vs.length?vs.map(v=>`<option${v===AU.voice?' selected':''}>${esc(v.name)}</option>`).join(''):'<option>日本語の声が見つかりません</option>'};
   fill();speechSynthesis.onvoiceschanged=fill;
   document.getElementById('auvoice').onchange=e=>{const v=auVoices().find(v=>v.name===e.target.value);if(v){AU.voice=v;try{localStorage.setItem('zukan-voice',v.name)}catch(_){}if(AU.on)auGo()}};
@@ -1199,7 +1207,7 @@ function auInit(p){AU.gen++;if(TTS)speechSynthesis.cancel();AU.on=false;const S=
 function auMark(){const tr=document.getElementById('autr');if(!tr)return;tr.querySelectorAll('p').forEach(el=>el.classList.toggle('now',+el.dataset.j===AU.i&&AU.on));
   const cur=tr.querySelector('p.now');if(cur)tr.scrollTop=cur.offsetTop-tr.offsetTop-60;
   let hj=-1;AU.items.forEach((o,j)=>{if(o.k==='h'&&j<=AU.i)hj=j});document.querySelectorAll('#auch button').forEach(b=>b.classList.toggle('cur',+b.dataset.j===hj));
-  const bar=document.getElementById('aubar');if(bar)bar.style.width=(AU.i/Math.max(1,AU.items.length-1)*100)+'%';
+  const bar=document.getElementById('aubar');if(bar&&!AU.file)bar.style.width=(AU.i/Math.max(1,AU.items.length-1)*100)+'%';
   const pl=document.getElementById('aupl');if(pl){pl.textContent=AU.on?'❚❚':'▶';pl.classList.toggle('on',AU.on);pl.setAttribute('aria-label',AU.on?'一時停止':'再生')}}
 function auStart(){if(!TTS)return;if(AU.i>=AU.items.length){AU.i=0;AU.s=0}AU.on=true;auGo()}
 function auStop(){AU.gen++;AU.on=false;speechSynthesis.cancel();auMark()}
@@ -1243,7 +1251,7 @@ function route(){document.querySelectorAll('.mystbox').forEach(m=>m.remove());
   const h=decodeURIComponent(location.hash.slice(1));
   let t="聖書図鑑 Vol.1 旧約聖書";cur=null;
   if(h==='eve'){location.replace('#adam');return}
-  if(TTS){AU.gen++;AU.on=false;speechSynthesis.cancel()}
+  if(AU.file){try{AU.file.pause()}catch(_){}AU.file=null}if(TTS){AU.gen++;AU.on=false;speechSynthesis.cancel()}
   if(byId[h]){cur=byId[h];view.innerHTML=person(cur);auInit(cur);t=`${cur.n}｜${t}`;onCover=false;setDot(cur.era);window.scrollTo(0,0)}
   else if(h==="notes"){view.innerHTML=notesPage();onCover=false;setDot(-1);window.scrollTo(0,0);t=`学習記録｜${t}`}
   else if(h==="about"){view.innerHTML=about();onCover=false;setDot(-1);window.scrollTo(0,0)}
