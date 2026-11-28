@@ -260,7 +260,7 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
  .kvlogo{top:17%}
  #kv .glow{top:58%}
  .scroll{display:none}
- #kv.has-front .front{bottom:-7%;left:-12%;right:-12%}
+ #kv.has-front .front{bottom:-4%;left:-12%;right:-12%;aspect-ratio:auto;height:22%;background-size:100% auto;background-position:center top}
  .kvc.k-out{display:none}
  .pc{min-width:0}
  .grid{gap:34px 56px;padding-right:50px}
@@ -384,7 +384,7 @@ function bub(p){return '<span class="bub'+(p.n.length>6?' lg':'')+'"><span class
 /* KV characters */
 /* トップ：イエス様を中央に、左右2人ずつ（奥ほど少し後ろに立つV字） */
 var KV=[['johna',21,3,1],['peter',35.5,5,2],['jesus',50,10,5],['paul',64.5,5,2],['stephen',79,3,1]];
-var KVM={johna:[11,3],peter:[30,5],jesus:[50,9],paul:[70,5],stephen:[89,3]};
+var KVM={johna:[11,12],peter:[30,14],jesus:[50,18],paul:[70,14],stephen:[89,12]};
 var kvh='',kmob=matchMedia('(max-width:960px)').matches;
 KV.forEach(function(k,i){
  var left=kmob?KVM[k[0]][0]:k[1],bot=kmob?KVM[k[0]][1]:k[2];
