@@ -268,6 +268,51 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
 .mapview .mhead{text-align:center;padding:40px 16px 0}
 .mapview .board{font-size:22px}
 .mapview .intro{max-width:720px;margin:18px auto 0;font-size:14px;line-height:2;background:#fffdf5;border-radius:12px;padding:10px 18px}
+/* ---- 地図：時代ステップ式 ---- */
+.mtabs{position:sticky;top:52px;z-index:3000;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:1360px;margin:16px auto 0;padding:10px 16px;background:linear-gradient(#f6efdcf2,#f6efdcf2);backdrop-filter:blur(4px)}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs button{flex:none;display:flex;align-items:center;gap:7px;font:13px/1 "Mochiy Pop One",sans-serif;border:2px solid #0000;border-radius:22px;padding:7px 14px 7px 7px;cursor:pointer;color:#3d3528;background:#fffdf5;box-shadow:0 2px 0 #6e4a2222;transition:.2s}
+.mtabs button b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);font:700 12px/1 "Noto Sans JP",sans-serif}
+.mtabs button.all{padding-left:14px}
+.mtabs button.on{background:var(--c);border-color:#6e4a22;box-shadow:0 3px 0 #6e4a2240;transform:translateY(-1px)}
+.mtabs button.on b{background:#fffdf5}
+.maps2{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:20px;max-width:1360px;margin:14px auto 0;padding:0 16px;align-items:start}
+.maps2 .mstage{position:sticky;top:112px}
+.maps2 .mpw.off{display:none}
+.maps2.all{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.maps2.all .mstage{position:relative;top:0;display:contents}
+.maps2.all .mpw.off{display:block}
+.maps2.all .mswitch,.maps2.all .mside{display:none}
+.maps2:not(.all) #mp-inset{max-width:560px;margin:0 auto}
+.mswitch{display:flex;gap:6px;margin-bottom:8px}
+.mswitch button{flex:1;font:13px/1 "Mochiy Pop One",sans-serif;padding:9px 10px;border-radius:10px;border:2px solid #a9783f;background:#fffdf5;color:#6e4a22;cursor:pointer}
+.mswitch button i{font-style:normal;font-size:11px;margin-left:6px;background:#a9783f22;border-radius:8px;padding:2px 6px}
+.mswitch button.on{background:#a9783f;color:#fff}.mswitch button.on i{background:#fff3}
+.mside{background:#fffdf5;border:3px solid #a9783f;border-radius:14px;padding:14px;box-shadow:0 6px 0 #6e4a2233}
+.mstep{display:flex;align-items:center;gap:8px}
+.mstep button{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid #a9783f;background:#fff;color:#a9783f;cursor:pointer;font-size:13px}
+.mstep button:hover{background:#a9783f;color:#fff}
+.mttl{flex:1;text-align:center;font:18px/1.35 "Mochiy Pop One",sans-serif;color:#5a3418}
+.mttl small{display:block;width:max-content;margin:0 auto 3px;font-size:11px;background:var(--c);border-radius:10px;padding:2px 10px;color:#3d3528}
+.mdesc{font-size:13px;line-height:1.9;margin:10px 2px 12px;color:#4e4636}
+.mcards{display:flex;flex-direction:column;gap:7px;max-height:calc(100vh - 330px);overflow:auto;padding-right:4px}
+.mcard{display:flex;align-items:center;gap:9px;text-decoration:none;color:#3d3528;background:#fff;border:2px solid #0000;border-left:6px solid var(--ec);border-radius:10px;padding:6px 10px 6px 6px;box-shadow:0 2px 0 #6e4a2218;transition:.15s}
+.mcard .no{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ec);font:700 13px/1 "Noto Sans JP",sans-serif}
+.mcard img,.mcard .ph{flex:none;width:38px;height:50px;object-fit:contain;object-position:bottom}
+.mcard .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mcard strong{font:14px/1.3 "Mochiy Pop One",sans-serif}
+.mcard em{font-style:normal;font-size:11.5px;line-height:1.5;color:#6b6152;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mcard .go{font-style:normal;color:#a9783f}
+.mcard:hover,.mcard.hl{border-color:#a9783f;transform:translateX(3px)}
+.mcard.dim{opacity:.6}
+.moth{font-size:12px;color:#6b6152;margin:8px 2px 0}.moth button{font:inherit;color:#3f7fa0;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
+.mw.hl{z-index:9000!important}.mw.hl .fig img{transform:scale(1.12);filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #ffd86b)}
+.mw .fig img{transition:transform .2s}
+.maps2:not(.all) .mleg{display:none!important}
+.maps2:not(.all) .mw .mnum{display:grid!important;place-items:center;position:absolute;top:-8px;right:-10px;min-width:22px;height:22px;padding:0 4px;border-radius:11px;background:var(--ec,#a9783f);border:2px solid #fffdf5;font:700 12px/1 "Noto Sans JP",sans-serif;color:#3d3528;box-shadow:0 2px 3px #0003;z-index:2}
+.mapview.sm .mp svg.ln .rt{animation:rtdash 1.2s linear infinite}
+@keyframes rtdash{to{stroke-dashoffset:-26}}
+@media(max-width:860px){.maps2{grid-template-columns:minmax(0,1fr);padding:0 8px;gap:12px}.maps2 .mstage{position:relative;top:0}.mcards{max-height:none}.mtabs{top:48px;padding:8px}.mtabs button{font-size:11.5px}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px auto 0;max-width:980px;padding:0 12px}
 .chips button{font:13px/1 "Mochiy Pop One",sans-serif;border:2px solid #0000;border-radius:20px;padding:9px 14px;cursor:pointer;color:#3d3528;background:var(--c,#fff);opacity:.55}
 .chips button.on{opacity:1;border-color:#6e4a22;box-shadow:0 3px 0 #6e4a2240}
@@ -1320,7 +1365,7 @@ function route(){document.querySelectorAll('.mystbox').forEach(m=>m.remove());
   else if(h==="notes"){view.innerHTML=notesPage();onCover=false;setDot(-1);window.scrollTo(0,0);t=`学習記録｜${t}`}
   else if(h==="audio"){tourStop();view.innerHTML=audioPage();onCover=false;setDot(-1);window.scrollTo(0,0);t=`音声で学ぶ｜${t}`}
   else if(h==="about"){view.innerHTML=about();onCover=false;setDot(-1);window.scrollTo(0,0)}
-  else if(h==="map"){view.innerHTML=mapPage();onCover=false;setDot(-1);window.scrollTo(0,0);t=`地図でみる｜${t}`;mapEra=-1;
+  else if(h==="map"){view.innerHTML=mapPage();onCover=false;setDot(-1);window.scrollTo(0,0);t=`地図でみる｜${t}`;mapEra=0;
     const go=()=>layoutMap();document.querySelectorAll('.mp>img').forEach(im=>im.complete?0:im.addEventListener('load',go));requestAnimationFrame(go);setTimeout(go,400)}
   else{
     if(h!=='tour'&&TR.a&&!/^era-|^top$|^$/.test(h))tourStop();
@@ -1356,21 +1401,42 @@ function mapPanel(k,ar){
   const b=MB[k],ps=P.filter(p=>p.id!=='eve'&&LOC[p.id]&&(k==='inset'?inB(MB.inset,LOC[p.id]):!inB(MB.inset,LOC[p.id])));
   const lab=PL[k].map(([t,lo,la,c])=>{const [x,y]=prc(b,[lo,la]);return `<span class="pl ${c}" style="left:${x}%;top:${y}%">${t}</span>`}).join('');
   const n0=k==='inset'?mapPanel.nMain:0;if(k==='main')mapPanel.nMain=ps.length;
-  const ws=ps.map((p,j)=>{const [x,y]=prc(b,LOC[p.id]);return whoHTML(p,`--ec:${ECOL[p.era]}`,'mw',x>62).replace('class="who','data-x="'+x+'" data-y="'+y+'" data-e="'+p.era+'" data-id="'+p.id+'" class="who').replace(/<\/(a|div)>$/,`<b class="mnum">${n0+j+1}</b></$1>`)}).join('');
+  const ws=ps.map((p,j)=>{const [x,y]=prc(b,LOC[p.id]);return whoHTML(p,`--ec:${ECOL[p.era]}`,'mw',x>62).replace('class="who','data-x="'+x+'" data-y="'+y+'" data-e="'+p.era+'" data-id="'+p.id+'" class="who').replace(/<\/(a|div)>$/,`<b class="mnum" data-n="${n0+j+1}">${n0+j+1}</b></$1>`)}).join('');
   const leg=ps.map((p,j)=>`<a class="ml" href="#${p.id}" data-e="${p.era}" style="--ec:${ECOL[p.era]}"><b>${n0+j+1}</b><span>${esc(p.n.replace(/（.*）/,''))}</span></a>`).join('');
   return `<div class="mpw"><div class="mp" id="mp-${k}"><img src="img/w/map_${k}.webp" alt="" width="${k==='main'?2000:1000}" height="${k==='main'?1431:1897}"><span class="cap">${k==='main'?'聖書の世界':'拡大図：カナンの地'}</span>${lab}<svg class="ln"></svg>${ws}</div><div class="mleg">${leg}</div></div>`;
 }
 function mapPage(){
-  return `<section class="mapview"><div class="mhead"><span class="board"><i class="leaf l1"></i>地図でみる<i class="leaf l2"></i></span>
-  <p class="intro">人物たちを、活やくした場所にならべました。カナンの地には人が集まっているので、<span class="pc">右</span><span class="sp">下</span>に大きくした地図があります。<br>上のボタンで時代をえらぶと、その時代の人だけが出てきます。場所はおおよその位置です。<span class="sp">キャラの番号と名前は、それぞれの地図の下の一覧で見られます。</span></p>
-  <div class="chips" id="chips"><button class="on" data-e="-1" style="--c:#fff">すべて</button>${E.map((e,i)=>`<button data-e="${i}" style="--c:${ECOL[i]}">${esc(e[0])}</button>`).join('')}</div></div>
-  <div class="maps">${mapPanel('main')}${mapPanel('inset')}</div></section>`;
+  return `<section class="mapview sm"><div class="mhead"><span class="board"><i class="leaf l1"></i>地図でみる<i class="leaf l2"></i></span>
+  <p class="intro">時代をひとつずつえらんで、人物たちが活やくした場所をたどりましょう。線は時代の流れの順に、人物から人物へつないでいます。場所はおおよその位置です。</p></div>
+  <div class="mtabs" id="chips">${E.map((e,i)=>`<button data-e="${i}" style="--c:${ECOL[i]}"><b>${i+1}</b>${esc(e[0])}</button>`).join('')}<button data-e="-1" class="all" style="--c:#fff">ぜんぶ見る</button></div>
+  <div class="maps2"><div class="mstage"><div class="mswitch" id="mswitch"><button data-k="main">聖書の世界</button><button data-k="inset">カナンの地（拡大）</button></div>${mapPanel('main')}${mapPanel('inset')}</div>
+  <aside class="mside"><div class="mstep"><button class="mprev" aria-label="前の時代">◀</button><div class="mttl" id="mttl"></div><button class="mnext" aria-label="次の時代">▶</button></div><p class="mdesc" id="mdesc"></p><div class="mcards" id="mcards"></div></aside></div></section>`;
+}
+let mapPanelK='main';
+function mapSide(){
+  const tl=document.getElementById('mttl');if(!tl)return;
+  const all=mapEra<0;document.querySelector('.maps2').classList.toggle('all',all);
+  document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',+b.dataset.e===mapEra));
+  if(all){tl.innerHTML='ぜんぶの時代';document.getElementById('mdesc').textContent='すべての人物を、ふたつの地図にならべています。時代のボタンをえらぶと、その時代だけをくわしく見られます。';document.getElementById('mcards').innerHTML='';return}
+  const e=E[mapEra];tl.innerHTML=`<small style="--c:${ECOL[mapEra]}">時代 ${mapEra+1} / ${E.length}</small>${esc(e[0])}`;document.getElementById('mdesc').textContent=e[1]||'';
+  const ps=P.filter(p=>p.era===mapEra&&p.id!=='eve'&&LOC[p.id]);
+  const cnt={main:0,inset:0};ps.forEach(p=>cnt[inB(MB.inset,LOC[p.id])?'inset':'main']++);
+  if(!mapSide.manual)mapPanelK=cnt.inset>cnt.main?'inset':'main';mapSide.manual=false;
+  document.querySelectorAll('.mpw').forEach(w=>w.classList.toggle('off',w.querySelector('.mp').id!=='mp-'+mapPanelK));
+  document.querySelectorAll('#mswitch button').forEach(b=>{b.classList.toggle('on',b.dataset.k===mapPanelK);b.querySelector('i')?.remove();const n=cnt[b.dataset.k];b.insertAdjacentHTML('beforeend',`<i>${n}人</i>`)});
+  const vis=ps.filter(p=>(inB(MB.inset,LOC[p.id])?'inset':'main')===mapPanelK),oth=ps.filter(p=>!vis.includes(p));
+  const card=(p,k,dim)=>{const s=pic(p);return `<a class="mcard${dim?' dim':''}" href="#${p.id}" data-id="${p.id}" style="--ec:${ECOL[p.era]}"><b class="no">${k}</b>${s?`<img src="${s}" alt="" loading="lazy">`:'<span class="ph"></span>'}<span class="tx"><strong>${esc(p.n)}</strong><em>${esc(p.one||'')}</em></span><i class="go">➜</i></a>`};
+  let h=vis.map((p,k)=>card(p,k+1)).join('');
+  if(oth.length)h+=`<p class="moth">もうひとつの地図にいる人（<button data-k="${mapPanelK==='main'?'inset':'main'}">切りかえる</button>）</p>`+oth.map(p=>card(p,'・',1)).join('');
+  document.getElementById('mcards').innerHTML=h;
 }
 function layoutMap(){
+  mapSide();
   document.querySelectorAll('.mp').forEach(mp=>{
     const W=mp.clientWidth,H=mp.clientHeight;if(!W)return;const nw=W<500?7.5:11,mob=matchMedia('(max-width:760px)').matches;
     mp.parentNode.querySelectorAll('.ml').forEach(l=>l.classList.toggle('hide',!(mapEra<0||+l.dataset.e===mapEra)));
-    const sc=(mob?Math.max(.5,W/620):W<500?Math.max(.42,W/700):Math.max(.7,Math.min(1,W/700)))*.34*(mapEra<0?1:1.55);
+    if(mapEra>=0){let k=0;mp.querySelectorAll('.who').forEach(w=>{if(+w.dataset.e===mapEra){const n=w.querySelector('.mnum');if(n)n.textContent=++k}})}else{let k=0;mp.querySelectorAll('.who .mnum').forEach(n=>n.textContent=n.dataset.n||n.textContent)}
+    const sc=(mob?Math.max(.5,W/620):W<500?Math.max(.42,W/700):Math.max(.7,Math.min(1,W/700)))*.34*(mapEra<0?1:1.9);
     const it=[...mp.querySelectorAll('.who')].filter(w=>{const on=mapEra<0||+w.dataset.e===mapEra;w.classList.toggle('hide',!on);return on}).map(w=>{
       const p=byId[w.dataset.id],g=GRP[p.id]?GRP[p.id].map(id=>byId[id]):[p];
       const h=hh(p)*sc,fw=g.reduce((a,q)=>a+hh(q)*sc*ar(q),0),wd=mob?Math.max(fw,16)+8:Math.max(fw,(g.map(q=>q.n).join('と').length*nw+10));
@@ -1390,12 +1456,19 @@ function layoutMap(){
       const k=Math.round(a.ax)+','+Math.round(a.ay);
       if(Math.hypot(a.x-a.ax,a.y-a.ay)>6)svg+=`<line x1="${a.ax}" y1="${a.ay}" x2="${a.x}" y2="${a.y-2}" stroke="#7a5a3a" stroke-width="1.3" stroke-dasharray="3 3"/>`;
       if(!pins.has(k)){pins.add(k);svg+=`<circle cx="${a.ax}" cy="${a.ay}" r="4" fill="#b5523b" stroke="#fff" stroke-width="2"/>`}}
+    if(mapEra>=0&&it.length>1){const c=ECOL[mapEra],pts=[];it.slice().sort((a,b)=>P.indexOf(byId[a.w.dataset.id])-P.indexOf(byId[b.w.dataset.id])).forEach(a=>{const l=pts[pts.length-1];if(!l||Math.hypot(l[0]-a.ax,l[1]-a.ay)>8)pts.push([a.ax,a.ay])});
+      let rt='';for(let q=1;q<pts.length;q++){const [x1,y1]=pts[q-1],[x2,y2]=pts[q],mx=(x1+x2)/2-(y2-y1)*.18,my=(y1+y2)/2+(x2-x1)*.18;rt+=`<path d="M${x1},${y1} Q${mx},${my} ${x2},${y2}" fill="none" stroke="#6e4a22" stroke-width="5" stroke-linecap="round" opacity=".18"/><path class="rt" d="M${x1},${y1} Q${mx},${my} ${x2},${y2}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#ah${mapEra})" style="animation-delay:${q*.25}s"/>`}
+      svg=`<defs><marker id="ah${mapEra}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${c}" stroke="#6e4a22" stroke-width="1"/></marker></defs>`+rt+svg}
     mp.querySelector('svg.ln').innerHTML=svg;
   });
 }
 addEventListener('resize',()=>{if(document.querySelector('.mapview'))layoutMap()});
+view.addEventListener('mouseover',e=>{const c=e.target.closest('.mcard,.mw');if(!c||!document.querySelector('.mapview.sm'))return;const id=c.dataset.id;document.querySelectorAll('.mcard,.mw').forEach(x=>x.classList.toggle('hl',x.dataset.id===id))});
+view.addEventListener('mouseout',e=>{if(e.target.closest('.mcard,.mw'))document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'))});
 view.addEventListener('click',e=>{
-  const c=e.target.closest('#chips button');if(c){mapEra=+c.dataset.e;document.querySelectorAll('#chips button').forEach(b=>b.classList.toggle('on',b===c));layoutMap();return}
+  const c=e.target.closest('#chips button');if(c){mapEra=+c.dataset.e;layoutMap();c.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});return}
+  const sw=e.target.closest('#mswitch button,.moth button');if(sw){mapPanelK=sw.dataset.k;mapSide.manual=true;layoutMap();return}
+  const st=e.target.closest('.mprev,.mnext');if(st){mapEra=Math.max(0,Math.min(E.length-1,(mapEra<0?0:mapEra)+(st.classList.contains('mnext')?1:-1)));layoutMap();const t=document.querySelector('#chips button.on');t&&t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});return}
   const pvb=e.target.closest('#pv .scr,#pv [data-pv]');if(pvb){const fs=pvb.dataset.pv==='fs';const v=pvStart();if(fs)pvFull(v)}
 });
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){try{screen.orientation.unlock()}catch(_){}}});
