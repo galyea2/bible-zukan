@@ -871,6 +871,17 @@ footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color
 .au .auopt select{font:13px "Noto Sans JP",sans-serif;border:2px solid var(--ink);border-radius:8px;padding:4px 6px;background:#fff;color:var(--ink);max-width:220px}
 .au .aunt{font-size:12px;color:var(--sub);line-height:1.7;margin:8px 0 0}
 
+.mbtn.nt{background:linear-gradient(135deg,#1f868d,#0f5b65);box-shadow:0 4px 0 #0a3f47;position:relative;overflow:hidden}
+.mbtn.nt::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:ntshine 3.2s ease-in-out infinite}
+@keyframes ntshine{0%,60%{left:-60%}100%{left:130%}}
+.ntjump{position:fixed;right:10px;bottom:98px;z-index:41;width:88px;height:88px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:#fff;background:radial-gradient(circle at 35% 30%,#3aa9ad,#0f5b65 75%);border:3px solid #f3e2a8;box-shadow:0 4px 0 #0a3f47,0 0 0 0 rgba(58,169,173,.6);font-family:"Mochiy Pop One",sans-serif;line-height:1.1;animation:ntpulse 2.6s ease-out infinite;transition:transform .2s}
+.ntjump:hover{transform:scale(1.08) rotate(-4deg)}
+.ntjump .d{font-size:18px;line-height:1}.ntjump b{font-size:17px;font-weight:400;margin-top:1px}.ntjump small{font-size:9px;letter-spacing:.05em}.ntjump i{font-style:normal;font-size:11px;color:#f3e2a8;margin-top:1px}
+@keyframes ntpulse{0%{box-shadow:0 4px 0 #0a3f47,0 0 0 0 rgba(58,169,173,.55)}70%{box-shadow:0 4px 0 #0a3f47,0 0 0 16px rgba(58,169,173,0)}100%{box-shadow:0 4px 0 #0a3f47,0 0 0 0 rgba(58,169,173,0)}}
+@media (max-width:700px){.ntjump{width:70px;height:70px;bottom:92px;right:8px}.ntjump .d{font-size:14px}.ntjump b{font-size:14px}.ntjump small{font-size:8px}}
+.nlink.ntl{display:inline-block;margin-bottom:8px;color:#fff3c0;font-weight:700;text-decoration:none}
+.mbtn.nvgo{margin-top:22px}
+.mbtn.nt,.mbtn.nt b{color:#fff!important}
 .mbtn.au{background:#7a5aa8;box-shadow:0 4px 0 #533a7a}
 .aub{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;margin:2px 0 8px;text-decoration:none;background:#fff;color:#533a7a;border:2.5px solid #7a5aa8;border-radius:999px;padding:4px 12px;font:400 13px/1.3 "Mochiy Pop One",sans-serif;box-shadow:0 2px 0 #533a7a55}
 .aub small{font:11px "Noto Sans JP",sans-serif;color:var(--sub)}@media(max-width:760px){.aub small{display:none}}
@@ -903,6 +914,7 @@ footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color
 <button type="button" class="hback" id="hback" aria-label="1つ前にもどる">◀ もどる</button><button class="ribbon" id="open" aria-label="もくじをひらく"><i></i>もくじ</button>
 <nav class="dots" id="dots" aria-label="時代"></nav>
 <a class="back" id="back" href="#top" hidden><svg viewBox="0 0 54 40" aria-hidden="true"><path d="M27 8 Q16 2 3 4 V36 Q16 34 27 39 Q38 34 51 36 V4 Q38 2 27 8Z" fill="#fff"/><path d="M27 8 V39" stroke="#c8463c" stroke-width="2"/></svg>表紙に<br>もどる</a>
+<a class="ntjump" href="https://galyea2.github.io/bible-zukan/nt/" target="_blank" rel="noopener" aria-label="新約バージョンへ"><span class="d">🕊</span><b>新約</b><small>バージョン</small><i>➜</i></a>
 <a class="pagetop" href="#" id="ptop">▲<br>PAGE<br>TOP</a>
 <div class="menu" id="menu"><div class="in tex"><button class="x" id="close" aria-label="とじる">✕</button><h2>もくじ</h2><ul id="toc"></ul></div></div>
 <main id="view"></main>
@@ -911,7 +923,7 @@ footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color
 <p>文章や音声は心をこめて確かめていますが、まちがっている所があるかもしれません。</p>
 <p class="nk">この図鑑で聖書に興味をもったら、ぜひ教会の牧師さんなど、聖書にくわしい方に直接お話を聞いてみてください。</p>
 <button type="button" id="nok">わかりました</button></div></div>
-<footer><div class="wrap">※人物の絵は、AIを使って描いたイメージです。聖書の時代の人の写真や肖像画は残っていないので、聖書の記事と当時の暮らしをもとに想像して描きました。地図の位置はおおよそです。<br><button type="button" class="nlink" id="nopen">この図鑑について（有志による制作です）</button></div></footer>
+<footer><div class="wrap">※人物の絵は、AIを使って描いたイメージです。聖書の時代の人の写真や肖像画は残っていないので、聖書の記事と当時の暮らしをもとに想像して描きました。地図の位置はおおよそです。<br><a class="nlink ntl" href="https://galyea2.github.io/bible-zukan/nt/" target="_blank" rel="noopener">新約バージョン（Vol.2）をひらく ➜</a><br><button type="button" class="nlink" id="nopen">この図鑑について（有志による制作です）</button></div></footer>
 
 <script src="data.js"></script><script src="links.js"></script><script src="noah.js"></script><script src="abraham.js"></script><script src="audio.js"></script><script src="tour.js"></script>
 <script src="isaac.js"></script>
@@ -1070,7 +1082,7 @@ function nextVol(){return `<section class="nextv" id="next"><div class="nvbg"></
   <div class="nvfig"><span class="nvlight"></span><img src="img/w/c_jesus_sil.webp" alt="シルエットの人物"></div>
   <p class="nv2">約束は、ひとりの方へとつながっていく。</p>
   <p class="nv3"><span>新約聖書へ つづく</span></p>
-  <p class="nv4">聖書図鑑 Vol.2 新約聖書（準備中）</p></div></section>`}
+  <a class="mbtn nt nvgo" href="https://galyea2.github.io/bible-zukan/nt/" target="_blank" rel="noopener">聖書図鑑 Vol.2 新約聖書をひらく <b>✦</b></a></div></section>`}
 function cover(){
   return `<section class="cover land zk" id="top"><div class="zkbg" aria-hidden="true"><img class="zkimg" src="img/w/cover_bg.webp" alt="" onerror="this.remove()"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="zlab l1">No.01 ─ OLD TESTAMENT</span><span class="zlab l2">BIBLE ENCYCLOPEDIA</span><span class="spec s1"></span><span class="spec s2"></span></div><div class="in wrap">
    <h1 class="title"><img class="logo-t" src="img/w/title_logo.webp" width="1200" height="${Math.round(1200*504/1200)}" alt="聖書図鑑 ～Vol.1 旧約聖書～"></h1>
@@ -1082,7 +1094,7 @@ function cover(){
       <p class="pvc">まずはこの動画から ─ 約4分30秒・音が出ます</p>
       <div class="pvb"><button type="button" class="pbtn" data-pv="play">▶ ここで再生</button><button type="button" class="pbtn fs" data-pv="fs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>全画面で見る</button></div>
     </div></div>
-    <div class="side"><a class="mbtn" href="#era-0">時代でめぐる <b>➜</b></a><a class="mbtn map" href="#map">地図でめぐる <b>➜</b></a><a class="mbtn au" href="#audio">音声で学ぶ <b>🎧</b></a><a class="mbtn note" href="#notes">学習記録 <b>✎</b></a></div>
+    <div class="side"><a class="mbtn" href="#era-0">時代でめぐる <b>➜</b></a><a class="mbtn map" href="#map">地図でめぐる <b>➜</b></a><a class="mbtn au" href="#audio">音声で学ぶ <b>🎧</b></a><a class="mbtn note" href="#notes">学習記録 <b>✎</b></a><a class="mbtn nt" href="https://galyea2.github.io/bible-zukan/nt/" target="_blank" rel="noopener">新約バージョンへ <b>✦</b></a></div>
    </div>
    <p class="scrollhint">下へスクロールして、時代をめぐろう</p></div></section>${E.map((e,i)=>eraScene(i)).join("")}${nextVol()}`;
 }
