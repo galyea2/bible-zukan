@@ -68,7 +68,7 @@ window.NT_PEOPLE=[
 ];
 
 // ChatGPTで作った背景素材を img/ に入れたら、ここにファイル名を追加
-window.NT_ASSETS=['kv_pc.webp','kv_sp.webp','kv_front2.webp','story_house.webp','ribbon.webp','footer.webp','bg2_e1.webp','bg2_e2.webp','bg2_e3.webp','bg2_e4.webp','bg2_e5.webp','bg2_e6.webp','bg2_e7.webp','frame.webp','parts','wind.webp','dove_fly.webp','stone.webp'];
+window.NT_ASSETS=['kv_pc.webp','kv_sp.webp','kv_front2.webp','story_house.webp','ribbon.webp','footer.webp','bg2_e1.webp','bg2_e2.webp','bg2_e3.webp','bg2_e4.webp','bg2_e5.webp','bg2_e6.webp','bg2_e7.webp','frame.webp','parts','wind.webp','dove_fly.webp','stone.webp','wind_up.webp'];
 
 // 実寸（cm、頭のてっぺん〈帽子・冠をふくむ〉まで。座る・かがむ人はその姿勢の高さ）と、
 // 画像の中で頭のてっぺんがある位置（上から何割か）。全員を同じ倍率で表示するために使う。
