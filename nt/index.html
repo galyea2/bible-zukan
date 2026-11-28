@@ -114,20 +114,26 @@ section{position:relative}
 #kv .olivebr{position:absolute;right:0;top:17%;width:clamp(200px,23vw,340px);z-index:6;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,30,40,.4));transform-origin:100% 40%;animation:sway 7s ease-in-out infinite}
 @keyframes sway{50%{transform:rotate(-1.2deg)}}
 /* 五旬節の演出 */
-.windfx{position:absolute;left:0;right:0;bottom:4%;height:66%;z-index:9;pointer-events:none}
-.windfx svg{width:100%;height:100%}
-.windfx path{fill:none;stroke:#e9fffb;stroke-linecap:round;stroke-dasharray:170 1400;stroke-dashoffset:170;opacity:0;filter:drop-shadow(0 0 4px rgba(255,255,255,.8))}
-.windfx.go path{animation:wind 1.7s ease-in forwards}
-@keyframes wind{0%{stroke-dashoffset:170;opacity:0}15%{opacity:.75}100%{stroke-dashoffset:-1300;opacity:0}}
+.windfx{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
+.windfx .wimg{position:absolute;right:-60%;top:28%;width:120%;opacity:0;mix-blend-mode:screen;animation:wsweep 3.2s cubic-bezier(.4,.05,.3,1) forwards}
+@keyframes wsweep{0%{transform:translateX(0);opacity:0}20%{opacity:.95}80%{opacity:.8}100%{transform:translateX(-120%);opacity:0}}
+.windfx .wisp{position:absolute;right:-40%;height:3px;border-radius:50%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(240,255,252,.9) 40%,rgba(255,248,215,.95) 60%,rgba(255,255,255,0));filter:blur(1.2px) drop-shadow(0 0 6px rgba(255,255,255,.8));opacity:0;animation:wisp 2.4s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes wisp{0%{transform:translateX(0) scaleX(.4);opacity:0}25%{opacity:.9}100%{transform:translateX(-170vw) scaleX(1.3);opacity:0}}
 .kvc.gust img{animation:gust 1.3s ease-in-out 2;transform-origin:50% 100%}
 @keyframes gust{0%,100%{transform:none}40%{transform:skewX(-2.5deg) translateX(-5px)}70%{transform:skewX(1deg)}}
 .kvc img{transition:filter 2s ease}
-.kvc.filled img{filter:drop-shadow(0 18px 22px rgba(0,15,22,.55)) drop-shadow(0 0 18px rgba(255,238,175,.75))}
-.kvc .fl{position:relative}
-.tongue{position:absolute;width:32px;height:32px;margin-left:-16px;transform:scale(0);animation:tin .9s cubic-bezier(.2,1.4,.4,1) forwards;pointer-events:none}
-.tongue i{position:absolute;inset:0;border-radius:50% 0 50% 50%;transform:rotate(-45deg);background:radial-gradient(circle at 62% 38%,#fffef4 0,#fff3b8 26%,#ffc65a 56%,rgba(255,126,40,.0) 78%);box-shadow:0 0 16px 6px rgba(255,214,120,.55),0 0 36px 12px rgba(255,190,90,.25);animation:flick 1.1s ease-in-out .9s infinite alternate}
-@keyframes tin{to{transform:scale(1)}}
-@keyframes flick{0%{transform:rotate(-45deg) scale(1,1)}50%{transform:rotate(-41deg) scale(.92,1.1)}100%{transform:rotate(-49deg) scale(1.06,.95)}}
+.kvc .aura{position:absolute;left:0;bottom:0;z-index:-1;opacity:0;transform-origin:50% 100%;filter:brightness(0) invert(1) sepia(1) saturate(4) hue-rotate(-22deg) blur(9px);mix-blend-mode:screen;pointer-events:none}
+.kvc.filled .aura{animation:aurain 2.4s ease forwards,burn 1.6s ease-in-out 2.4s infinite alternate}
+.kvc .aura.b{filter:brightness(0) invert(1) blur(4px);transform:scale(1.015)}
+.kvc.filled .aura.b{animation:aurain2 2.4s ease forwards,burn2 1.2s ease-in-out 2.4s infinite alternate}
+@keyframes aurain{from{opacity:0;transform:scale(1)}to{opacity:.85;transform:scale(1.06,1.08)}}
+@keyframes aurain2{from{opacity:0}to{opacity:.45}}
+@keyframes burn{0%{opacity:.7;transform:scale(1.05,1.06) skewX(.6deg)}50%{opacity:.95;transform:scale(1.07,1.11) skewX(-.8deg)}100%{opacity:.75;transform:scale(1.06,1.09) skewX(.4deg)}}
+@keyframes burn2{from{opacity:.35}to{opacity:.55}}
+.ember{position:absolute;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:radial-gradient(circle,#fffbe6 0,#ffd97a 45%,rgba(255,180,80,0) 72%);pointer-events:none;animation:ember 2.6s ease-out forwards}
+@keyframes ember{0%{transform:translate(0,0) scale(1);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-120px) scale(.3);opacity:0}}
+.kvc .fl{position:relative;isolation:isolate}
+.kvc .fl>img:not(.aura){position:relative}
 #kv .spiritlight{position:absolute;left:50%;top:-10%;width:90%;height:90%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0,rgba(255,246,210,.45),rgba(255,240,200,.12) 45%,transparent 70%);opacity:0;transition:opacity 2.5s ease;z-index:2;pointer-events:none}
 #kv.spirit .spiritlight{opacity:1}
 #kv .dove{width:clamp(70px,6.5vw,110px);left:0;top:0;z-index:12;opacity:0;will-change:transform}
@@ -140,16 +146,16 @@ section{position:relative}
 #kv .dove.perch.flick .w1{animation:flap1 .45s ease-in-out 2}
 .spk{position:absolute;z-index:11;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:radial-gradient(circle,#fffef0 0,#fff6c8 35%,rgba(255,240,180,0) 70%);pointer-events:none;animation:spk 1.3s ease-out forwards}
 @keyframes spk{0%{transform:scale(1.6);opacity:1}100%{transform:translateY(14px) scale(.2);opacity:0}}
-#story .lamb{width:clamp(110px,13vw,180px);left:-120px;bottom:-30px}
-#story .dove{width:clamp(80px,9vw,130px);right:-90px;top:-30px}
+#story .lamb{width:clamp(110px,13vw,180px);right:-130px;bottom:-30px;transform:scaleX(-1)}
+#story .dove{width:clamp(80px,9vw,130px);left:-100px;top:-30px}
 #story .house-wrap{position:relative;max-width:560px;margin:0 auto}
 /* 漫画のナレーション枠 */
-.nbox{position:absolute;z-index:5;padding:16px 12px;background:linear-gradient(160deg,#fbf6e9,#efe5cc);border:2.5px solid #0b3f49;box-shadow:5px 6px 0 rgba(4,30,36,.55),0 10px 24px rgba(0,20,26,.35);opacity:0;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.nbox{position:absolute;z-index:5;padding:20px 15px;background:linear-gradient(160deg,#fbf6e9,#efe5cc);border:2.5px solid #0b3f49;box-shadow:5px 6px 0 rgba(4,30,36,.55),0 10px 24px rgba(0,20,26,.35);opacity:0;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .nbox::before{content:"";position:absolute;inset:4px;border:1px solid rgba(11,63,73,.45);pointer-events:none}
-.nbox span{display:block;writing-mode:vertical-rl;font-family:'SMB1',serif;font-weight:700;font-size:23px;letter-spacing:.2em;line-height:1.2;color:#0b3f49;text-shadow:none;white-space:nowrap}
+.nbox span{display:block;writing-mode:vertical-rl;font-family:'SMB1',serif;font-weight:700;font-size:27px;letter-spacing:.2em;line-height:1.45;color:#0b3f49;text-shadow:none;white-space:nowrap}
 .nbox.n1{top:7%;right:-7%;transform:translate(16px,-10px) rotate(1.5deg)}
-.nbox.n2{top:36%;left:50%;transform:translate(-50%,14px) scale(.92);padding:20px 15px}
-.nbox.n2 span{font-size:30px;letter-spacing:.26em}
+.nbox.n2{top:33%;left:50%;transform:translate(-50%,14px) scale(.92);padding:24px 18px}
+.nbox.n2 span{font-size:34px;letter-spacing:.26em}
 .nbox.n3{bottom:6%;left:-7%;transform:translate(-16px,10px) rotate(-1.5deg)}
 .house-wrap.show .nbox{opacity:1}
 .house-wrap.show .n1{transform:rotate(1.5deg);transition-delay:.4s}
@@ -169,7 +175,7 @@ section{position:relative}
 .stage .pc .bub{right:auto;left:50%;transform:translateX(-50%);bottom:-62px;width:80px;height:80px}
 .stage{gap:4%}
 .era.has-bg .side{display:none}
-.era.has-bg::before{content:"";position:absolute;left:-6%;right:-6%;top:-17vw;aspect-ratio:3/1;background:url(img/kv_front2.webp) center/100% 100% no-repeat;filter:drop-shadow(0 18px 16px rgba(0,25,32,.5)) drop-shadow(0 -4px 10px rgba(180,240,235,.12));pointer-events:none;z-index:2}
+
 .era{position:relative}
 #story{position:relative;overflow:visible!important}
 .era .lead{max-width:600px;margin:22px auto 0;font-size:15px;line-height:2.2;text-align:center;padding:0 24px}
@@ -281,7 +287,7 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .rv.is-show{opacity:1;transform:none}
-#eranav{position:fixed;right:0;top:50%;transform:translate(110%,-50%);z-index:45;display:flex;flex-direction:column;gap:7px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#eranav{position:fixed;right:0;top:50%;transform:translate(110%,-50%);z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:7px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 #eranav.on{transform:translate(0,-50%)}
 #eranav a{display:flex;align-items:center;justify-content:flex-start;gap:10px;height:42px;width:50px;padding-left:12px;border-radius:24px 0 0 24px;background:linear-gradient(90deg,rgba(232,246,243,.95),rgba(190,228,224,.95));color:#0b4652;box-shadow:0 3px 10px rgba(0,25,30,.35);overflow:hidden;white-space:nowrap;transition:width .35s cubic-bezier(.175,.885,.32,1.275),background .3s;text-shadow:none}
 #eranav a b{font-size:19px;min-width:26px;text-align:center;font-weight:400}
@@ -327,12 +333,11 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
  .pk .fig{height:185px}
  .frame{padding:56px 22px}
  .has-frame .frame{border-width:84px 44px 76px 44px;padding:0 10px 6px}
- #story .lamb{width:130px;left:-10px;bottom:-26px}
- #story .dove{width:70px;right:4px;top:-40px}
+ #story .lamb{width:110px;left:auto;right:-6px;bottom:-30px}
+ #story .dove{width:70px;right:auto;left:4px;top:-44px}
  #kv .dove{width:58px}
  #kv .olivebr{top:31%;width:150px}
- .tongue{width:16px;height:16px;margin-left:-8px}
- .nbox span{font-size:16px}.nbox.n2 span{font-size:20px}.nbox{padding:11px 8px}.nbox.n1{right:3%}.nbox.n3{left:-2%}
+ .nbox span{font-size:18px}.nbox.n2 span{font-size:23px}.nbox{padding:13px 9px}.nbox.n1{right:3%}.nbox.n3{left:-2%}
  .wd{font-size:12px;letter-spacing:.14em;padding:2px 10px 3px}
  .frame br,.copy br.d{display:none}
  .copy{font-size:14.5px}
@@ -365,7 +370,6 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
   <li><a href="#top" class="sc">Top</a></li>
   <li><a href="#story" class="sc">Story <small>はじまり</small></a></li>
   <li><a href="#people" class="sc">People <small>人物</small></a></li>
-  <li><a href="#flow" class="sc">Timeline <small>つながり</small></a></li>
   <li><a href="#about" class="sc">About <small>この図鑑</small></a></li>
  </ul>
  <a class="vol1" href="https://galyea2.github.io/bible-zukan/" target="_blank" rel="noopener">← Vol.1 旧約聖書へ</a>
@@ -385,12 +389,12 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
  <div id="kvchars"></div>
  <img class="olivebr" src="img/olive_branch.webp" alt="">
  <div class="front" data-px="-.12"></div>
- <a class="scroll sc" href="#story">Scroll<i></i></a>
+ 
 </section>
 
 <section id="story">
  <div class="head rv"><span class="sc">Story</span><span class="ja">新約聖書のものがたり</span></div>
- <div class="house-wrap"><div class="nbox n1"><span>神様の新しい約束が</span></div><div class="nbox n2"><span>成されていく</span></div><div class="nbox n3"><span>旧約歴史を土台にして</span></div><div class="house rv" id="house"><div class="nat"><img src="img/c_shepherds_s.webp" alt=""><img src="img/c_mary_s.webp" alt=""><img src="img/c_josephnt_s.webp" alt=""><img src="img/c_magi_s.webp" alt=""></div><span class="star"></span></div></div>
+ <div class="house-wrap"><div class="nbox n1"><span>神様の新しい<br>約束が</span></div><div class="nbox n2"><span>成されていく</span></div><div class="nbox n3"><span>旧約歴史を<br>土台にして</span></div><div class="house rv" id="house"><div class="nat"><img src="img/c_shepherds_s.webp" alt=""><img src="img/c_mary_s.webp" alt=""><img src="img/c_josephnt_s.webp" alt=""><img src="img/c_magi_s.webp" alt=""></div><span class="star"></span></div></div>
  <div class="copy rv">
   <p>いまから約二千年前。<br>ユダヤの小さな町ベツレヘムで、<br>ひとりの赤ちゃんが生まれました。</p>
   <p>その名は、イエス・キリスト。<br>漁師も、取税人も、病気の人も、<br>イエスに出会って、人生の転機を迎えました。</p>
@@ -399,11 +403,6 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
 </section>
 
 <div id="people"></div>
-
-<section id="flow">
- <div class="head rv"><span class="sc">Timeline</span><span class="ja">つながる7つの時代</span></div>
- <div class="vine rv" id="vine"></div>
-</section>
 
 <section id="about">
  <div class="head rv"><span class="sc">About</span><span class="ja">この図鑑について</span></div>
@@ -424,7 +423,7 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
 <div id="pm" role="dialog" aria-modal="true"><div class="box"><button class="x" aria-label="閉じる">×</button><div class="fig"><img alt=""></div><div class="tx"></div></div></div>
 <div id="notice"><div class="box"><span class="sc">Welcome</span>この図鑑の文章や絵は、有志が手づくりしたものです。<br>聖書についてくわしく知りたいときは、聖書そのものや、教会など聖書にくわしい方にもぜひ聞いてみてください。<br><button>はじめる</button></div></div>
 
-<script src="data.js?v=12"></script>
+<script src="data.js?v=13"></script>
 <script src="detail.js?v=2"></script>
 <script src="detail2.js?v=2"></script>
 <script>
@@ -474,9 +473,6 @@ en.innerHTML=E.map(function(e,i){return '<a href="#'+e.id+'" data-i="'+i+'"><b c
 var eo=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var i=E.findIndex(function(e){return e.id===x.target.id});[].forEach.call(en.children,function(a,k){a.classList.toggle('cur',k===i)})}})},{rootMargin:'-45% 0px -50% 0px'});
 E.forEach(function(e){eo.observe(document.getElementById(e.id))});
 addEventListener('scroll',function(){var e1=document.getElementById('e1');en.classList.toggle('on',scrollY>e1.offsetTop-innerHeight*.5)},{passive:true});
-/* timeline */
-var lead=['mary','johnb','peter','zacchaeus','simonc','stephen','paul'];
-document.getElementById('vine').innerHTML=E.map(function(e,i){return '<a class="vn" href="#'+e.id+'"><span class="md"><img src="'+img(lead[i],1)+'" alt=""></span><span class="sc">'+ROMAN[i]+'</span>'+e.ja+'</a>'}).join('');
 
 /* person modal via hash */
 var pm=document.getElementById('pm'),last=null;
@@ -565,14 +561,15 @@ function kvDove(){
   an.onfinish=function(){clearInterval(t);dv.classList.remove('fly');dv.classList.add('perch');setTimeout(pentecost,700);setInterval(function(){dv.classList.add('flick');setTimeout(function(){dv.classList.remove('flick')},1000)},7000)};
  }
  var HX={johna:.44,peter:.45,jesus:.46,paul:.47,stephen:.39};
- function flames(now){kv.classList.add('spirit');[].forEach.call(kv.querySelectorAll('.kvc'),function(c,i){var id=c.id.slice(3),z=NT_SIZE[id]||[0,0],fl=c.querySelector('.fl');c.classList.add('filled');var tg=document.createElement('span');tg.className='tongue';tg.innerHTML='<i></i>';tg.style.left=(HX[id]*100)+'%';tg.style.top='calc('+(z[1]*100)+'% - '+(kmob?24:36)+'px)';if(now){tg.style.animation='none';tg.style.transform='scale(1)'}else tg.style.animationDelay=(i*0.18)+'s';fl.appendChild(tg)})}
+ function flames(now){kv.classList.add('spirit');[].forEach.call(kv.querySelectorAll('.kvc'),function(c,i){var fl=c.querySelector('.fl'),im=fl.querySelector('img');['a','b'].forEach(function(k){var a=im.cloneNode();a.className='aura '+k;a.removeAttribute('alt');a.setAttribute('aria-hidden','true');fl.insertBefore(a,im)});setTimeout(function(){c.classList.add('filled')},now?0:i*160)});
+  if(now)return;var t0=Date.now();(function em(){if(Date.now()-t0>9000)return;var cs=kv.querySelectorAll('.kvc .fl');var c=cs[Math.floor(Math.random()*cs.length)],r=c.getBoundingClientRect(),e=document.createElement('span');e.className='ember';e.style.left=(20+Math.random()*60)+'%';e.style.top=(15+Math.random()*60)+'%';e.style.setProperty('--dx',(Math.random()*30-15)+'px');c.appendChild(e);setTimeout(function(){e.remove()},2700);setTimeout(em,90)})();}
  function pentecost(){
   var w=document.createElement('div');w.className='windfx';
-  var P2=['M1040,60 C760,10 520,120 -40,40','M1040,130 C800,70 420,200 -40,110','M1040,200 C740,140 360,260 -40,190','M1040,250 C820,220 500,300 -40,240','M1040,95 C700,160 380,40 -40,150','M1040,300 C760,260 420,330 -40,290','M1040,170 C820,120 560,220 -40,170'];
-  w.innerHTML='<svg viewBox="0 0 1000 340" preserveAspectRatio="none">'+P2.map(function(d,i){return '<path d="'+d+'" stroke-width="'+(1.4+i%3*0.8)+'" style="animation-delay:'+(i*0.16)+'s"/>'}).join('')+'</svg>';
-  kv.appendChild(w);requestAnimationFrame(function(){w.classList.add('go')});
-  [].forEach.call(kv.querySelectorAll('.kvc'),function(c,i){setTimeout(function(){c.classList.add('gust')},300+i*120)});
-  setTimeout(function(){flames(false)},1700);
+  if(HAS.indexOf('wind.webp')>=0){w.innerHTML='<img class="wimg" src="img/wind.webp" alt="">'}
+  else{var h='';for(var k=0;k<9;k++){h+='<i class="wisp" style="top:'+(30+k*6+Math.random()*4)+'%;width:'+(30+Math.random()*30)+'%;animation-delay:'+(k*0.11+Math.random()*.2).toFixed(2)+'s;transform-origin:right"></i>'}w.innerHTML=h}
+  kv.appendChild(w);
+  [].forEach.call(kv.querySelectorAll('.kvc'),function(c,i){setTimeout(function(){c.classList.add('gust')},500+(4-i)*130)});
+  setTimeout(function(){flames(false)},1500);
   setTimeout(function(){w.remove();[].forEach.call(kv.querySelectorAll('.kvc'),function(c){c.classList.remove('gust')})},4500);
  }
  var imgs=[].slice.call(kv.querySelectorAll('.kvc img'));Promise.all(imgs.map(function(im){return im.complete?1:new Promise(function(r){im.onload=im.onerror=r})})).then(function(){setTimeout(go,1400)});
