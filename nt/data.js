@@ -90,3 +90,6 @@ zacchaeus:'悔い改め',jairus:'信頼',samaritan:'渇き',martha:'奉仕',mary
 caiaphas:'策略',pilate:'迷い',herodantipas:'好奇心',barabbas:'赦免',simonc:'重荷',josepha:'勇気',
 stephen:'殉教',philipe:'伝道',barnabas:'慰め',cornelius:'敬虔',tabitha:'親切',gamaliel:'知恵',matthias:'選び',
 paul:'回心',silas:'賛美',timothy:'模範',lydia:'歓待',priscilla:'協力',apollos:'雄弁',luke:'記録',titus:'堅実',philemon:'和解',jamesb:'実践'};
+
+
+window.NT_VOICE=['andrew','anna','apollos','barabbas','barnabas','bartholomew','bartimaeus','caiaphas','centurion','cornelius','elizabeth','gamaliel','herodantipas','herodg','jairus','jamesa','jamesb','jamesz','jesus','johna','johnb','josepha','josephnt','judas','lazarus','luke','lydia','magi','martha','mary','maryb','marym','matthew','matthias','nicodemus','paul','peter','philemon','philip','philipe','pilate','priscilla','samaritan','shepherds','silas','simeon','simonc','simonz','stephen','tabitha','thaddaeus','thomas','timothy','titus','zacchaeus','zechariahnt'];

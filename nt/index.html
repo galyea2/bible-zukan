@@ -62,6 +62,8 @@ main{margin-left:var(--nav)}
 .bub .j{font-size:13px;font-weight:700;letter-spacing:.08em;margin:3px 0 4px;line-height:1.3;white-space:nowrap}
 .bub.s1 .j{font-size:12px!important;letter-spacing:.05em}.bub.s2 .j{font-size:11px!important;letter-spacing:.03em}.bub.s3 .j{font-size:10px!important;letter-spacing:0}
 .bub.le .e{font-size:10px!important}
+.aubadge{position:absolute;top:-4px;right:-4px;width:24px;height:24px;border-radius:50%;background:#f3e2a8;font-style:normal;font-size:12px;display:grid;place-items:center;box-shadow:0 2px 5px rgba(0,25,30,.35)}
+.bub{position:relative}
 .bub .ar{display:flex;align-items:center;justify-content:center;width:34px;height:16px;border-radius:10px;background:rgba(216,196,138,.9);transition:.3s}
 .bub .ar svg{width:20px;height:9px;fill:none;stroke:#0b4652;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
 a:hover .bub .ar{background:#f3e2a8}a:hover .bub .ar svg{transform:translateX(3px)}
@@ -296,6 +298,15 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 #pm .quiz button.ng{opacity:.45}
 #pm .quiz .res{margin-top:12px;font-size:14px;min-height:1.5em;color:var(--gold)}
 #pm .rich .nb{justify-content:center;margin:34px 50px 0}
+.aubox{display:flex;align-items:center;gap:14px;margin:20px 50px 0;padding:12px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(232,246,243,.16),rgba(232,246,243,.06));border:1px solid rgba(232,246,243,.45)}
+.aup{flex:none;width:54px;height:54px;border-radius:50%;border:2px solid #fff3c9;background:radial-gradient(circle at 35% 30%,#f3e2a8,#c9ab62);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,25,30,.35)}
+.aup svg{width:24px;height:24px;fill:#0b4652}.aup .i2{display:none}.aubox.on .aup .i1{display:none}.aubox.on .aup .i2{display:block}
+.aubox.on .aup{animation:aupulse 1.6s ease-in-out infinite}@keyframes aupulse{50%{box-shadow:0 0 0 8px rgba(243,226,168,.18),0 4px 12px rgba(0,25,30,.35)}}
+.aum{flex:1;min-width:0}.aut{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.1em}.aut span{font-size:12px;opacity:.8;letter-spacing:0}
+.aubar{height:5px;border-radius:3px;background:rgba(232,246,243,.25);margin:7px 0 9px;cursor:pointer}.aubar i{display:block;height:100%;width:0;border-radius:3px;background:var(--gold)}
+.auchips{display:flex;flex-wrap:wrap;gap:6px}.auchips button{font-family:inherit;font-size:11.5px;color:var(--silver);background:transparent;border:1px solid rgba(232,246,243,.45);border-radius:14px;padding:3px 10px;cursor:pointer;letter-spacing:.06em}
+.auchips button:hover,.auchips button.cur{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+#pm .auhl{box-shadow:0 0 0 2px rgba(243,226,168,.65),0 0 24px rgba(243,226,168,.25);border-radius:12px;transition:box-shadow .4s}
 #pm .x{position:absolute;right:13%;top:26px;width:40px;height:40px;padding:0;font-size:18px}
 /* notice */
 #notice{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,15,21,.7)}
@@ -308,6 +319,13 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .rv.is-show{opacity:1;transform:none}
+/* 旧約への入口 */
+.otjump{position:fixed;right:12px;bottom:18px;z-index:46;width:86px;height:86px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:#5a3418;background:radial-gradient(circle at 35% 30%,#fff8e4,#ecd9a8 70%,#d8bf7e);border:3px solid #fff3c9;box-shadow:0 6px 16px rgba(0,25,30,.45);line-height:1.12;text-shadow:none;animation:otpulse 2.8s ease-out infinite;transition:transform .2s}
+.otjump:hover{transform:scale(1.08) rotate(4deg)}
+.otjump .d{font-size:17px;line-height:1}.otjump b{font-size:17px;font-weight:700;letter-spacing:.1em}.otjump small{font-size:9px;letter-spacing:.04em}.otjump i{font-style:normal;font-size:11px;color:#8a5a22}
+@keyframes otpulse{0%{box-shadow:0 6px 16px rgba(0,25,30,.45),0 0 0 0 rgba(243,226,168,.6)}70%{box-shadow:0 6px 16px rgba(0,25,30,.45),0 0 0 16px rgba(243,226,168,0)}100%{box-shadow:0 6px 16px rgba(0,25,30,.45),0 0 0 0 rgba(243,226,168,0)}}
+.otbtn{display:table;margin:18px auto 0;padding:9px 22px;border-radius:30px;font-size:13px;letter-spacing:.12em;color:#5a3418;background:linear-gradient(180deg,#fff8e4,#e8d39c);border:1px solid #fff3c9;box-shadow:0 4px 12px rgba(0,25,30,.35);text-shadow:none;transition:.25s;pointer-events:auto}
+.otbtn:hover{transform:translateY(-2px)}
 #eranav{position:fixed;right:0;top:50%;transform:translate(110%,-50%);z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:7px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 #eranav.on{transform:translate(0,-50%)}
 #eranav a{display:flex;align-items:center;justify-content:flex-start;gap:10px;height:42px;width:50px;padding-left:12px;border-radius:24px 0 0 24px;background:linear-gradient(90deg,rgba(232,246,243,.95),rgba(190,228,224,.95));color:#0b4652;box-shadow:0 3px 10px rgba(0,25,30,.35);overflow:hidden;white-space:nowrap;transition:width .35s cubic-bezier(.175,.885,.32,1.275),background .3s;text-shadow:none}
@@ -370,12 +388,14 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
  #pm .nb{justify-content:center}
  #pm .box.rich{border-radius:160px 160px 12px 12px/90px 90px 12px 12px;padding-bottom:30px}
  #pm .rich .top{grid-template-columns:1fr;padding:40px 22px 0;gap:12px}
- #pm .sec,#pm .verse,#pm .rich .nb{margin-left:20px;margin-right:20px}
+ #pm .sec,#pm .verse,#pm .rich .nb,.aubox{margin-left:20px;margin-right:20px}
+ .aubox{gap:10px;padding:10px 12px}.aup{width:46px;height:46px}
  #pm .verse{padding:30px 18px 20px}
  #pm .verse .vq{font-size:16px}
  #pm .intro p,#pm .life p{font-size:14.5px;text-align:left}
  #pm .sec{text-align:left}
  .era .side{width:60%;opacity:.35}
+ .otjump{width:66px;height:66px;right:8px;bottom:12px}.otjump .d{font-size:13px}.otjump b{font-size:13px}.otjump small{font-size:7.5px}.otbtn{font-size:11px;padding:7px 16px;margin-top:10px}
  #eranav{gap:5px}#eranav a{height:30px;width:30px;padding-left:5px;opacity:.82}#eranav a b{font-size:13px;min-width:18px}#eranav a.cur{width:36px;opacity:1}
  .stage .pc .bub{width:64px;height:64px;bottom:-56px}
  .stage{bottom:13%}
@@ -399,6 +419,7 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
  <button id="burger" aria-label="メニュー"><i></i><i></i><i></i></button>
 </nav>
 
+<a class="otjump" href="https://galyea2.github.io/bible-zukan/" target="_blank" rel="noopener" aria-label="旧約バージョンへ"><span class="d">📜</span><b>旧約</b><small>バージョン</small><i>➜</i></a>
 <nav id="eranav" aria-label="時代へジャンプ"></nav>
 <main>
 <section id="kv">
@@ -408,6 +429,7 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
   <span class="en sc">The Illustrated Bible</span>
   <h1>聖書図鑑</h1>
   <span class="vol">Vol.2&nbsp;<b>新約聖書</b></span>
+  <a class="otbtn" href="https://galyea2.github.io/bible-zukan/" target="_blank" rel="noopener">← Vol.1 旧約聖書もひらく</a>
  </div>
  <div id="kvchars"></div>
  <img class="olivebr" src="img/olive_branch.webp" alt="">
@@ -431,7 +453,7 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
  <div class="head rv"><span class="sc">About</span><span class="ja">この図鑑について</span></div>
  <div class="frame rv">
   <p>『聖書図鑑』は、聖書に登場する人たちを<br>絵本のようにたのしく知ってもらうための図鑑です。</p>
-  <p>Vol.1では旧約聖書を、このVol.2では新約聖書をあつかいます。<br>人物をえらぶと、その人の紹介がひらきます。</p>
+  <p>Vol.1では旧約聖書を、このVol.2では新約聖書をあつかいます。<br>人物をえらぶと、その人の紹介がひらきます。<br>🎧 マークのある人は、紹介文を音声でも聞くことができます。</p>
   <p class="note">この図鑑の文章や絵は、有志が手づくりしたものです。<br>聖書のことをもっと深く知りたいときは、ぜひ聖書そのものを読んだり、<br>教会など聖書にくわしい方に直接お話を聞いてみてください。</p>
  </div>
 </section>
@@ -446,7 +468,7 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
 <div id="pm" role="dialog" aria-modal="true"><div class="box"><button class="x" aria-label="閉じる">×</button><div class="fig"><img alt=""></div><div class="tx"></div></div></div>
 <div id="notice"><div class="box"><span class="sc">Welcome</span>この図鑑の文章や絵は、有志が手づくりしたものです。<br>聖書についてくわしく知りたいときは、聖書そのものや、教会など聖書にくわしい方にもぜひ聞いてみてください。<br><button>はじめる</button></div></div>
 
-<script src="data.js?v=16"></script>
+<script src="data.js?v=18"></script>
 <script src="detail.js?v=2"></script>
 <script src="detail2.js?v=2"></script>
 <script>
@@ -462,9 +484,9 @@ function nmLines(n){var m;
  if((m=n.match(/^(.+?と)(.+)$/)))return [m[1],m[2]];
  var k=n.lastIndexOf('の');if(k>0&&k<n.length-1){var a=n.slice(0,k+1),b=n.slice(k+1);if(b.length===1||/^子/.test(b)){if(b.charAt(0)==='子'){a=n.slice(0,k+2);b=n.slice(k+2)}}return [a,b]}
  return [n]}
-function bub(p){var L=nmLines(p.n),mx=Math.max.apply(null,L.map(function(x){return x.length})),cls=mx>=7?' s3':mx>=6?' s2':mx>=5?' s1':'';
+function bub(p){var V=(window.NT_VOICE||[]).indexOf(p.id)>=0;var L=nmLines(p.n),mx=Math.max.apply(null,L.map(function(x){return x.length})),cls=mx>=7?' s3':mx>=6?' s2':mx>=5?' s1':'';
  var en=p.en.length>14?' le':'';
- return '<span class="bub'+cls+en+'"><span class="e">'+p.en+'</span><span class="j">'+L.join('<br>')+'</span><span class="ar"><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24M19 1l6 5-6 5"/></svg></span></span>'}
+ return '<span class="bub'+cls+en+'">'+(V?'<i class="aubadge" title="音声で聞ける">🎧</i>':'')+'<span class="e">'+p.en+'</span><span class="j">'+L.join('<br>')+'</span><span class="ar"><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24M19 1l6 5-6 5"/></svg></span></span>'}
 
 /* KV characters */
 /* トップ：イエス様を中央に、左右2人ずつ（奥ほど少し後ろに立つV字） */
@@ -513,18 +535,45 @@ function openP(id){
  }else{
   box.className='box rich';
   var h='<button class="x" aria-label="閉じる">×</button><div class="top"><div class="fig"><img src="'+img(p.id)+'" alt="'+p.n+'"></div><div class="tx">'+head+'</div></div>';
-  h+='<div class="verse"><span class="vs sc">Scripture</span><div class="vq">'+D.q+'</div><span class="vr">'+D.qr+'（口語訳）</span></div>';
-  h+='<div class="sec intro"><h4><span class="sc">Story</span>どんな人？</h4>'+D.intro.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div>';
-  h+='<div class="sec"><h4><span class="sc">Life</span>あゆみ</h4><ol class="life">'+D.life.map(function(l,i){return '<li data-n="'+(i+1)+'"><b>'+l[0]+'</b><span class="lr">'+l[3]+'</span><p>'+l[1]+'</p>'+(l[2]?'<q>'+l[2]+'</q>':'')+'</li>'}).join('')+'</ol></div>';
-  h+='<div class="sec"><h4><span class="sc">Family &amp; Friends</span>家族・仲間</h4><div class="fam">'+D.fam.map(function(f){var q=byId[f[1]];return q?'<a href="#p/'+q.id+'"><img src="'+img(q.id,1)+'" alt=""><span><small>'+f[0]+'</small>'+q.n+'</span></a>':'<span>'+f[0]+'：'+f[1]+'</span>'}).join('')+'</div></div>';
-  h+='<div class="sec"><h4><span class="sc">Trivia</span>まめ知識</h4><div class="tri">'+D.tri+'</div></div>';
-  h+='<div class="sec quiz"><h4><span class="sc">Quiz</span>クイズ</h4><p>'+D.quiz[0]+'</p><div class="ch">'+D.quiz[1].map(function(c,i){return [Math.random(),'<button data-q="'+i+'">'+c+'</button>']}).sort(function(x,y){return x[0]-y[0]}).map(function(x){return x[1]}).join('')+'</div><div class="res"></div></div>';
+  h+=auBox(p.id);
+  h+='<div class="verse" data-s="1"><span class="vs sc">Scripture</span><div class="vq">'+D.q+'</div><span class="vr">'+D.qr+'（口語訳）</span></div>';
+  h+='<div class="sec intro" data-s="2"><h4><span class="sc">Story</span>どんな人？</h4>'+D.intro.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div>';
+  h+='<div class="sec" data-s="3"><h4><span class="sc">Life</span>あゆみ</h4><ol class="life">'+D.life.map(function(l,i){return '<li data-n="'+(i+1)+'"><b>'+l[0]+'</b><span class="lr">'+l[3]+'</span><p>'+l[1]+'</p>'+(l[2]?'<q>'+l[2]+'</q>':'')+'</li>'}).join('')+'</ol></div>';
+  h+='<div class="sec" data-s="4"><h4><span class="sc">Family &amp; Friends</span>家族・仲間</h4><div class="fam">'+D.fam.map(function(f){var q=byId[f[1]];return q?'<a href="#p/'+q.id+'"><img src="'+img(q.id,1)+'" alt=""><span><small>'+f[0]+'</small>'+q.n+'</span></a>':'<span>'+f[0]+'：'+f[1]+'</span>'}).join('')+'</div></div>';
+  h+='<div class="sec" data-s="5"><h4><span class="sc">Trivia</span>まめ知識</h4><div class="tri">'+D.tri+'</div></div>';
+  h+='<div class="sec quiz" data-s="6"><h4><span class="sc">Quiz</span>クイズ</h4><p>'+D.quiz[0]+'</p><div class="ch">'+D.quiz[1].map(function(c,i){return [Math.random(),'<button data-q="'+i+'">'+c+'</button>']}).sort(function(x,y){return x[0]-y[0]}).map(function(x){return x[1]}).join('')+'</div><div class="res"></div></div>';
   box.innerHTML=h+nav;
   box.querySelectorAll('[data-q]').forEach(function(bt){bt.onclick=function(){var ok=+bt.getAttribute('data-q')===D.quiz[2];box.querySelectorAll('[data-q]').forEach(function(x){x.classList.add(+x.getAttribute('data-q')===D.quiz[2]?'ok':'ng')});box.querySelector('.res').textContent=ok?'せいかい！ よく知っていますね。':'ざんねん！ 正解は「'+D.quiz[1][D.quiz[2]]+'」です。'}});
  }
- box.scrollTop=0;pm.classList.add('on');document.body.style.overflow='hidden';
+ box.scrollTop=0;pm.classList.add('on');auInit(p.id);document.body.style.overflow='hidden';
 }
-function closeP(){pm.classList.remove('on');document.body.style.overflow=''}
+/* ---- 音声（男性の声で本文を読み上げ） ---- */
+var AUS=['なまえ','聖書のことば','どんな人？','あゆみ','家族・仲間','まめ知識','クイズ'],AUX={a:null,marks:null,id:null,url:null};
+function auBox(id){if((window.NT_VOICE||[]).indexOf(id)<0)return '';
+ return '<div class="aubox" id="aubox"><button class="aup" id="aup" aria-label="再生"><svg viewBox="0 0 24 24"><path class="i1" d="M8 5v14l11-7z"/><path class="i2" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="aum"><div class="aut"><b>🎧 音声で聞く</b><span id="autm">0:00</span></div><div class="aubar" id="aubar"><i></i></div><div class="auchips">'+AUS.map(function(t,i){return '<button data-au="'+i+'">'+t+'</button>'}).join('')+'</div></div></div>'}
+function auFmt(x){x=Math.max(0,x|0);return (x/60|0)+':'+('0'+x%60).slice(-2)}
+function auInit(id){auStop();if((window.NT_VOICE||[]).indexOf(id)<0)return;
+ var a=new Audio();a.preload='none';AUX={a:a,marks:null,id:id,url:null,user:0};
+ fetch('media/v_'+id+'.json').then(function(r){return r.json()}).then(function(m){if(AUX.id===id)AUX.marks=m}).catch(function(){});
+ fetch('media/v_'+id+'.mp3').then(function(r){return r.blob()}).then(function(b){if(AUX.id!==id)return;AUX.url=URL.createObjectURL(b);var t=a.currentTime,pl=!a.paused;a.src=AUX.url;if(t||pl){a.addEventListener('loadedmetadata',function f(){a.removeEventListener('loadedmetadata',f);a.currentTime=t;if(pl)a.play()})}}).catch(function(){});
+ a.addEventListener('timeupdate',auSync);a.addEventListener('play',function(){if(!AUX.user){a.pause();return}document.getElementById('aubox')&&document.getElementById('aubox').classList.add('on')});
+ a.addEventListener('pause',function(){var b=document.getElementById('aubox');b&&b.classList.remove('on')});
+ a.addEventListener('ended',function(){AUX.user=0;auSync();var b=document.getElementById('aubox');b&&b.classList.remove('on')});
+}
+function auStop(){if(AUX.a){AUX.a.pause();AUX.a.removeAttribute('src');AUX.a.load()}if(AUX.url)URL.revokeObjectURL(AUX.url);AUX={a:null,marks:null,id:null,url:null}}
+function auSrc(){var a=AUX.a;if(!a.src)a.src=AUX.url||('media/v_'+AUX.id+'.mp3')}
+function auAt(i){var a=AUX.a;if(!a)return;AUX.user=1;auSrc();var t=AUX.marks?AUX.marks[i]:0;
+ if(a.readyState>=1){a.currentTime=t;a.play()}else{a.addEventListener('loadedmetadata',function f(){a.removeEventListener('loadedmetadata',f);a.currentTime=t;a.play()});a.play()}}
+function auSync(){var a=AUX.a,m=AUX.marks;if(!a)return;var tm=document.getElementById('autm'),bar=document.querySelector('#aubar i');if(!tm)return;
+ tm.textContent=auFmt(a.currentTime)+(a.duration?' / '+auFmt(a.duration):'');if(bar&&a.duration)bar.style.width=(a.currentTime/a.duration*100)+'%';
+ if(!m)return;var k=0;for(var i=0;i<m.length;i++)if(a.currentTime>=m[i]-.05)k=i;var on=!a.paused||a.currentTime>0;
+ document.querySelectorAll('#pm [data-au]').forEach(function(b){b.classList.toggle('cur',on&&+b.getAttribute('data-au')===k)});
+ document.querySelectorAll('#pm [data-s]').forEach(function(x){var c=on&&!a.paused&&+x.getAttribute('data-s')===k;if(c&&!x.classList.contains('auhl')){x.classList.add('auhl');x.scrollIntoView({block:'center',behavior:'smooth'})}else if(!c)x.classList.remove('auhl')});
+}
+pm.addEventListener('click',function(ev){var b=ev.target.closest('#aup');if(b){var a=AUX.a;if(!a)return;if(a.paused){AUX.user=1;auSrc();a.play()}else a.pause();return}
+ var c=ev.target.closest('[data-au]');if(c){auAt(+c.getAttribute('data-au'));return}
+ var br=ev.target.closest('#aubar');if(br&&AUX.a&&AUX.a.duration){var r=br.getBoundingClientRect();AUX.user=1;auSrc();AUX.a.currentTime=(ev.clientX-r.left)/r.width*AUX.a.duration;AUX.a.play()}});
+function closeP(){auStop();pm.classList.remove('on');document.body.style.overflow=''}
 pm.addEventListener('click',function(ev){
  var g=ev.target.closest('[data-go]');if(g){location.hash='#p/'+g.getAttribute('data-go');return}
  if(ev.target===pm||ev.target.closest('.x')){history.replaceState(null,'',location.pathname+location.search);closeP()}
