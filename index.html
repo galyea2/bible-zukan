@@ -1248,11 +1248,12 @@ function auStep(g){if(g!==AU.gen||!AU.on)return;const o=AU.items[AU.i];if(!o){AU
 
 function audioPage(){const ps=(window.VOICE_FILES||[]).map(id=>byId[id]).filter(Boolean);
   return `<section class="sec2"><div class="aupg"><h2><span>音声で学ぶ</span></h2>
-  <a class="tcard" href="#tour"><b class="ic">▶</b><span><b>聖書図鑑 音声ツアー（約5分）</b><small>アダムからネヘミヤまで、主な人物を紹介しながら、図鑑のページが自動でスクロールします。</small></span></a>
+  <a class="tcard" href="#top" data-tour="1"><b class="ic">▶</b><span><b>聖書図鑑 音声ツアー（約5分）</b><small>アダムからネヘミヤまで、主な人物を紹介しながら、図鑑のページが自動でスクロールします。</small></span></a>
   <h2 style="margin-top:34px"><span>人物のお話（各5分）</span></h2>
   <div class="grid">${ps.map(p=>`<a href="#${p.id}"><img src="${picS(p)}" alt="" loading="lazy" decoding="async"><b>${esc(p.n.replace(/（.*）/,''))}</b><small>🎧 約5分</small></a>`).join('')}</div>
   <p class="aunt" style="text-align:center;margin-top:18px;color:var(--sub);font-size:13px">音声はAI（Kokoro）で読んでいます。ほかの人物も順に追加していきます。</p></div></section>`}
 const TR=window.TR={a:null,marks:null,i:-1};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-tour]');if(!c)return;e.preventDefault();if(location.hash!=='#top')location.hash='top';setTimeout(tourStart,450)});
 function tourStop(){if(TR.a){TR.a.pause();TR.a=null}TR.i=-1;document.getElementById('tourbar')?.remove();document.querySelectorAll('.row.tourhl').forEach(r=>r.classList.remove('tourhl'))}
 function tourGo(j){const tg=TOUR[j][0];document.querySelectorAll('.row.tourhl').forEach(r=>r.classList.remove('tourhl'));let el=null;
   if(tg==='top')el=document.getElementById('top');else if(tg==='next')el=document.getElementById('next');else if(/^era-/.test(tg))el=document.getElementById(tg);
@@ -1265,7 +1266,7 @@ function tourStart(){tourStop();const bar=document.createElement('div');bar.id='
   const tp=bar.querySelector('.tp');tp.onclick=()=>a.paused?a.play():a.pause();bar.querySelector('.tx').onclick=()=>{tourStop()};
   a.onplay=()=>{tp.textContent='❚❚';tp.setAttribute('aria-label','一時停止')};a.onpause=()=>{tp.textContent='▶';tp.setAttribute('aria-label','再生')};
   a.ontimeupdate=()=>{if(!TR.marks)return;let j=0;for(let k=0;k<TR.marks.length;k++){if(TR.marks[k]<=a.currentTime+.1)j=k;else break}if(j!==TR.i){TR.i=j;tourGo(j)}bar.querySelector('.tb i').style.width=(a.currentTime/(a.duration||1)*100)+'%'};
-  a.onended=()=>{tp.textContent='▶';setTimeout(tourStop,1500)};
+  a.onended=()=>{a.onended=a.ontimeupdate=null;tp.textContent='▶';setTimeout(()=>{if(TR.a===a)tourStop()},1500)};
   a.play().catch(()=>{tp.textContent='▶'})}
 function person(p){
   const k=P.indexOf(p), prev=P[k-1], next=P[k+1];
@@ -1307,7 +1308,7 @@ function route(){document.querySelectorAll('.mystbox').forEach(m=>m.remove());
   else{
     if(h!=='tour'&&TR.a&&!/^era-|^top$|^$/.test(h))tourStop();
     if(!onCover){view.innerHTML=cover();onCover=true;watchEras()}
-    if(h==='tour'){history.replaceState(null,'','#top');setTimeout(tourStart,300)}
+    if(h==='tour'){try{history.replaceState(null,'','#top')}catch(_){}if(!TR.deep){TR.deep=1;setTimeout(tourStart,300)}}
     const el=/^era-[0-6]$/.test(h)?document.getElementById(h):null;
     if(el)el.scrollIntoView();else window.scrollTo(0,0);
   }
