@@ -111,6 +111,9 @@ section{position:relative}
 .lamb .tl{left:74.9%;top:31.4%;width:28.3%;transform-origin:8% 70%;animation:wag .6s ease-in-out infinite alternate}
 @keyframes nod{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}60%{transform:rotate(3deg)}}
 @keyframes wag{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+#kv .stone{position:absolute;left:50%;top:calc(100% - 1.2vh);transform:translateX(-50%);width:clamp(110px,15vh,170px);aspect-ratio:700/217;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:4%;background:url(img/stone.webp) center/100% 100% no-repeat;filter:drop-shadow(0 8px 10px rgba(0,25,32,.5));text-shadow:none;line-height:1.15}
+#kv .stone b{font-size:clamp(13px,1.9vh,19px);letter-spacing:.3em;margin-right:-.3em;color:#0c4651;text-shadow:0 1px 0 rgba(255,255,255,.7),0 -1px 0 rgba(0,40,48,.35)}
+#kv .stone i{font-style:normal;font-size:clamp(10px,1.3vh,13px);color:#2a6b72;margin-top:1px}
 #kv .olivebr{position:absolute;right:0;top:17%;width:clamp(200px,23vw,340px);z-index:6;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,30,40,.4));transform-origin:100% 40%;animation:sway 7s ease-in-out infinite}
 @keyframes sway{50%{transform:rotate(-1.2deg)}}
 /* 五旬節の演出 */
@@ -143,7 +146,7 @@ section{position:relative}
 #kv .dove.perch{opacity:1}
 #kv .dove .dsp{display:none}
 #kv .dove.sprite.fly>img{display:none}
-#kv .dove.sprite.fly .dsp{display:block;position:absolute;inset:-10% -10%;background:url(img/dove_fly.webp) 0 0/600% 100% no-repeat;animation:dspr .6s steps(6) infinite}
+#kv .dove.sprite.fly .dsp{display:block;position:absolute;left:-2%;top:-6%;width:104%;aspect-ratio:337/379;background:url(img/dove_fly.webp) 0 0/600% 100% no-repeat;animation:dspr .55s steps(6) infinite}
 @keyframes dspr{to{background-position:120% 0}}
 #kv .dove.perch img{filter:drop-shadow(0 0 8px rgba(255,250,220,.55))}
 #kv .dove.perch .w1{animation:none;transform:rotate(58deg) scaleY(.5)}
@@ -343,6 +346,7 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
  #story .dove{width:70px;right:4px;top:-40px}
  #kv .dove{width:58px}
  #kv .olivebr{top:31%;width:150px}
+ #kv .stone{width:min(17vw,90px);top:calc(100% - 4px)}#kv .stone b{font-size:10px;letter-spacing:.04em;margin-right:0}#kv .stone i{font-size:8px}
  .windfx .wimg{width:190%;left:-45%;top:40%}
  .nbox span{font-size:18px}.nbox.n2 span{font-size:23px}.nbox{padding:13px 9px}.nbox.n1{right:-1%;width:104px;height:210px;top:4%}.nbox.n3{left:-1%;width:104px;height:210px;bottom:4%;padding-bottom:44px}.nbox.n1{padding-top:30px}
  .wd{font-size:12px;letter-spacing:.14em;padding:2px 10px 3px}
@@ -430,7 +434,7 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
 <div id="pm" role="dialog" aria-modal="true"><div class="box"><button class="x" aria-label="閉じる">×</button><div class="fig"><img alt=""></div><div class="tx"></div></div></div>
 <div id="notice"><div class="box"><span class="sc">Welcome</span>この図鑑の文章や絵は、有志が手づくりしたものです。<br>聖書についてくわしく知りたいときは、聖書そのものや、教会など聖書にくわしい方にもぜひ聞いてみてください。<br><button>はじめる</button></div></div>
 
-<script src="data.js?v=14"></script>
+<script src="data.js?v=15"></script>
 <script src="detail.js?v=2"></script>
 <script src="detail2.js?v=2"></script>
 <script>
@@ -457,7 +461,7 @@ var KVM={johna:[11,12],peter:[30,14],jesus:[50,18],paul:[70,14],stephen:[89,12]}
 var kvh='',kmob=matchMedia('(max-width:960px)').matches;
 KV.forEach(function(k,i){
  var left=kmob?KVM[k[0]][0]:k[1],bot=kmob?KVM[k[0]][1]:k[2];
- kvh+='<a class="kvc" id="kv-'+k[0]+'" href="#p/'+k[0]+'" style="left:'+left+'%;bottom:'+bot+'%;z-index:'+(3+k[3])+'"><div class="fl" style="animation-delay:-'+(i*1.1)+'s"><img style="height:'+hgt(k[0],kmob?0.172:0.255,'vh')+'" src="'+img(k[0])+'" alt="'+byId[k[0]].n+'"></div></a>';
+ kvh+='<a class="kvc" id="kv-'+k[0]+'" href="#p/'+k[0]+'" style="left:'+left+'%;bottom:'+(bot+(kmob?4:6))+'%;z-index:'+(6+k[3])+'"><div class="fl" style="animation-delay:-'+(i*1.1)+'s"><img style="height:'+hgt(k[0],kmob?0.172:0.255,'vh')+'" src="'+img(k[0])+'" alt="'+byId[k[0]].n+'"></div><span class="stone"><b>'+byId[k[0]].n.replace('イエス様','イエス')+'</b><i class="sc">'+byId[k[0]].en+'</i></span></a>';
 });
 document.getElementById('kvchars').innerHTML=kvh;
 
