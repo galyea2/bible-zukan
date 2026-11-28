@@ -274,7 +274,7 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
 .maps{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:18px;max-width:1360px;margin:22px auto 0;padding:0 16px}
 .mp{position:relative;border:3px solid #a9783f;border-radius:14px;overflow:hidden;background:#c3dadd;box-shadow:0 6px 0 #6e4a2233}
 .mp>img{display:block;width:100%;height:auto}
-#mp-main{position:sticky;top:64px}
+.maps>.mpw:first-child{position:sticky;top:64px}
 .mp .cap{position:absolute;left:10px;top:10px;z-index:2000;background:#fffdf5;border:2px solid #a9783f;border-radius:10px;padding:4px 12px;font:14px/1.5 "Mochiy Pop One",sans-serif;color:#6e4a22}
 .mp svg.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .pl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;z-index:2;font-family:"Klee One","Mochiy Pop One",serif;font-weight:600;color:#6e4a22;text-shadow:0 0 3px #fff8e6,0 0 3px #fff8e6,0 0 6px #fff8e6}
@@ -291,7 +291,7 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
 .mw:hover .fig img{animation:aura 1.6s ease-in-out infinite}
 .mw .pop{width:180px;font-size:12px}
 .mw.hide{display:none}
-@media(max-width:860px){.maps{grid-template-columns:minmax(0,1fr)}#mp-main{position:relative;top:0}.mode a{padding:6px 9px;font-size:12px!important}.mode{margin-right:calc(max(3vw,12px) + 66px)}.mast a small{display:none}}
+@media(max-width:860px){.maps{grid-template-columns:minmax(0,1fr)}.maps>.mpw:first-child{position:relative;top:0}.mode a{padding:6px 9px;font-size:12px!important}.mode{margin-right:calc(max(3vw,12px) + 66px)}.mast a small{display:none}}
 
 .tag .tn{display:none}.sp{display:none}
 @media(max-width:860px){.sp{display:inline}.pc{display:none}}
@@ -328,6 +328,19 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
  .mp .cap{font-size:11px;padding:2px 8px;left:6px;top:6px}
 }
 @media(hover:none){.pop{display:none}}
+/* 地図：スマホは番号＋下の一覧 */
+.mw .mnum,.mleg{display:none}
+@media(max-width:760px){
+ .mw .tag{display:none!important}
+ .mw .mnum{display:grid;place-items:center;position:absolute;top:-7px;right:-9px;min-width:17px;height:17px;padding:0 3px;border-radius:9px;background:#fffbef;border:1.5px solid var(--ec,#a9783f);font:700 10px/1 "Noto Sans JP",sans-serif;color:#4e4636;box-shadow:0 1px 2px #0003;z-index:3}
+ .mw.grp .mnum{top:-4px}
+ .mleg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 6px;margin:10px 2px 4px}
+ .mleg .ml{display:flex;align-items:center;gap:5px;text-decoration:none;background:#fffdf5;border:1.5px solid var(--ec);border-left-width:5px;border-radius:8px;padding:5px 6px;color:#4e4636;font:11.5px/1.25 "Mochiy Pop One",sans-serif;min-width:0}
+ .mleg .ml b{flex:none;display:grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--ec);color:#3d3528;font:700 11px/1 "Noto Sans JP",sans-serif}
+ .mleg .ml span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mleg .ml.hide{display:none}
+}
+
 
 /* ===== 時代：スクロールで一人ずつ ===== */
 .era2{position:relative;background:#efe7d2}
@@ -1180,22 +1193,25 @@ const prc=(b,l)=>[(l[0]-b[0])/(b[2]-b[0])*100,(b[3]-l[1])/(b[3]-b[1])*100];
 function mapPanel(k,ar){
   const b=MB[k],ps=P.filter(p=>p.id!=='eve'&&LOC[p.id]&&(k==='inset'?inB(MB.inset,LOC[p.id]):!inB(MB.inset,LOC[p.id])));
   const lab=PL[k].map(([t,lo,la,c])=>{const [x,y]=prc(b,[lo,la]);return `<span class="pl ${c}" style="left:${x}%;top:${y}%">${t}</span>`}).join('');
-  const ws=ps.map(p=>{const [x,y]=prc(b,LOC[p.id]);return whoHTML(p,`--ec:${ECOL[p.era]}`,'mw',x>62).replace('class="who','data-x="'+x+'" data-y="'+y+'" data-e="'+p.era+'" data-id="'+p.id+'" class="who')}).join('');
-  return `<div class="mp" id="mp-${k}"><img src="img/w/map_${k}.webp" alt="" width="${k==='main'?2000:1000}" height="${k==='main'?1431:1897}"><span class="cap">${k==='main'?'聖書の世界':'拡大図：カナンの地'}</span>${lab}<svg class="ln"></svg>${ws}</div>`;
+  const n0=k==='inset'?mapPanel.nMain:0;if(k==='main')mapPanel.nMain=ps.length;
+  const ws=ps.map((p,j)=>{const [x,y]=prc(b,LOC[p.id]);return whoHTML(p,`--ec:${ECOL[p.era]}`,'mw',x>62).replace('class="who','data-x="'+x+'" data-y="'+y+'" data-e="'+p.era+'" data-id="'+p.id+'" class="who').replace(/<\/(a|div)>$/,`<b class="mnum">${n0+j+1}</b></$1>`)}).join('');
+  const leg=ps.map((p,j)=>`<a class="ml" href="#${p.id}" data-e="${p.era}" style="--ec:${ECOL[p.era]}"><b>${n0+j+1}</b><span>${esc(p.n.replace(/（.*）/,''))}</span></a>`).join('');
+  return `<div class="mpw"><div class="mp" id="mp-${k}"><img src="img/w/map_${k}.webp" alt="" width="${k==='main'?2000:1000}" height="${k==='main'?1431:1897}"><span class="cap">${k==='main'?'聖書の世界':'拡大図：カナンの地'}</span>${lab}<svg class="ln"></svg>${ws}</div><div class="mleg">${leg}</div></div>`;
 }
 function mapPage(){
   return `<section class="mapview"><div class="mhead"><span class="board"><i class="leaf l1"></i>地図でみる<i class="leaf l2"></i></span>
-  <p class="intro">人物たちを、活やくした場所にならべました。カナンの地には人が集まっているので、<span class="pc">右</span><span class="sp">下</span>に大きくした地図があります。<br>上のボタンで時代をえらぶと、その時代の人だけが出てきます。場所はおおよその位置です。</p>
+  <p class="intro">人物たちを、活やくした場所にならべました。カナンの地には人が集まっているので、<span class="pc">右</span><span class="sp">下</span>に大きくした地図があります。<br>上のボタンで時代をえらぶと、その時代の人だけが出てきます。場所はおおよその位置です。<span class="sp">キャラの番号と名前は、それぞれの地図の下の一覧で見られます。</span></p>
   <div class="chips" id="chips"><button class="on" data-e="-1" style="--c:#fff">すべて</button>${E.map((e,i)=>`<button data-e="${i}" style="--c:${ECOL[i]}">${esc(e[0])}</button>`).join('')}</div></div>
   <div class="maps">${mapPanel('main')}${mapPanel('inset')}</div></section>`;
 }
 function layoutMap(){
   document.querySelectorAll('.mp').forEach(mp=>{
-    const W=mp.clientWidth,H=mp.clientHeight;if(!W)return;const nw=W<500?7.5:11;
-    const sc=(W<500?Math.max(.42,W/700):Math.max(.7,Math.min(1,W/700)))*.34*(mapEra<0?1:1.55);
+    const W=mp.clientWidth,H=mp.clientHeight;if(!W)return;const nw=W<500?7.5:11,mob=matchMedia('(max-width:760px)').matches;
+    mp.parentNode.querySelectorAll('.ml').forEach(l=>l.classList.toggle('hide',!(mapEra<0||+l.dataset.e===mapEra)));
+    const sc=(mob?Math.max(.5,W/620):W<500?Math.max(.42,W/700):Math.max(.7,Math.min(1,W/700)))*.34*(mapEra<0?1:1.55);
     const it=[...mp.querySelectorAll('.who')].filter(w=>{const on=mapEra<0||+w.dataset.e===mapEra;w.classList.toggle('hide',!on);return on}).map(w=>{
       const p=byId[w.dataset.id],g=GRP[p.id]?GRP[p.id].map(id=>byId[id]):[p];
-      const h=hh(p)*sc,wd=Math.max(g.reduce((a,q)=>a+hh(q)*sc*ar(q),0),(g.map(q=>q.n).join('と').length*nw+10));
+      const h=hh(p)*sc,fw=g.reduce((a,q)=>a+hh(q)*sc*ar(q),0),wd=mob?Math.max(fw,16)+8:Math.max(fw,(g.map(q=>q.n).join('と').length*nw+10));
       w.querySelectorAll('.fig').forEach((f,j)=>f.style.height=(hh(g[j])*sc)+'px');
       const ax=+w.dataset.x/100*W,ay=+w.dataset.y/100*H;
       return {w,ax,ay,x:ax,y:ay,h,wd}});
@@ -1205,7 +1221,7 @@ function layoutMap(){
     for(const a of it){let done=false;
       for(let r=0;r<40&&!done;r++){const n=r?Math.max(8,r*6):1;
         for(let q=0;q<n;q++){const t=q/n*Math.PI*2+(r%2)*.3,x=a.ax+Math.cos(t)*r*12,y=a.ay+Math.sin(t)*r*12;
-          const b=[x-a.wd/2-2,y-a.h-2,x+a.wd/2+2,y+20];if(!hit(b)){a.x=x;a.y=y;boxes.push(b);done=true;break}}}
+          const b=[x-a.wd/2-2,y-a.h-(mob?8:2),x+a.wd/2+2,y+(mob?3:20)];if(!hit(b)){a.x=x;a.y=y;boxes.push(b);done=true;break}}}
       if(!done){a.x=a.ax;a.y=a.ay}}
     let svg='';const pins=new Set();
     for(const a of it){a.w.style.left=a.x+'px';a.w.style.top=a.y+'px';a.w.style.zIndex=10+Math.round(a.y);
