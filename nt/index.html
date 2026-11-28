@@ -6,8 +6,8 @@
 <title>聖書図鑑 Vol.2 新約聖書</title>
 <meta name="description" content="新約聖書に登場する人物を、時代ごとにたどる絵本のような図鑑。">
 <style>
-@font-face{font-family:'SMB1';src:url(fonts/smb1-500.woff2?v=2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'SMB1';src:url(fonts/smb1-700.woff2?v=2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'SMB1';src:url(fonts/smb1-500.woff2?v=3) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'SMB1';src:url(fonts/smb1-700.woff2?v=3) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'PFS';src:url(fonts/pfs.woff2) format('woff2');font-display:swap}
 :root{--ink:#0a2f3a;--deep:#0a4550;--teal:#0f4c56;--tq:#3f9ea2;--mist:#cfeeea;--silver:#e8f6f3;--gold:#d8c48a;--nav:220px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -357,8 +357,9 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 <div id="pm" role="dialog" aria-modal="true"><div class="box"><button class="x" aria-label="閉じる">×</button><div class="fig"><img alt=""></div><div class="tx"></div></div></div>
 <div id="notice"><div class="box"><span class="sc">Welcome</span>この図鑑の文章や絵は、有志が手づくりしたものです。<br>聖書についてくわしく知りたいときは、聖書そのものや、教会など聖書にくわしい方にもぜひ聞いてみてください。<br><button>はじめる</button></div></div>
 
-<script src="data.js?v=7"></script>
-<script src="detail.js?v=1"></script>
+<script src="data.js?v=9"></script>
+<script src="detail.js?v=2"></script>
+<script src="detail2.js?v=2"></script>
 <script>
 (function(){
 var E=NT_ERAS,P=NT_PEOPLE,ROMAN=['I','II','III','IV','V','VI','VII'];
@@ -399,7 +400,7 @@ document.getElementById('vine').innerHTML=E.map(function(e,i){return '<a class="
 
 /* pickup */
 var PKS=matchMedia('(max-width:960px)').matches?0.9:1.32;
-var PK=[['peter','つまずいても、なんどでも立ち上がった漁師。弟子たちのリーダーの物語。'],['paul','イエス様に出会って、迫害する人から伝える人へ。海をこえた旅の物語。'],['zacchaeus','木の上から見ていた取税人の家に、イエス様がやってきた日の物語。'],['mary','「お言葉どおり、この身になりますように」。救い主の母の物語。']];
+var PK=[['peter','つまずいても、なんどでも立ち上がった漁師。弟子たちのリーダーの物語。'],['paul','イエス様に出会って、迫害する人から伝える人へ。海をこえた旅の物語。'],['zacchaeus','木の上から見ていた取税人の家に、イエス様がやってきた日の物語。'],['mary','「お言葉どおりこの身に成りますように」。救い主の母の物語。']];
 document.getElementById('pks').innerHTML=PK.map(function(k){var p=byId[k[0]];return '<a class="pk rv" href="#p/'+p.id+'"><div class="fig"><img loading="lazy" style="height:'+hgt(p.id,PKS,'px')+'" src="'+img(p.id,1)+'" alt=""></div><span class="sc">'+p.en+'</span><h3>'+p.n+'</h3><p>'+k[1]+'</p><span class="soon">'+((window.NT_DETAIL||{})[p.id]?'くわしく読む ↗':'準備中')+'</span></a>'}).join('');
 
 /* person modal via hash */
@@ -421,7 +422,7 @@ function openP(id){
   h+='<div class="sec"><h4><span class="sc">Life</span>あゆみ</h4><ol class="life">'+D.life.map(function(l,i){return '<li data-n="'+(i+1)+'"><b>'+l[0]+'</b><span class="lr">'+l[3]+'</span><p>'+l[1]+'</p>'+(l[2]?'<q>'+l[2]+'</q>':'')+'</li>'}).join('')+'</ol></div>';
   h+='<div class="sec"><h4><span class="sc">Family &amp; Friends</span>家族・仲間</h4><div class="fam">'+D.fam.map(function(f){var q=byId[f[1]];return q?'<a href="#p/'+q.id+'"><img src="'+img(q.id,1)+'" alt=""><span><small>'+f[0]+'</small>'+q.n+'</span></a>':'<span>'+f[0]+'：'+f[1]+'</span>'}).join('')+'</div></div>';
   h+='<div class="sec"><h4><span class="sc">Trivia</span>まめ知識</h4><div class="tri">'+D.tri+'</div></div>';
-  h+='<div class="sec quiz"><h4><span class="sc">Quiz</span>クイズ</h4><p>'+D.quiz[0]+'</p><div class="ch">'+D.quiz[1].map(function(c,i){return '<button data-q="'+i+'">'+c+'</button>'}).join('')+'</div><div class="res"></div></div>';
+  h+='<div class="sec quiz"><h4><span class="sc">Quiz</span>クイズ</h4><p>'+D.quiz[0]+'</p><div class="ch">'+D.quiz[1].map(function(c,i){return [Math.random(),'<button data-q="'+i+'">'+c+'</button>']}).sort(function(x,y){return x[0]-y[0]}).map(function(x){return x[1]}).join('')+'</div><div class="res"></div></div>';
   box.innerHTML=h+nav;
   box.querySelectorAll('[data-q]').forEach(function(bt){bt.onclick=function(){var ok=+bt.getAttribute('data-q')===D.quiz[2];box.querySelectorAll('[data-q]').forEach(function(x){x.classList.add(+x.getAttribute('data-q')===D.quiz[2]?'ok':'ng')});box.querySelector('.res').textContent=ok?'せいかい！ よく知っていますね。':'ざんねん！ 正解は「'+D.quiz[1][D.quiz[2]]+'」です。'}});
  }
