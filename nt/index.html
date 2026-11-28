@@ -6,8 +6,8 @@
 <title>聖書図鑑 Vol.2 新約聖書</title>
 <meta name="description" content="新約聖書に登場する人物を、時代ごとにたどる絵本のような図鑑。">
 <style>
-@font-face{font-family:'SMB1';src:url(fonts/smb1-500.woff2?v=3) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'SMB1';src:url(fonts/smb1-700.woff2?v=3) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'SMB1';src:url(fonts/smb1-500.woff2?v=4) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'SMB1';src:url(fonts/smb1-700.woff2?v=4) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'PFS';src:url(fonts/pfs.woff2) format('woff2');font-display:swap}
 :root{--ink:#0a2f3a;--deep:#0a4550;--teal:#0f4c56;--tq:#3f9ea2;--mist:#cfeeea;--silver:#e8f6f3;--gold:#d8c48a;--nav:220px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -25,7 +25,7 @@ img{display:block;max-width:100%}
 .logo{display:block;text-align:center;line-height:1.2}
 .logo .l1{font-size:12px;letter-spacing:.3em;color:var(--mist);opacity:.85}
 .logo .l2{display:block;font-size:30px;font-weight:700;letter-spacing:.16em;margin:6px 0 2px;text-shadow:0 0 18px rgba(160,230,225,.45)}
-.logo .l3{font-size:16px;color:var(--gold);white-space:nowrap}
+.logo .l3{display:block;font-size:13px;letter-spacing:.32em;color:var(--gold);white-space:nowrap}
 #nav ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:10px}
 #nav li a{display:flex;align-items:baseline;gap:10px;font-size:22px;transition:.3s;opacity:.88}
 #nav li a small{font-family:'SMB1';font-size:11px;letter-spacing:.2em;opacity:.7}
@@ -67,6 +67,9 @@ section{position:relative}
 .head .ja{display:inline-block;margin-top:8px;font-size:14px;letter-spacing:.4em}
 .ribbon{position:relative;display:inline-block;padding:10px 64px 12px;font-size:clamp(18px,2vw,24px);font-weight:700;letter-spacing:.25em;color:var(--ink);background:linear-gradient(180deg,#f4fbfa,#c9e7e3 55%,#a9d3ce);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
 .has-ribbon .ribbon{display:inline-flex;align-items:center;justify-content:center;width:min(440px,92vw);aspect-ratio:3/1;padding:0 0 4%;background:var(--ribbonimg) center/contain no-repeat;clip-path:none;filter:drop-shadow(0 6px 10px rgba(0,30,38,.35));text-shadow:none;color:#0b4652;font-size:clamp(17px,2vw,23px);animation:rib 5s ease-in-out infinite}
+/* 長い見出しは帯の中に収める */
+.ribbon.long{letter-spacing:.06em;font-size:clamp(15px,1.6vw,19px)}
+.has-ribbon .ribbon.long{font-size:clamp(13px,1.55vw,18px);padding-left:12%;padding-right:12%}
 @keyframes rib{50%{transform:translateY(-5px) rotate(-.6deg)}}
 /* story */
 #story{padding:140px 24px 120px;text-align:center;overflow:hidden}
@@ -98,7 +101,16 @@ section{position:relative}
 .lamb .tl{left:74.9%;top:31.4%;width:28.3%;transform-origin:8% 70%;animation:wag .6s ease-in-out infinite alternate}
 @keyframes nod{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}60%{transform:rotate(3deg)}}
 @keyframes wag{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
-#kv .dove{width:clamp(80px,9vw,140px);right:9%;top:16%;z-index:5}
+#kv .dove{width:clamp(70px,6.5vw,110px);left:0;top:0;z-index:12;opacity:0;will-change:transform}
+#kv .dove.fly{opacity:1}
+#kv .dove.fly img{filter:drop-shadow(0 0 6px #fffbe0) drop-shadow(0 0 18px rgba(255,248,205,.85))}
+#kv .dove.perch{opacity:1}
+#kv .dove.perch img{filter:drop-shadow(0 0 8px rgba(255,250,220,.55))}
+#kv .dove.perch .w1{animation:none;transform:rotate(58deg) scaleY(.5)}
+#kv .dove.perch .w2{animation:none;opacity:0}
+#kv .dove.perch.flick .w1{animation:flap1 .45s ease-in-out 2}
+.spk{position:absolute;z-index:11;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:radial-gradient(circle,#fffef0 0,#fff6c8 35%,rgba(255,240,180,0) 70%);pointer-events:none;animation:spk 1.3s ease-out forwards}
+@keyframes spk{0%{transform:scale(1.6);opacity:1}100%{transform:translateY(14px) scale(.2);opacity:0}}
 #story .lamb{width:clamp(110px,13vw,180px);left:-120px;bottom:-30px}
 #story .dove{width:clamp(80px,9vw,130px);right:-90px;top:-30px}
 #story .house-wrap{position:relative;max-width:560px;margin:0 auto}
@@ -233,7 +245,7 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
  :root{--nav:0px}
  #nav{width:100%;height:auto;bottom:auto;padding:12px 16px;flex-direction:row;align-items:center;background:linear-gradient(180deg,rgba(4,22,30,.85),rgba(4,22,30,0))}
  #nav .logo{text-align:left}
- #nav .logo .l1{font-size:9px}#nav .logo .l2{font-size:20px;margin:2px 0 0}#nav .logo .l3{display:none}
+ #nav .logo .l2{font-size:20px;margin:0}#nav .logo .l3{font-size:10px;letter-spacing:.25em}
  #nav ul,#nav .vol1{display:none}
  #burger{display:block;margin-left:auto;width:44px;height:44px;border:1px solid rgba(232,246,243,.5);border-radius:50%;background:rgba(4,22,30,.4);position:relative;cursor:pointer}
  #burger i{position:absolute;left:12px;right:12px;height:1px;background:var(--silver);transition:.3s}
@@ -263,7 +275,7 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
  .has-frame .frame{border-width:84px 44px 76px 44px;padding:0 10px 6px}
  #story .lamb{width:130px;left:-10px;bottom:-26px}
  #story .dove{width:70px;right:4px;top:-40px}
- #kv .dove{width:70px;right:6%;top:30%}
+ #kv .dove{width:58px}
  .frame br,.copy br.d{display:none}
  .copy{font-size:14.5px}
  .frame p{font-size:14px}
@@ -289,7 +301,7 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 <canvas id="spark"></canvas>
 
 <nav id="nav">
- <a class="logo" href="#top"><span class="l1">絵本でたどる</span><span class="l2">聖書図鑑</span><span class="l3 sc">Vol.2 New Testament</span></a>
+ <a class="logo" href="#top"><span class="l2">聖書図鑑</span><span class="l3">新約バージョン</span></a>
  <ul>
   <li><a href="#top" class="sc">Top</a></li>
   <li><a href="#story" class="sc">Story <small>はじまり</small></a></li>
@@ -321,7 +333,7 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
  <div class="house-wrap"><div class="house rv" id="house"><div class="nat"><img src="img/c_shepherds_s.webp" alt=""><img src="img/c_mary_s.webp" alt=""><img src="img/c_josephnt_s.webp" alt=""><img src="img/c_magi_s.webp" alt=""></div><span class="star"></span></div></div>
  <div class="copy rv">
   <p>いまから約二千年前。<br>ユダヤの小さな町ベツレヘムで、<br>ひとりの赤ちゃんが生まれました。</p>
-  <p>その方の名は、イエス。<br>漁師も、取税人も、病気の人も、<br>イエス様に出会って、新しく歩きはじめました。</p>
+  <p>その名は、イエス・キリスト。<br>漁師も、取税人も、病気の人も、<br>イエスに出会って、人生の転機を迎えました。</p>
   <p>この図鑑では、新約聖書に登場する人たちを<br>7つの時代にわけて、たどっていきます。</p>
  </div>
 </section>
@@ -348,7 +360,7 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 </section>
 
 <footer>
- <a class="logo" href="#top"><span class="l1">絵本でたどる</span><span class="l2">聖書図鑑</span><span class="l3 sc">Vol.2 New Testament</span></a>
+ <a class="logo" href="#top"><span class="l2">聖書図鑑</span><span class="l3">新約バージョン</span></a>
  <a class="fbtn" href="https://galyea2.github.io/bible-zukan/" target="_blank" rel="noopener">Vol.1 旧約聖書をひらく ↗</a>
  <small>© 聖書図鑑 有志制作</small>
 </footer>
@@ -357,7 +369,7 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 <div id="pm" role="dialog" aria-modal="true"><div class="box"><button class="x" aria-label="閉じる">×</button><div class="fig"><img alt=""></div><div class="tx"></div></div></div>
 <div id="notice"><div class="box"><span class="sc">Welcome</span>この図鑑の文章や絵は、有志が手づくりしたものです。<br>聖書についてくわしく知りたいときは、聖書そのものや、教会など聖書にくわしい方にもぜひ聞いてみてください。<br><button>はじめる</button></div></div>
 
-<script src="data.js?v=10"></script>
+<script src="data.js?v=11"></script>
 <script src="detail.js?v=2"></script>
 <script src="detail2.js?v=2"></script>
 <script>
@@ -370,14 +382,13 @@ function hgt(id,k,u){var z=(window.NT_SIZE||{})[id]||[165,0];return (k*z[0]/(0.9
 function bub(p){return '<span class="bub'+(p.n.length>6?' lg':'')+'"><span class="e">'+p.en+'</span><span class="j">'+p.n+'</span><span class="ar">↗</span></span>'}
 
 /* KV characters */
-var KV=[['magi',8,20,13,'k-out'],['mary',22,11,11.5,''],['peter',36,8,16,''],['jesus',50,7,19,''],['paul',64,8,16,''],['zacchaeus',77,11,14,''],['shepherds',91,20,13,'k-out']];
-var kvh='';
+/* トップ：イエス様を中央に、左右2人ずつ（奥ほど少し後ろに立つV字） */
+var KV=[['johna',21,3,1],['peter',35.5,5,2],['jesus',50,10,5],['paul',64.5,5,2],['stephen',79,3,1]];
+var KVM={johna:[11,3],peter:[30,5],jesus:[50,9],paul:[70,5],stephen:[89,3]};
+var kvh='',kmob=matchMedia('(max-width:960px)').matches;
 KV.forEach(function(k,i){
- var mob=matchMedia('(max-width:960px)').matches;
- var w=mob?(k[3]*2.5):k[3];
- var left=mob?({mary:17,peter:38,jesus:60,paul:82}[k[0]]||k[1]):k[1];
- if(mob&&k[0]==='zacchaeus')return;
- kvh+='<a class="kvc '+k[4]+'" href="#p/'+k[0]+'" style="left:'+left+'%;bottom:'+(mob?6:8)+'%"><div class="fl" style="animation-delay:-'+(i*0.9)+'s"><img style="height:'+hgt(k[0],mob?0.205:0.27,'vh')+'" src="'+img(k[0])+'" alt="'+byId[k[0]].n+'"></div></a>';
+ var left=kmob?KVM[k[0]][0]:k[1],bot=kmob?KVM[k[0]][1]:k[2];
+ kvh+='<a class="kvc" id="kv-'+k[0]+'" href="#p/'+k[0]+'" style="left:'+left+'%;bottom:'+bot+'%;z-index:'+(3+k[3])+'"><div class="fl" style="animation-delay:-'+(i*1.1)+'s"><img style="height:'+hgt(k[0],kmob?0.172:0.255,'vh')+'" src="'+img(k[0])+'" alt="'+byId[k[0]].n+'"></div></a>';
 });
 document.getElementById('kvchars').innerHTML=kvh;
 
@@ -387,7 +398,7 @@ var ph='';
 E.forEach(function(e,i){
  var ps=P.filter(function(p){return p.era===i});
  ph+='<section class="era" id="'+e.id+'"><div class="side l" data-px=".08"></div><div class="side r" data-px=".08"></div>'+
- '<div class="head rv"><span class="chap sc">Chapter '+ROMAN[i]+'</span><span class="sc">'+e.en+'</span><div style="margin-top:14px"><span class="ribbon">'+e.ja+'</span></div></div>'+
+ '<div class="head rv"><span class="chap sc">Chapter '+ROMAN[i]+'</span><span class="sc">'+e.en+'</span><div style="margin-top:14px"><span class="ribbon'+(e.ja.length>7?' long':'')+'">'+e.ja+'</span></div></div>'+
  '<p class="lead rv">'+e.txt+'</p><div class="eimg rv"><img data-src="img/bg2_'+e.id+'.webp" alt=""><div class="stage"></div></div><div class="grid">'+
  ps.map(function(p,j){return '<a class="pc rv" data-id="'+p.id+'" href="#p/'+p.id+'" style="transition-delay:'+(j%4*0.08)+'s"><div class="fig fl" style="animation-delay:-'+(j*0.7%6)+'s"><img style="height:'+hgt(p.id,GS,'px')+'" src="'+img(p.id,1)+'" alt="'+p.n+'"></div>'+bub(p)+'</a>'}).join('')+
  '</div></section>';
@@ -467,8 +478,27 @@ tryImg(mob?'img/kv_sp.webp':'img/kv_pc.webp',function(s){kv.style.setProperty('-
 tryImg('img/kv_front2.webp',function(s){document.body.style.setProperty('--frontimg','url('+s+')');kv.classList.add('has-front')});
 tryImg('img/story_house.webp',function(s){var h=document.getElementById('house');h.classList.add('real');h.innerHTML='<img class="st" src="'+s+'" alt="新約聖書の物語の家">'});
 tryImg('img/ribbon.webp',function(s){document.body.style.setProperty('--ribbonimg','url('+s+')');document.body.classList.add('has-ribbon')});
+function kvDove(){
+ var kv=document.getElementById('kv');kv.insertAdjacentHTML('beforeend','<div class="rig dove" id="kvdove"><img class="w2" src="img/parts/dove3.webp" alt=""><img class="bd" src="img/parts/dove1.webp" alt=""><img class="w1" src="img/parts/dove2.webp" alt=""></div>');
+ var dv=document.getElementById('kvdove');
+ function R(el){var r=el.getBoundingClientRect(),k=kv.getBoundingClientRect();return {x:r.left-k.left,y:r.top-k.top,w:r.width,h:r.height}}
+ function olive(){var b=R(kv.querySelector('.bg')),W=kmob?941:1672,H=kmob?1672:941,sc=Math.max(b.w/W,b.h/H),ox=b.x+(b.w-W*sc)/2,oy=b.y+(b.h-H*sc)/2,f=kmob?[.70,.135]:[.72,.13];var x=ox+W*sc*f[0],y=oy+H*sc*f[1];var kw=kv.offsetWidth;return [Math.min(kw-50,Math.max(50,x)),Math.max(60,y)]}
+ function go(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){var o=olive();dv.style.transform='translate('+(o[0]-dv.offsetWidth/2)+'px,'+(o[1]-dv.offsetHeight*.8)+'px)';dv.classList.add('perch');return}
+  var J=R(kv.querySelector('#kv-jesus img')),kh=kv.offsetHeight,up=kh*.07;
+  function head(id){var r=R(kv.querySelector('#kv-'+id+' img'));var z=NT_SIZE[id]||[0,0];return [r.x+r.w*.5,r.y+r.h*z[1]-up]}
+  var pts=[[J.x+J.w*.66,J.y+J.h*.2],[J.x+J.w*.62,J.y-up*.6],head('paul'),head('stephen'),[J.x+J.w*.5,J.y-kh*.2],head('johna'),head('peter'),[J.x+J.w*.35,J.y-up*1.2]].concat([olive()]);
+  var w=dv.offsetWidth,h=dv.offsetHeight,fr=[];
+  pts.forEach(function(p,i){var nx=(pts[i+1]||p)[0],px=(pts[i-1]||p)[0],dx=(i<pts.length-1?nx-p[0]:p[0]-px);var sx=dx>0?-1:1;var sc=i===0?.35:(i===pts.length-1?.8:1);fr.push({transform:'translate('+(p[0]-w/2)+'px,'+(p[1]-h*.8)+'px) scale('+(sx*sc)+','+sc+')',offset:i/(pts.length-1)})});
+  dv.classList.add('fly');
+  var an=dv.animate(fr,{duration:8200,easing:'ease-in-out',fill:'forwards'});
+  var t=setInterval(function(){var r=R(dv);var sp=document.createElement('span');sp.className='spk';sp.style.left=(r.x+r.w*.45)+'px';sp.style.top=(r.y+r.h*.55)+'px';kv.appendChild(sp);setTimeout(function(){sp.remove()},1300)},70);
+  an.onfinish=function(){clearInterval(t);dv.classList.remove('fly');dv.classList.add('perch');setInterval(function(){dv.classList.add('flick');setTimeout(function(){dv.classList.remove('flick')},1000)},7000)};
+ }
+ var imgs=[].slice.call(kv.querySelectorAll('.kvc img'));Promise.all(imgs.map(function(im){return im.complete?1:new Promise(function(r){im.onload=im.onerror=r})})).then(function(){setTimeout(go,1400)});
+}
 function dove(){return '<div class="rig dove"><div class="dove-fly" style="position:absolute;inset:0"><img class="w2" src="img/parts/dove3.webp" alt=""><img class="bd" src="img/parts/dove1.webp" alt=""><img class="w1" src="img/parts/dove2.webp" alt=""></div></div>'}
-if(HAS.indexOf('parts')>=0){document.getElementById('kv').insertAdjacentHTML('beforeend',dove());var hw=document.querySelector('#story .house-wrap');hw.insertAdjacentHTML('beforeend','<div class="rig lamb"><img class="tl" src="img/parts/lamb3.webp" alt=""><img class="bd" src="img/parts/lamb1.webp" alt=""><img class="hd" src="img/parts/lamb2.webp" alt=""></div>'+dove())}
+if(HAS.indexOf('parts')>=0){kvDove();var hw=document.querySelector('#story .house-wrap');hw.insertAdjacentHTML('beforeend','<div class="rig lamb"><img class="tl" src="img/parts/lamb3.webp" alt=""><img class="bd" src="img/parts/lamb1.webp" alt=""><img class="hd" src="img/parts/lamb2.webp" alt=""></div>'+dove())}
 tryImg('img/frame.webp',function(s){document.body.style.setProperty('--frameimg','url('+s+')');document.body.classList.add('has-frame')});
 document.querySelectorAll('.eimg>img').forEach(function(im){tryImg(im.getAttribute('data-src'),function(s){im.src=s;var era=im.closest('.era');era.classList.add('has-bg');var st=era.querySelector('.stage'),pcs=era.querySelectorAll('.grid .pc'),n=Math.min(3,pcs.length);for(var i=0;i<n;i++){var pc=pcs[i];pc.classList.remove('rv');var im2=pc.querySelector('img');im2.src=im2.src.replace('_s.webp','.webp');im2.style.setProperty('--sh',hgt(pc.getAttribute('data-id'),0.205,'cqw'));st.appendChild(pc)}})});
 tryImg('img/footer.webp',function(s){document.body.classList.add('has-footer')});
