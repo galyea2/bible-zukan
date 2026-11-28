@@ -118,6 +118,10 @@ section{position:relative}
 @keyframes sway{50%{transform:rotate(-1.2deg)}}
 /* 五旬節の演出 */
 .windfx{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
+.windfx .wupw{position:absolute;bottom:0;width:0;height:100%;opacity:0;animation:wrise 3.4s cubic-bezier(.3,.1,.3,1) forwards}
+.windfx .wupw img{position:absolute;left:50%;top:50%;width:80vh;max-width:none;transform:translate(-50%,-50%) rotate(-90deg) scaleY(.7);-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);filter:drop-shadow(0 0 10px rgba(255,250,220,.45))}
+.windfx .wup.real{position:absolute;left:50%;bottom:0;height:110%;transform:translateX(-50%);opacity:0;animation:wrise 3.4s cubic-bezier(.3,.1,.3,1) forwards}
+@keyframes wrise{0%{translate:0 60%;opacity:0}25%{opacity:1}75%{opacity:.9}100%{translate:0 -55%;opacity:0}}
 .windfx .wimg{position:absolute;left:-12%;top:34%;width:124%;opacity:0;filter:drop-shadow(0 0 12px rgba(255,250,220,.45));animation:wsweep 3.6s cubic-bezier(.3,.1,.3,1) forwards}
 @keyframes wsweep{0%{transform:translateX(45%);opacity:0}25%{opacity:1}70%{opacity:.95}100%{transform:translateX(-35%) scaleY(1.08);opacity:0}}
 .windfx .wimg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 78%,transparent)}
@@ -144,6 +148,10 @@ section{position:relative}
 #kv .dove.fly{opacity:1}
 #kv .dove.fly img{filter:drop-shadow(0 0 6px #fffbe0) drop-shadow(0 0 18px rgba(255,248,205,.85))}
 #kv .dove.perch{opacity:1}
+.tburst{position:absolute;z-index:11;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(circle,#fffef2,rgba(255,246,205,.6) 40%,transparent 70%);pointer-events:none;animation:tb 1.6s ease-out forwards}
+@keyframes tb{0%{transform:scale(.2);opacity:1}100%{transform:scale(14);opacity:0}}
+.kvlogo.pulse h1{animation:tpulse 1.6s ease-out}
+@keyframes tpulse{0%{filter:drop-shadow(0 4px 18px rgba(0,30,40,.75))}25%{filter:drop-shadow(0 0 22px rgba(255,248,215,.95)) drop-shadow(0 0 4px #fff)}100%{filter:drop-shadow(0 4px 18px rgba(0,30,40,.75))}}
 #kv .dove .dsp{display:none}
 #kv .dove.sprite.fly>img{display:none}
 #kv .dove.sprite.fly .dsp{display:block;position:absolute;left:-2%;top:-6%;width:104%;aspect-ratio:337/379;background:url(img/dove_fly.webp) 0 0/600% 100% no-repeat;animation:dspr .55s steps(6) infinite}
@@ -566,7 +574,8 @@ function kvDove(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){var o=olive();dv.style.transform='translate('+(o[0]-dv.offsetWidth/2)+'px,'+(o[1]-dv.offsetHeight*.8)+'px)';dv.classList.add('perch');flames(true);return}
   var J=R(kv.querySelector('#kv-jesus img')),kh=kv.offsetHeight,up=kh*.07;
   function head(id){var r=R(kv.querySelector('#kv-'+id+' img'));var z=NT_SIZE[id]||[0,0];return [r.x+r.w*.5,r.y+r.h*z[1]-up]}
-  var pts=[[J.x+J.w*.62,J.y+J.h*.17],[J.x+J.w*.62,J.y-up*.6],head('paul'),head('stephen'),[J.x+J.w*.5,J.y-kh*.2],head('johna'),head('peter'),[J.x+J.w*.35,J.y-up*1.2]].concat([olive()]);
+  var T=R(kv.querySelector('.kvlogo h1')),tc=[T.x+T.w*.5,T.y+T.h*.55];
+  var pts=[tc,[tc[0]+T.w*.25,T.y+T.h*1.3],head('paul'),head('stephen'),[J.x+J.w*.5,J.y-up*1.3],head('peter'),head('johna'),[J.x+J.w*.2,J.y-kh*.16]].concat([olive()]);
   var w=dv.offsetWidth,h=dv.offsetHeight,fr=[];
   /* なめらかな曲線（Catmull-Rom）で等速に飛ぶ */
   function cr(p0,p1,p2,p3,t){var t2=t*t,t3=t2*t;return [0,1].map(function(k){return .5*((2*p1[k])+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3)})}
@@ -576,6 +585,7 @@ function kvDove(){
   var sm=fs.map(function(v,i){var a=0,n=0;for(var k=-5;k<=5;k++){var x=fs[i+k];if(x!==undefined){a+=x;n++}}return a/n});
   S.forEach(function(p,i){var u=D[i]/TL,sc=.35+.65*Math.min(1,u*6);if(u>.92)sc=1-(u-.92)/.08*.2;var fx=sm[i];if(Math.abs(fx)<.25)fx=fx<0?-.25:.25;var j=Math.min(S.length-1,i+2),q=Math.max(0,i-2),vy=(S[j][1]-S[q][1]),vx=Math.abs(S[j][0]-S[q][0])+1,rot=Math.max(-18,Math.min(18,Math.atan2(vy,vx)*57))*(fs[i]<0?-1:1);
    fr.push({transform:'translate('+(p[0]-w/2).toFixed(1)+'px,'+(p[1]-h*.8).toFixed(1)+'px) rotate('+(-rot*.6).toFixed(1)+'deg) scale('+(fx*sc).toFixed(3)+','+sc.toFixed(3)+')',offset:u})});
+  var hb=document.createElement('span');hb.className='tburst';hb.style.left=tc[0]+'px';hb.style.top=tc[1]+'px';kv.appendChild(hb);setTimeout(function(){hb.remove()},1800);kv.querySelector('.kvlogo').classList.add('pulse');
   dv.classList.add('fly');
   var an=dv.animate(fr,{duration:9000,easing:'cubic-bezier(.45,.05,.4,1)',fill:'forwards'});
   var t=setInterval(function(){var r=R(dv);var sp=document.createElement('span');sp.className='spk';sp.style.left=(r.x+r.w*.45)+'px';sp.style.top=(r.y+r.h*.55)+'px';kv.appendChild(sp);setTimeout(function(){sp.remove()},1300)},70);
@@ -586,7 +596,8 @@ function kvDove(){
   if(now)return;var t0=Date.now();(function em(){if(Date.now()-t0>9000)return;var cs=kv.querySelectorAll('.kvc .fl');var c=cs[Math.floor(Math.random()*cs.length)],r=c.getBoundingClientRect(),e=document.createElement('span');e.className='ember';e.style.left=(20+Math.random()*60)+'%';e.style.top=(15+Math.random()*60)+'%';e.style.setProperty('--dx',(Math.random()*30-15)+'px');c.appendChild(e);setTimeout(function(){e.remove()},2700);setTimeout(em,90)})();}
  function pentecost(){
   var w=document.createElement('div');w.className='windfx';
-  if(HAS.indexOf('wind.webp')>=0){w.innerHTML='<img class="wimg" src="img/wind.webp" alt="">'}
+  if(HAS.indexOf('wind_up.webp')>=0){w.innerHTML='<img class="wup real" src="img/wind_up.webp" alt="">'}
+  else if(HAS.indexOf('wind.webp')>=0){w.innerHTML=[26,50,74].map(function(x,i){return '<div class="wupw" style="left:'+x+'%;animation-delay:'+(i*.25)+'s"><img src="img/wind.webp" alt=""></div>'}).join('')}
   else{var h='';for(var k=0;k<9;k++){h+='<i class="wisp" style="top:'+(30+k*6+Math.random()*4)+'%;width:'+(30+Math.random()*30)+'%;animation-delay:'+(k*0.11+Math.random()*.2).toFixed(2)+'s;transform-origin:right"></i>'}w.innerHTML=h}
   kv.appendChild(w);
   [].forEach.call(kv.querySelectorAll('.kvc'),function(c,i){setTimeout(function(){c.classList.add('gust')},500+(4-i)*130)});
