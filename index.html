@@ -269,6 +269,17 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
 .mapview .board{font-size:22px}
 .mapview .intro{max-width:720px;margin:18px auto 0;font-size:14px;line-height:2;background:#fffdf5;border-radius:12px;padding:10px 18px}
 /* ---- 地図：時代ステップ式 ---- */
+.mvbtn{display:inline-flex;align-items:center;gap:12px;margin:14px auto 0;padding:9px 22px 9px 10px;border:0;border-radius:40px;background:#b5523b;color:#fff;cursor:pointer;box-shadow:0 4px 0 #7c3524;font-family:"Mochiy Pop One",sans-serif;text-align:left;transition:transform .15s}
+.mvbtn:hover{transform:translateY(-2px)}
+.mvbtn .mvi{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fffdf5;color:#b5523b;font-size:16px;padding-left:3px}
+.mvbtn b{display:block;font-weight:400;font-size:16px}.mvbtn small{display:block;font-size:11px;opacity:.9;margin-top:2px}
+.mapview .mhead{text-align:center}
+.mvm{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;background:#000b;padding:14px}
+.mvm.on{display:flex}
+.mvm .in{position:relative;width:min(1100px,100%);background:#fffdf5;border:3px solid #a9783f;border-radius:14px;padding:12px}
+.mvm video{display:block;width:100%;border-radius:8px;background:#f6efdc}
+.mvm p{font-size:13px;line-height:1.8;margin:8px 4px 0;color:#4e4636}
+.mvm .x{position:absolute;right:-12px;top:-12px;width:40px;height:40px;border-radius:50%;border:2px solid #a9783f;background:#fff;color:#6e4a22;font-size:16px;cursor:pointer}
 .mtabs{position:sticky;top:52px;z-index:3000;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:1360px;margin:16px auto 0;padding:10px 16px;background:linear-gradient(#f6efdcf2,#f6efdcf2);backdrop-filter:blur(4px)}
 .mtabs::-webkit-scrollbar{display:none}
 .mtabs button{flex:none;display:flex;align-items:center;gap:7px;font:13px/1 "Mochiy Pop One",sans-serif;border:2px solid #0000;border-radius:22px;padding:7px 14px 7px 7px;cursor:pointer;color:#3d3528;background:#fffdf5;box-shadow:0 2px 0 #6e4a2222;transition:.2s}
@@ -1407,7 +1418,8 @@ function mapPanel(k,ar){
 }
 function mapPage(){
   return `<section class="mapview sm"><div class="mhead"><span class="board"><i class="leaf l1"></i>地図でみる<i class="leaf l2"></i></span>
-  <p class="intro">時代をひとつずつえらんで、人物たちが活やくした場所をたどりましょう。線は時代の流れの順に、人物から人物へつないでいます。場所はおおよその位置です。</p></div>
+  <p class="intro">時代をひとつずつえらんで、人物たちが活やくした場所をたどりましょう。線は時代の流れの順に、人物から人物へつないでいます。場所はおおよその位置です。</p>
+  <button class="mvbtn" id="mvopen"><span class="mvi">▶</span><span><b>動画で見る</b><small>人物たちの旅（約2分20秒）</small></span></button></div>
   <div class="mtabs" id="chips">${E.map((e,i)=>`<button data-e="${i}" style="--c:${ECOL[i]}"><b>${i+1}</b>${esc(e[0])}</button>`).join('')}<button data-e="-1" class="all" style="--c:#fff">ぜんぶ見る</button></div>
   <div class="maps2"><div class="mstage"><div class="mswitch" id="mswitch"><button data-k="main">聖書の世界</button><button data-k="inset">カナンの地（拡大）</button></div>${mapPanel('main')}${mapPanel('inset')}</div>
   <aside class="mside"><div class="mstep"><button class="mprev" aria-label="前の時代">◀</button><div class="mttl" id="mttl"></div><button class="mnext" aria-label="次の時代">▶</button></div><p class="mdesc" id="mdesc"></p><div class="mcards" id="mcards"></div></aside></div></section>`;
@@ -1463,6 +1475,7 @@ function layoutMap(){
   });
 }
 addEventListener('resize',()=>{if(document.querySelector('.mapview'))layoutMap()});
+view.addEventListener('click',e=>{if(!e.target.closest('#mvopen'))return;let m=document.getElementById('mvmodal');if(!m){document.body.insertAdjacentHTML('beforeend','<div id="mvmodal" class="mvm"><div class="in"><button class="x" aria-label="とじる">✕</button><video src="media/ot_journeys.mp4" poster="media/ot_journeys.jpg" controls playsinline preload="metadata"></video><p>アダムからネヘミヤまで、人物たちがどこからどこへ移動したのかを地図でたどります。道すじはおおよそです。</p></div></div>');m=document.getElementById('mvmodal');m.addEventListener('click',ev=>{if(ev.target===m||ev.target.closest('.x')){m.querySelector('video').pause();m.classList.remove('on')}})}m.classList.add('on');const v=m.querySelector('video');v.currentTime=0;v.play().catch(()=>{})});
 view.addEventListener('mouseover',e=>{const c=e.target.closest('.mcard,.mw');if(!c||!document.querySelector('.mapview.sm'))return;const id=c.dataset.id;document.querySelectorAll('.mcard,.mw').forEach(x=>x.classList.toggle('hl',x.dataset.id===id))});
 view.addEventListener('mouseout',e=>{if(e.target.closest('.mcard,.mw'))document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'))});
 view.addEventListener('click',e=>{
