@@ -113,18 +113,19 @@ section{position:relative}
 .era .eimg{container-type:inline-size}
 .stage .pc{min-width:0;margin:0!important}
 .stage .pc .fig img{width:auto;height:var(--sh)!important}
-.stage .pc .bub{right:-10%;bottom:-4%;width:86px;height:86px}
+.stage .pc .bub{right:auto;left:50%;transform:translateX(-50%);bottom:-62px;width:80px;height:80px}
+.stage{gap:4%}
 .era.has-bg .side{display:none}
 .era.has-bg::before{content:"";position:absolute;left:-5%;right:-5%;top:-3vw;height:14vw;background:var(--frontimg) center/100% auto no-repeat;opacity:.85;filter:blur(.5px);pointer-events:none;z-index:1}
 .era .lead{max-width:600px;margin:22px auto 0;font-size:15px;line-height:2.2;text-align:center;padding:0 24px}
 .era .chap{display:block;font-size:22px;color:var(--gold);margin-bottom:6px}
-.grid{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:40px 30px;max-width:1100px;margin:60px auto 0;padding:0 20px}
+.grid{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:46px 84px;max-width:1100px;margin:60px auto 0;padding:0 20px}
 .pc{position:relative;min-width:120px;display:block}
 .pc .fig{display:flex;align-items:flex-end;justify-content:center}
 .pc .fig img{max-width:none;width:auto;filter:drop-shadow(0 14px 16px rgba(0,15,22,.5));transition:.4s}
 .pc:hover .fig img{transform:translateY(-6px) scale(1.03);filter:drop-shadow(0 20px 20px rgba(0,15,22,.55)) brightness(1.06)}
 .pc .fl{animation:float 6s ease-in-out infinite}
-.pc .bub{position:absolute;right:-24px;bottom:-18px;width:100px;height:100px}
+.pc .bub{position:absolute;right:-70px;bottom:6px;width:92px;height:92px}
 .pc .bub .e{font-size:11px}.pc .bub .j{font-size:12px}
 /* connected */
 #flow{padding:120px 20px}
@@ -249,9 +250,9 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
  .scroll{display:none}
  #kv.has-front .front{bottom:-7%;left:-12%;right:-12%}
  .kvc.k-out{display:none}
- .pc{min-width:0;max-width:48%}
- .grid{gap:34px 14px}
- .pc .bub{right:-8px;width:88px;height:88px}
+ .pc{min-width:0}
+ .grid{gap:34px 56px;padding-right:50px}
+ .pc .bub{right:-54px;bottom:4px;width:74px;height:74px}
  .pc .bub .e{font-size:10px}.pc .bub .j{font-size:11px}
  .vine{grid-template-columns:repeat(4,1fr);row-gap:24px}
  .vine::before{display:none}
@@ -277,7 +278,8 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
  #pm .intro p,#pm .life p{font-size:14.5px;text-align:left}
  #pm .sec{text-align:left}
  .era .side{width:60%;opacity:.35}
- .stage .pc .bub{width:70px;height:70px;right:-14%}
+ .stage .pc .bub{width:64px;height:64px;bottom:-56px}
+ .stage{bottom:13%}
  .stage .pc .bub .e{font-size:9px}.stage .pc .bub .j{font-size:10px}
 }
 </style>
