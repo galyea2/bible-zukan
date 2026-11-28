@@ -456,10 +456,10 @@ function bub(p){var L=nmLines(p.n),mx=Math.max.apply(null,L.map(function(x){retu
 
 /* KV characters */
 /* トップ：イエス様を中央に、左右2人ずつ（奥ほど少し後ろに立つV字） */
-var KV=[['johna',21,3,1],['peter',35.5,5,2],['jesus',50,10,5],['paul',64.5,5,2],['stephen',79,3,1]];
-var KVM={johna:[11,12],peter:[30,14],jesus:[50,18],paul:[70,14],stephen:[89,12]};
+var KV=[['johna',19,3,1],['peter',34,5,2],['jesus',50,10,5],['stephen',65.5,5,2],['paul',81,3,1]];
+var KVM={johna:[11,12],peter:[30,14],jesus:[50,18],stephen:[70,14],paul:[88,12]};
 /* トップ専用のポーズ画像（届いた人から差し替え） */
-var KVIMG=['johna','peter','jesus','stephen'];
+var KVIMG=['johna','peter','jesus','paul','stephen'];
 var kvh='',kmob=matchMedia('(max-width:960px)').matches;
 KV.forEach(function(k,i){
  var left=kmob?KVM[k[0]][0]:k[1],bot=kmob?KVM[k[0]][1]:k[2];
