@@ -6,8 +6,8 @@
 <title>聖書図鑑 Vol.2 新約聖書</title>
 <meta name="description" content="新約聖書に登場する人物を、時代ごとにたどる絵本のような図鑑。">
 <style>
-@font-face{font-family:'SMB1';src:url(fonts/smb1-500.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'SMB1';src:url(fonts/smb1-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'SMB1';src:url(fonts/smb1-500.woff2?v=2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'SMB1';src:url(fonts/smb1-700.woff2?v=2) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'PFS';src:url(fonts/pfs.woff2) format('woff2');font-display:swap}
 :root{--ink:#0a2f3a;--deep:#0a4550;--teal:#0f4c56;--tq:#3f9ea2;--mist:#cfeeea;--silver:#e8f6f3;--gold:#d8c48a;--nav:220px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -182,6 +182,37 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 #pm .nb{display:flex;gap:10px;margin-top:22px}
 #pm .nb button,#pm .x{font-family:inherit;color:var(--silver);background:transparent;border:1px solid rgba(232,246,243,.5);border-radius:30px;padding:6px 16px;cursor:pointer;font-size:13px;letter-spacing:.1em}
 #pm .nb button:hover{border-color:var(--gold);color:var(--gold)}
+#pm .box.rich{display:block;max-width:960px;padding:0 0 40px;border-radius:300px 300px 14px 14px/160px 160px 14px 14px}
+#pm .rich .top{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:center;padding:50px 50px 10px}
+#pm .sec{margin:34px 50px 0}
+#pm .sec h4{display:flex;align-items:baseline;gap:12px;font-size:15px;letter-spacing:.25em;margin-bottom:14px;border-bottom:1px solid rgba(232,246,243,.3);padding-bottom:6px}
+#pm .sec h4 .sc{display:inline;font-size:24px;margin:0;color:var(--gold)}
+#pm .intro p{font-size:15.5px;line-height:2.15;margin-bottom:1em}
+#pm .verse{position:relative;margin:30px 50px 0;padding:34px 40px 26px;text-align:center;border:1px solid rgba(232,246,243,.6);outline:1px solid rgba(232,246,243,.25);outline-offset:6px;background:rgba(232,246,243,.08)}
+#pm .verse .vq{font-size:18px;line-height:2.1;letter-spacing:.08em}
+#pm .verse .vr{display:block;margin-top:12px;font-size:12.5px;letter-spacing:.2em;color:var(--gold)}
+#pm .verse .vs{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:#124f5a;padding:0 14px;font-size:22px;color:var(--gold);line-height:1.4}
+#pm .life{list-style:none;position:relative;padding-left:34px}
+#pm .life::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),rgba(232,246,243,.3))}
+#pm .life li{position:relative;margin-bottom:20px}
+#pm .life li::before{content:attr(data-n);position:absolute;left:-34px;top:3px;width:23px;height:23px;border-radius:50%;background:#0d4752;border:1px solid var(--gold);font-size:11px;display:flex;align-items:center;justify-content:center;color:var(--gold)}
+#pm .life b{font-size:16px;letter-spacing:.12em}
+#pm .life .lr{font-size:11.5px;margin-left:10px;opacity:.75;letter-spacing:.08em}
+#pm .life p{font-size:14.5px;line-height:2;margin-top:2px}
+#pm .life q{display:block;quotes:none;margin-top:8px;padding:10px 16px;border-left:2px solid var(--gold);background:rgba(232,246,243,.07);font-size:14.5px;line-height:2}
+#pm .fam{display:flex;flex-wrap:wrap;gap:12px}
+#pm .fam a{display:flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border:1px solid rgba(232,246,243,.45);border-radius:40px;font-size:13.5px;transition:.3s}
+#pm .fam a:hover{border-color:var(--gold);background:rgba(216,196,138,.12)}
+#pm .fam img{width:40px;height:40px;object-fit:cover;object-position:top;border-radius:50%;background:#1b6670}
+#pm .fam small{display:block;font-size:10.5px;opacity:.75;letter-spacing:.1em}
+#pm .tri{padding:18px 22px;border-radius:12px;background:rgba(216,196,138,.12);border:1px dashed rgba(216,196,138,.6);font-size:14.5px;line-height:2}
+#pm .quiz p{font-size:15.5px;margin-bottom:12px}
+#pm .quiz .ch{display:flex;flex-wrap:wrap;gap:10px}
+#pm .quiz button{font-family:inherit;font-size:14px;color:var(--silver);background:rgba(232,246,243,.08);border:1px solid rgba(232,246,243,.5);border-radius:30px;padding:8px 22px;cursor:pointer;letter-spacing:.1em}
+#pm .quiz button.ok{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+#pm .quiz button.ng{opacity:.45}
+#pm .quiz .res{margin-top:12px;font-size:14px;min-height:1.5em;color:var(--gold)}
+#pm .rich .nb{justify-content:center;margin:34px 50px 0}
 #pm .x{position:absolute;right:13%;top:26px;width:40px;height:40px;padding:0;font-size:18px}
 /* notice */
 #notice{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,15,21,.7)}
@@ -241,6 +272,13 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
  #pm .box{grid-template-columns:1fr;padding:30px 22px;border-radius:160px 160px 12px 12px/90px 90px 12px 12px;text-align:center}
  #pm .fig img{max-height:40vh}
  #pm .nb{justify-content:center}
+ #pm .box.rich{border-radius:160px 160px 12px 12px/90px 90px 12px 12px;padding-bottom:30px}
+ #pm .rich .top{grid-template-columns:1fr;padding:40px 22px 0;gap:12px}
+ #pm .sec,#pm .verse,#pm .rich .nb{margin-left:20px;margin-right:20px}
+ #pm .verse{padding:30px 18px 20px}
+ #pm .verse .vq{font-size:16px}
+ #pm .intro p,#pm .life p{font-size:14.5px;text-align:left}
+ #pm .sec{text-align:left}
  .era .side{width:60%;opacity:.35}
  .stage .pc .bub{width:70px;height:70px;right:-14%}
  .stage .pc .bub .e{font-size:9px}.stage .pc .bub .j{font-size:10px}
@@ -320,7 +358,8 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 <div id="pm" role="dialog" aria-modal="true"><div class="box"><button class="x" aria-label="閉じる">×</button><div class="fig"><img alt=""></div><div class="tx"></div></div></div>
 <div id="notice"><div class="box"><span class="sc">Welcome</span>この図鑑の文章や絵は、有志が手づくりしたものです。<br>聖書についてくわしく知りたいときは、聖書そのものや、教会など聖書にくわしい方にもぜひ聞いてみてください。<br><button>はじめる</button></div></div>
 
-<script src="data.js?v=5"></script>
+<script src="data.js?v=6"></script>
+<script src="detail.js?v=1"></script>
 <script>
 (function(){
 var E=NT_ERAS,P=NT_PEOPLE,ROMAN=['I','II','III','IV','V','VI','VII'];
@@ -358,16 +397,32 @@ document.getElementById('vine').innerHTML=E.map(function(e,i){return '<a class="
 
 /* pickup */
 var PK=[['peter','つまずいても、なんどでも立ち上がった漁師。弟子たちのリーダーの物語。'],['paul','イエス様に出会って、迫害する人から伝える人へ。海をこえた旅の物語。'],['zacchaeus','木の上から見ていた取税人の家に、イエス様がやってきた日の物語。'],['mary','「お言葉どおり、この身になりますように」。救い主の母の物語。']];
-document.getElementById('pks').innerHTML=PK.map(function(k){var p=byId[k[0]];return '<a class="pk rv" href="#p/'+p.id+'"><div class="fig"><img loading="lazy" src="'+img(p.id,1)+'" alt=""></div><span class="sc">'+p.en+'</span><h3>'+p.n+'</h3><p>'+k[1]+'</p><span class="soon">まんが 準備中</span></a>'}).join('');
+document.getElementById('pks').innerHTML=PK.map(function(k){var p=byId[k[0]];return '<a class="pk rv" href="#p/'+p.id+'"><div class="fig"><img loading="lazy" src="'+img(p.id,1)+'" alt=""></div><span class="sc">'+p.en+'</span><h3>'+p.n+'</h3><p>'+k[1]+'</p><span class="soon">'+((window.NT_DETAIL||{})[p.id]?'くわしく読む ↗':'準備中')+'</span></a>'}).join('');
 
 /* person modal via hash */
 var pm=document.getElementById('pm'),last=null;
+function esc(t){return t}
 function openP(id){
- var p=byId[id];if(!p)return;var e=E[p.era];var ps=P.filter(function(q){return q.era===p.era});var k=ps.indexOf(p);
- pm.querySelector('.fig img').src=img(p.id);pm.querySelector('.fig img').alt=p.n;
- pm.querySelector('.tx').innerHTML='<div class="era-t">Chapter '+ROMAN[p.era]+'｜'+e.ja+'</div><span class="sc">'+p.en+'</span><h2>'+p.n+'</h2><p class="one">'+p.one+'</p><p class="soon">くわしい紹介文・聖書のことばは準備中です。</p><div class="nb">'+
- (k>0?'<button data-go="'+ps[k-1].id+'">← '+ps[k-1].n+'</button>':'')+(k<ps.length-1?'<button data-go="'+ps[k+1].id+'">'+ps[k+1].n+' →</button>':'')+'</div>';
- pm.classList.add('on');document.body.style.overflow='hidden';
+ var p=byId[id];if(!p)return;var e=E[p.era];var ps=P.filter(function(q){return q.era===p.era});var k=ps.indexOf(p);var D=(window.NT_DETAIL||{})[id];
+ var box=pm.querySelector('.box');
+ var nav='<div class="nb">'+(k>0?'<button data-go="'+ps[k-1].id+'">← '+ps[k-1].n+'</button>':'')+(k<ps.length-1?'<button data-go="'+ps[k+1].id+'">'+ps[k+1].n+' →</button>':'')+'</div>';
+ var head='<div class="era-t">Chapter '+ROMAN[p.era]+'｜'+e.ja+'</div><span class="sc">'+p.en+'</span><h2>'+p.n+'</h2><p class="one">'+p.one+'</p>';
+ if(!D){
+  box.className='box';
+  box.innerHTML='<button class="x" aria-label="閉じる">×</button><div class="fig"><img src="'+img(p.id)+'" alt="'+p.n+'"></div><div class="tx">'+head+'<p class="soon">くわしい紹介文・聖書のことばは準備中です。</p>'+nav+'</div>';
+ }else{
+  box.className='box rich';
+  var h='<button class="x" aria-label="閉じる">×</button><div class="top"><div class="fig"><img src="'+img(p.id)+'" alt="'+p.n+'"></div><div class="tx">'+head+'</div></div>';
+  h+='<div class="verse"><span class="vs sc">Scripture</span><div class="vq">'+D.q+'</div><span class="vr">'+D.qr+'（口語訳）</span></div>';
+  h+='<div class="sec intro"><h4><span class="sc">Story</span>どんな人？</h4>'+D.intro.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div>';
+  h+='<div class="sec"><h4><span class="sc">Life</span>あゆみ</h4><ol class="life">'+D.life.map(function(l,i){return '<li data-n="'+(i+1)+'"><b>'+l[0]+'</b><span class="lr">'+l[3]+'</span><p>'+l[1]+'</p>'+(l[2]?'<q>'+l[2]+'</q>':'')+'</li>'}).join('')+'</ol></div>';
+  h+='<div class="sec"><h4><span class="sc">Family &amp; Friends</span>家族・仲間</h4><div class="fam">'+D.fam.map(function(f){var q=byId[f[1]];return q?'<a href="#p/'+q.id+'"><img src="'+img(q.id,1)+'" alt=""><span><small>'+f[0]+'</small>'+q.n+'</span></a>':'<span>'+f[0]+'：'+f[1]+'</span>'}).join('')+'</div></div>';
+  h+='<div class="sec"><h4><span class="sc">Trivia</span>まめ知識</h4><div class="tri">'+D.tri+'</div></div>';
+  h+='<div class="sec quiz"><h4><span class="sc">Quiz</span>クイズ</h4><p>'+D.quiz[0]+'</p><div class="ch">'+D.quiz[1].map(function(c,i){return '<button data-q="'+i+'">'+c+'</button>'}).join('')+'</div><div class="res"></div></div>';
+  box.innerHTML=h+nav;
+  box.querySelectorAll('[data-q]').forEach(function(bt){bt.onclick=function(){var ok=+bt.getAttribute('data-q')===D.quiz[2];box.querySelectorAll('[data-q]').forEach(function(x){x.classList.add(+x.getAttribute('data-q')===D.quiz[2]?'ok':'ng')});box.querySelector('.res').textContent=ok?'せいかい！ よく知っていますね。':'ざんねん！ 正解は「'+D.quiz[1][D.quiz[2]]+'」です。'}});
+ }
+ box.scrollTop=0;pm.classList.add('on');document.body.style.overflow='hidden';
 }
 function closeP(){pm.classList.remove('on');document.body.style.overflow=''}
 pm.addEventListener('click',function(ev){
