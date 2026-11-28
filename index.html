@@ -846,6 +846,30 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
 #notice button{display:block;margin:14px auto 0;font:400 16px/1 "Mochiy Pop One",sans-serif;background:var(--green);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:12px 30px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 #notice button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+
+/* 音声で学ぶ */
+.au{background:#fffaf0;border:3px solid var(--ink);border-radius:22px;padding:18px 18px 14px;box-shadow:5px 6px 0 #4e463622;max-width:760px;margin:0 auto}
+.au .autop{display:flex;align-items:center;gap:14px}
+.au .aupl{flex:none;width:64px;height:64px;border-radius:50%;border:3px solid var(--ink);background:var(--green);color:#fff;font-size:26px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;padding:0}
+.au .aupl:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.au .aupl.on{background:var(--mustard)}
+.au .auti{flex:1;min-width:0;line-height:1.5}
+.au .auti b{display:block;font:400 18px/1.4 "Mochiy Pop One",sans-serif}
+.au .auti small{color:var(--sub);font-size:13px}
+.au .aubr{height:8px;border-radius:4px;background:#e9dfc6;margin-top:8px;overflow:hidden}.au .aubr i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+.au .auchs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.au .auchs button{font:13px/1.3 "Noto Sans JP",sans-serif;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:5px 11px;cursor:pointer;color:var(--ink)}
+.au .auchs button.cur{background:var(--hl)}
+.au .autr{max-height:240px;overflow:auto;border-top:2px dashed #d8ccb0;border-bottom:2px dashed #d8ccb0;padding:8px 4px;font-size:15px;line-height:1.9;scroll-behavior:smooth}
+.au .autr p{margin:0 0 .6em;padding:4px 8px;border-radius:8px;cursor:pointer;transition:background .2s}
+.au .autr p.h{font:400 14px/1.4 "Mochiy Pop One",sans-serif;color:var(--green2);margin-top:.8em;cursor:pointer}
+.au .autr p.v{background:#fbf1d8;border-left:5px solid var(--mustard);font-family:"Noto Serif JP",serif;font-weight:600}
+.au .autr p.v small{display:block;font:12px/1.4 "Noto Sans JP",sans-serif;color:var(--sub)}
+.au .autr p.now{background:var(--hl)}
+.au .autr p.v.now{background:#f6e7a6}
+.au .auopt{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px;font-size:13px;color:var(--sub)}
+.au .auopt select{font:13px "Noto Sans JP",sans-serif;border:2px solid var(--ink);border-radius:8px;padding:4px 6px;background:#fff;color:var(--ink);max-width:220px}
+.au .aunt{font-size:12px;color:var(--sub);line-height:1.7;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -864,7 +888,8 @@ footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color
 <button type="button" id="nok">わかりました</button></div></div>
 <footer><div class="wrap">※人物の絵は、AIを使って描いたイメージです。聖書の時代の人の写真や肖像画は残っていないので、聖書の記事と当時の暮らしをもとに想像して描きました。地図の位置はおおよそです。<br><button type="button" class="nlink" id="nopen">この図鑑について（有志による制作です）</button></div></footer>
 
-<script src="data.js"></script><script src="links.js"></script><script src="noah.js"></script><script src="abraham.js"></script><script src="isaac.js"></script>
+<script src="data.js"></script><script src="links.js"></script><script src="noah.js"></script><script src="abraham.js"></script><script src="audio.js"></script>
+<script src="isaac.js"></script>
 <script>
 {
 const P=window.PEOPLE,E=window.ERAS,byId=Object.fromEntries(P.map(p=>[p.id,p]));
@@ -1146,6 +1171,48 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nx]');if(!
   (async()=>{let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(_){}
     if(dl){try{await dl.save({filename:'聖書図鑑_学習記録.txt',data:txt})}catch(_){}}
     else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='聖書図鑑_学習記録.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}})()});
+// ───── 音声で学ぶ（端末の読み上げ機能・無料）
+const AU=window.AU={items:[],i:0,s:0,on:false,gen:0,rate:1,voice:null,pid:null};window.auSay=t=>auSay(t);
+const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+function auVoices(){if(!TTS)return[];const sc=v=>{const n=v.name;let x=0;if(/Natural|Online|Neural/i.test(n))x+=100;if(/Google/i.test(n))x+=80;if(/Siri/i.test(n))x+=70;if(/拡張|Enhanced|Premium/i.test(n))x+=60;if(/Nanami|Kyoko|O-ren|Otoya|Hattori|Haruka|Ayumi/i.test(n))x+=30;if(/Nanami/i.test(n))x+=5;return x};
+  return speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)).sort((a,b)=>sc(b)-sc(a))}
+function auPick(){const vs=auVoices();let saved='';try{saved=localStorage.getItem('zukan-voice')||''}catch(_){}AU.voice=vs.find(v=>v.name===saved)||vs[0]||null;return vs}
+function auSay(t){YOMI.forEach(([a,b])=>{t=typeof a==='string'?t.split(a).join(b):t.replace(a,b)});return t}
+function auParse(S){const out=[];let ch='';S.forEach(l=>{if(l==='~')out.push({k:'p'});else if(l[0]==='#'){ch=l.slice(1);out.push({k:'h',t:ch})}else if(l[0]==='>'){const [t,r]=l.slice(1).split('|');out.push({k:'v',t,r,ch})}else out.push({k:'n',t:l,ch})});
+  out.forEach(o=>{if(o.k==='n')o.ss=o.t.match(/[^。！？]+[。！？」』]*|[^。！？]+$/g)||[o.t];else if(o.k==='v')o.ss=[...(o.t.match(/[^。！？]+[。！？]*/g)||[o.t]),o.r+'。'];else if(o.k==='h')o.ss=o.t==='まめ知識'?['まめ知識です。']:o.t==='考えてみよう'?['考えてみましょう。']:[]});return out}
+function audioBox(p){const S=window.SCRIPTS&&SCRIPTS[p.id];if(!S)return'';const it=auParse(S);
+  const chs=it.map((o,j)=>o.k==='h'?`<button data-j="${j}">${esc(o.t.replace(/^物語[０-９0-9]+　/,''))}</button>`:'').join('');
+  const tr=it.map((o,j)=>o.k==='h'?`<p class="h" data-j="${j}">${esc(o.t)}</p>`:o.k==='v'?`<p class="v" data-j="${j}">「${esc(o.t)}」<small>${esc(o.r)}（口語訳）</small></p>`:o.k==='n'?`<p data-j="${j}">${esc(o.t)}</p>`:'').join('');
+  return `<section class="sec2 alt"><div class="wrap"><h2><span>音声で学ぶ</span></h2><div class="au" id="au">
+  <div class="autop"><button class="aupl" id="aupl" aria-label="再生">▶</button><div class="auti"><b>${esc(p.n.replace(/（.*）/,''))}のお話を聞く</b><small>約5分・聖書のことばは口語訳</small><div class="aubr"><i id="aubar"></i></div></div></div>
+  <div class="auchs" id="auch">${chs}</div><div class="autr" id="autr">${tr}</div>
+  <div class="auopt">${TTS?`<label>はやさ <select id="aurate"><option value=".85">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.15">はやめ</option></select></label><label>声 <select id="auvoice"></select></label>`:''}</div>
+  <p class="aunt">${TTS?'お使いのスマホ・パソコンの読み上げ機能で読んでいます（無料）。声や読み方は端末によって変わります。':'この端末は読み上げ機能に対応していません。下の文を読んでみてください。'}</p></div></div></section>`}
+function auInit(p){AU.gen++;if(TTS)speechSynthesis.cancel();AU.on=false;const S=window.SCRIPTS&&SCRIPTS[p.id];const box=document.getElementById('au');if(!S||!box)return;
+  AU.items=auParse(S);AU.i=0;AU.s=0;AU.pid=p.id;const pl=document.getElementById('aupl');if(!TTS){pl.disabled=true;pl.style.opacity=.4;return}
+  const fill=()=>{const sel=document.getElementById('auvoice');if(!sel)return;const vs=auPick();sel.innerHTML=vs.length?vs.map(v=>`<option${v===AU.voice?' selected':''}>${esc(v.name)}</option>`).join(''):'<option>日本語の声が見つかりません</option>'};
+  fill();speechSynthesis.onvoiceschanged=fill;
+  document.getElementById('auvoice').onchange=e=>{const v=auVoices().find(v=>v.name===e.target.value);if(v){AU.voice=v;try{localStorage.setItem('zukan-voice',v.name)}catch(_){}if(AU.on)auGo()}};
+  document.getElementById('aurate').onchange=e=>{AU.rate=+e.target.value;if(AU.on)auGo()};
+  pl.onclick=()=>AU.on?auStop():auStart();
+  box.querySelectorAll('[data-j]').forEach(el=>el.onclick=()=>{AU.i=+el.dataset.j;AU.s=0;auStart()});auMark()}
+function auMark(){const tr=document.getElementById('autr');if(!tr)return;tr.querySelectorAll('p').forEach(el=>el.classList.toggle('now',+el.dataset.j===AU.i&&AU.on));
+  const cur=tr.querySelector('p.now');if(cur)tr.scrollTop=cur.offsetTop-tr.offsetTop-60;
+  let hj=-1;AU.items.forEach((o,j)=>{if(o.k==='h'&&j<=AU.i)hj=j});document.querySelectorAll('#auch button').forEach(b=>b.classList.toggle('cur',+b.dataset.j===hj));
+  const bar=document.getElementById('aubar');if(bar)bar.style.width=(AU.i/Math.max(1,AU.items.length-1)*100)+'%';
+  const pl=document.getElementById('aupl');if(pl){pl.textContent=AU.on?'❚❚':'▶';pl.classList.toggle('on',AU.on);pl.setAttribute('aria-label',AU.on?'一時停止':'再生')}}
+function auStart(){if(!TTS)return;if(AU.i>=AU.items.length){AU.i=0;AU.s=0}AU.on=true;auGo()}
+function auStop(){AU.gen++;AU.on=false;speechSynthesis.cancel();auMark()}
+function auGo(){const g=++AU.gen;speechSynthesis.cancel();auMark();setTimeout(()=>auStep(g),120)}
+function auStep(g){if(g!==AU.gen||!AU.on)return;const o=AU.items[AU.i];if(!o){AU.on=false;AU.i=0;auMark();return}
+  const next=(ms)=>{AU.s=0;AU.i++;auMark();setTimeout(()=>auStep(g),ms)};
+  if(o.k==='p'){next(1100);return}
+  if(!o.ss.length||AU.s>=o.ss.length){next(o.k==='v'?700:(AU.items[AU.i+1]||{}).k==='v'?650:350);return}
+  const u=new SpeechSynthesisUtterance(auSay(o.ss[AU.s]));u.lang='ja-JP';if(AU.voice)u.voice=AU.voice;u.rate=AU.rate*(o.k==='v'?.92:1);u.pitch=1;
+  u.onend=()=>{if(g!==AU.gen)return;AU.s++;setTimeout(()=>auStep(g),o.k==='v'&&AU.s===o.ss.length-1?450:120)};
+  u.onerror=e=>{if(g!==AU.gen||e.error==='interrupted'||e.error==='canceled')return;AU.s++;setTimeout(()=>auStep(g),120)};
+  speechSynthesis.speak(u)}
+
 function person(p){
   const k=P.indexOf(p), prev=P[k-1], next=P[k+1];
   const eps=p.life.map(([img,t,d])=>`<li><div class="bx">${img?`<img src="img/${img.replace(/\.jpg$/,'.webp')}" alt="" loading="lazy" decoding="async">`:''}<div><b>${esc(t)}</b><p>${esc(d)}</p></div></div></li>`).join('');
@@ -1159,6 +1226,7 @@ function person(p){
     <p class="one">${esc(p.one)}${mystBtn(p.id)}</p>${GAMES[p.id]?`<a class="gcard" href="${GAMES[p.id]}" target="_blank" rel="noopener"><b>🎮</b><span><small>3Dオープンワールドゲーム</small>ダビデの世界を歩いてみよう！</span><i>あそぶ ➜</i></a>`:""}${NOTE[p.id]?`<p class="note">${esc(NOTE[p.id])}</p>`:""}
     <blockquote class="qt">「${esc(p.q)}」<cite>${esc(p.qr)}（口語訳）${p.qs&&p.qs!==p.n?'・'+esc(p.qs):''}</cite></blockquote></div>
    <div class="fg" style="--h:${hh(p)}">${fig(p)}</div></div></section>
+  ${audioBox(p)}
   ${p.id==='noah'?noahStory():p.id==='abraham'?noahStory(window.ABRAHAM):p.id==='isaac'?noahStory(window.ISAAC):`<section class="sec2"><div class="wrap"><h2><span>主なできごと</span></h2><ol class="eps">${eps}</ol></div></section>`}
   ${real.length||other.length?`<section class="sec2 alt"><div class="wrap"><h2><span>物語のつながり</span></h2><div class="links">${cards}</div></div></section>`:''}
   ${noteBox(p)}
@@ -1175,7 +1243,8 @@ function route(){document.querySelectorAll('.mystbox').forEach(m=>m.remove());
   const h=decodeURIComponent(location.hash.slice(1));
   let t="聖書図鑑 Vol.1 旧約聖書";cur=null;
   if(h==='eve'){location.replace('#adam');return}
-  if(byId[h]){cur=byId[h];view.innerHTML=person(cur);t=`${cur.n}｜${t}`;onCover=false;setDot(cur.era);window.scrollTo(0,0)}
+  if(TTS){AU.gen++;AU.on=false;speechSynthesis.cancel()}
+  if(byId[h]){cur=byId[h];view.innerHTML=person(cur);auInit(cur);t=`${cur.n}｜${t}`;onCover=false;setDot(cur.era);window.scrollTo(0,0)}
   else if(h==="notes"){view.innerHTML=notesPage();onCover=false;setDot(-1);window.scrollTo(0,0);t=`学習記録｜${t}`}
   else if(h==="about"){view.innerHTML=about();onCover=false;setDot(-1);window.scrollTo(0,0)}
   else if(h==="map"){view.innerHTML=mapPage();onCover=false;setDot(-1);window.scrollTo(0,0);t=`地図でみる｜${t}`;mapEra=-1;
