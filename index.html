@@ -1174,7 +1174,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nx]');if(!
 // ───── 音声で学ぶ（端末の読み上げ機能・無料）
 const AU=window.AU={items:[],i:0,s:0,on:false,gen:0,rate:1,voice:null,pid:null};window.auSay=t=>auSay(t);
 const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
-function auVoices(){if(!TTS)return[];const sc=v=>{const n=v.name;let x=0;if(/Natural|Online|Neural/i.test(n))x+=100;if(/Google/i.test(n))x+=80;if(/Siri/i.test(n))x+=70;if(/拡張|Enhanced|Premium/i.test(n))x+=60;if(/Nanami|Kyoko|O-ren|Otoya|Hattori|Haruka|Ayumi/i.test(n))x+=30;if(/Nanami/i.test(n))x+=5;return x};
+function auVoices(){if(!TTS)return[];const sc=v=>{const n=v.name;let x=0;if(/Natural|Online|Neural/i.test(n))x+=100;if(/Google/i.test(n))x+=80;if(/Siri/i.test(n))x+=70;if(/拡張|Enhanced|Premium/i.test(n))x+=60;if(/Nanami|Kyoko|O-ren|Otoya|Hattori|Haruka|Ayumi/i.test(n))x+=30;if(/Nanami/i.test(n))x+=5;if(/Haruka/i.test(n))x+=8;if(/Sayaka/i.test(n))x+=4;return x};
   return speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)).sort((a,b)=>sc(b)-sc(a))}
 function auPick(){const vs=auVoices();let saved='';try{saved=localStorage.getItem('zukan-voice')||''}catch(_){}AU.voice=vs.find(v=>v.name===saved)||vs[0]||null;return vs}
 function auSay(t){YOMI.forEach(([a,b])=>{t=typeof a==='string'?t.split(a).join(b):t.replace(a,b)});return t}
