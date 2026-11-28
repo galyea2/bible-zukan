@@ -833,6 +833,19 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
 .mpage2 .verse.g{color:#2a1e12;filter:drop-shadow(0 0 1.6cqw #ffe7a8cc) drop-shadow(0 .4cqw .6cqw #0006)}
 .mpage2 .verse.on{opacity:.97}
 @media(max-width:760px){.hback{bottom:16px!important;right:auto!important;left:50%!important;transform:translateX(-50%)}}
+
+/* はじめての方へのお知らせ */
+#notice{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:#2b261c66;padding:20px;backdrop-filter:blur(2px)}
+#notice.on{display:grid;animation:nfade .35s ease}
+@keyframes nfade{from{opacity:0}to{opacity:1}}
+#notice .nb{position:relative;max-width:440px;background:#fffaf0;border:3px solid var(--ink);border-radius:22px;padding:36px 26px 22px;box-shadow:6px 7px 0 #4e463633;line-height:1.95;font-size:15px;animation:npop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes npop{from{transform:scale(.85) rotate(-2deg)}to{transform:none}}
+#notice .nbadge{position:absolute;top:-19px;left:50%;transform:translateX(-50%) rotate(-2deg);background:var(--mustard);color:#fff;font:400 16px/1 "Mochiy Pop One",sans-serif;letter-spacing:.08em;padding:9px 20px;border-radius:999px;border:3px solid var(--ink);white-space:nowrap}
+#notice p{margin:0 0 .7em}
+#notice .nk{color:var(--green2);font-weight:700}
+#notice button{display:block;margin:14px auto 0;font:400 16px/1 "Mochiy Pop One",sans-serif;background:var(--green);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:12px 30px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+#notice button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
 </style>
 </head>
 <body>
@@ -844,7 +857,12 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
 <a class="pagetop" href="#" id="ptop">▲<br>PAGE<br>TOP</a>
 <div class="menu" id="menu"><div class="in tex"><button class="x" id="close" aria-label="とじる">✕</button><h2>もくじ</h2><ul id="toc"></ul></div></div>
 <main id="view"></main>
-<footer><div class="wrap">※人物の絵は、AIを使って描いたイメージです。聖書の時代の人の写真や肖像画は残っていないので、聖書の記事と当時の暮らしをもとに想像して描きました。地図の位置はおおよそです。</div></footer>
+<div id="notice" role="dialog" aria-modal="true" aria-labelledby="ntt"><div class="nb"><span class="nbadge" id="ntt">この図鑑について</span>
+<p>聖書図鑑は、「聖書を少しでも身近に感じてほしい」という想いから、有志の手でつくった図鑑です。</p>
+<p>文章や音声は心をこめて確かめていますが、まちがっている所があるかもしれません。</p>
+<p class="nk">この図鑑で聖書に興味をもったら、ぜひ教会の牧師さんなど、聖書にくわしい方に直接お話を聞いてみてください。</p>
+<button type="button" id="nok">わかりました</button></div></div>
+<footer><div class="wrap">※人物の絵は、AIを使って描いたイメージです。聖書の時代の人の写真や肖像画は残っていないので、聖書の記事と当時の暮らしをもとに想像して描きました。地図の位置はおおよそです。<br><button type="button" class="nlink" id="nopen">この図鑑について（有志による制作です）</button></div></footer>
 
 <script src="data.js"></script><script src="links.js"></script><script src="noah.js"></script><script src="abraham.js"></script><script src="isaac.js"></script>
 <script>
@@ -1269,6 +1287,10 @@ route();
 try{history.scrollRestoration='manual'}catch(_){}
 (function(){const f=document.getElementById('flip'),im=new Image();im.onload=()=>{f.style.backgroundImage='url(img/w/flipbook.webp)';f.classList.add('on');let k=0;const t=setInterval(()=>{if(document.getElementById('load').classList.contains('out')){clearInterval(t);return}f.style.backgroundPosition=`${(k%4)*100/3}% ${Math.floor((k%8)/4)*100}%`;k++},300)};im.src='img/w/flipbook.webp'})();
 (function(){const t0=performance.now();let fired=0;const done=()=>{if(fired++)return;setTimeout(()=>{if(!location.hash||location.hash==='#top')scrollTo(0,0);document.getElementById("load").classList.add("out")},Math.max(0,2400-(performance.now()-t0)))};const lg=document.querySelector('.logo-t');if(lg&&!lg.complete){lg.addEventListener('load',()=>setTimeout(done,150));setTimeout(done,3000)}else setTimeout(done,400)})();
+
+(function(){const n=document.getElementById('notice'),K='zukan-notice-seen';const show=()=>n.classList.add('on');const hide=()=>{n.classList.remove('on');try{localStorage.setItem(K,'1')}catch(_){}};
+document.getElementById('nok').onclick=hide;n.addEventListener('click',e=>{if(e.target===n)hide()});document.getElementById('nopen').onclick=show;
+let seen=false;try{seen=!!localStorage.getItem(K)}catch(_){}if(seen)return;const L=document.getElementById('load');const go=()=>setTimeout(show,700);if(L.classList.contains('out'))go();else new MutationObserver((m,o)=>{if(L.classList.contains('out')){o.disconnect();go()}}).observe(L,{attributes:true,attributeFilter:['class']})})();
 }
 </script>
 </body>
