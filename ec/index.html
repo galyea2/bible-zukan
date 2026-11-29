@@ -138,11 +138,10 @@ section{position:relative}
 .nc .go{margin-top:6px;font-size:11.5px;letter-spacing:.12em;border-bottom:1px solid var(--gold);color:#f6dfa8}
 @keyframes breathe2{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
 .ephnext{text-align:center;margin-top:16px;font-size:12px;letter-spacing:.3em;opacity:.75}
-@media (max-width:1180px) and (min-width:961px){.ep{width:min(620px,calc(100% - 360px))}.nc{width:150px}.nc.Rt{left:calc(100% + 18px)}.nc.Lt{right:calc(100% + 18px)}.nc .ncb{width:140px;height:170px}.nc img{height:166px}}
-@media (max-width:960px){
+@media (max-width:1279px){
  #story{padding:100px 0 80px}
  .mlead{font-size:13.5px}
- .ep{width:calc(100% - 20px);margin-top:50px}
+ .ep{width:min(620px,calc(100% - 20px));margin-top:50px}
  .mpg{padding:16px 12px 18px}
  .eph{gap:10px;flex-wrap:wrap}.eph .no{font-size:13px;padding:3px 10px 4px}.eph .no b{font-size:30px}.eph h3{font-size:22px;letter-spacing:.08em}.eph .yr{font-size:11px;margin-left:0;width:100%;padding:0}.eph .en{font-size:12px}
  .mbd{height:auto!important;padding-bottom:0!important;display:flex;flex-direction:column;gap:14px}
@@ -518,6 +517,9 @@ var mh='';
 document.getElementById('manga').innerHTML=mh;
 var mo=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add(x.target.classList.contains('nc')?'on':'is-show');mo.unobserve(x.target)}})},{rootMargin:'0px 0px -22% 0px'});
 document.querySelectorAll('.mp,.nc').forEach(function(el){el.classList.remove('rv');mo.observe(el)});
+/* 左右の人物カードが重ならないようにずらす（PCのみ） */
+function fixNc(){var wide=innerWidth>=1280;document.querySelectorAll('.mbd').forEach(function(bd){var last={Lt:-1e9,Rt:-1e9};bd.querySelectorAll('.nc').forEach(function(c){c.style.marginTop='';if(!wide)return;var sd=c.classList.contains('Lt')?'Lt':'Rt',t=c.offsetTop;if(t<last[sd]+12){c.style.marginTop=(last[sd]+12-t)+'px';t=last[sd]+12}last[sd]=t+c.offsetHeight})})}
+fixNc();addEventListener('resize',fixNc);addEventListener('load',fixNc);
 /* 皇帝たち */
 document.getElementById('emps').innerHTML=EC_EMPERORS.map(function(e){return '<div class="emp"><b>'+e[0]+'</b><small>在位 '+e[1]+'</small><p>'+e[2]+'</p></div>'}).join('');
 
