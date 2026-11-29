@@ -764,7 +764,7 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
 .row.pick .info{border:3px solid #d9a63c;background:linear-gradient(#fffaf0,#fff3d6);box-shadow:0 0 0 5px #fff6dc,0 0 0 7px #d9a63c88,0 8px 20px #a9783f44}
 .row.pick .info::after{font-size:16px;padding:6px 16px;background:linear-gradient(90deg,#c8463c,#e0703c);animation:tag 2s ease-in-out infinite}
 @keyframes tag{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(-1deg) scale(1.06)}}
-.row.pick .info .go[href="#noah"],.row.pick .info .go[href="#abraham"],.row.pick .info .go[href="#isaac"]{display:inline-block;margin-bottom:6px;animation:btn 1.6s ease-in-out infinite}
+.row.pick .info .go[href="#noah"],.row.pick .info .go[href="#abraham"],.row.pick .info .go[href="#isaac"],.row.pick .info .go[href="#ezekiel"]{display:inline-block;margin-bottom:6px;animation:btn 1.6s ease-in-out infinite}
 /* なぞボタン */
 .myst{position:absolute;top:-18px;right:-14px;z-index:5;width:54px;height:54px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#7b5cc4,#3b2a7a);color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 3px #3b2a7a55,0 0 18px #9b7bff99;animation:mq 2.6s ease-in-out infinite;padding:0}
 .myst b{font:26px/1 "Noto Serif JP",serif;font-weight:900}
@@ -983,6 +983,7 @@ footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color
 
 <script src="data.js"></script><script src="links.js"></script><script src="noah.js"></script><script src="abraham.js"></script><script src="audio.js"></script><script src="tour.js"></script>
 <script src="isaac.js"></script>
+<script src="ezekiel.js"></script>
 <script>
 {
 const P=window.PEOPLE,E=window.ERAS,byId=Object.fromEntries(P.map(p=>[p.id,p]));
@@ -1122,12 +1123,12 @@ function eraRows(i){
   return ps.map((p,k)=>{
     const g=GRP[p.id]?GRP[p.id].map(id=>byId[id]):[p], side=k%2?'R':'L';
     const figs=g.length>1?`<div class="figs">${g.map(q=>`<a class="fig" href="#adam" aria-label="${esc(q.n)}" style="--h:${hh(q)}">${fig(q)}</a>`).join('')}</div>`:`<div class="fig">${fig(p)}</div>`;
-    const spk=['noah','abraham','isaac'].includes(p.id)?`<span class="glow"></span><span class="beam"></span><span class="spk">${[[6,22,22],[86,16,18],[90,46,24],[4,56,16],[80,74,18],[12,82,22]].map(([x,y,z],k)=>`<i style="left:${x}%;top:${y}%;font-size:${z}px;animation-delay:${k*.35}s">✦</i>`).join('')}</span>`:'';
+    const spk=['noah','abraham','isaac','ezekiel'].includes(p.id)?`<span class="glow"></span><span class="beam"></span><span class="spk">${[[6,22,22],[86,16,18],[90,46,24],[4,56,16],[80,74,18],[12,82,22]].map(([x,y,z],k)=>`<i style="left:${x}%;top:${y}%;font-size:${z}px;animation-delay:${k*.35}s">✦</i>`).join('')}</span>`:'';
     const who=g.length>1?`<div class="who" style="--h:${hh(p)}">${figs}</div>`:`<a class="who" href="#${p.id}" style="--h:${hh(p)}" aria-label="${esc(p.n)}">${spk}${figs}</a>`;
     const nm=g.map(q=>`<span class="nmf">${esc(q.n)}</span>`).join('<span class="to">と</span>');
     const lks=(g.length>1?grpLinks(g):allLinks(p)).filter(([r,t])=>byId[t]&&!g.some(q=>q.id===t)).slice(0,4);
     const lkh=lks.length?`<div class="lk">${lks.map(([r,t])=>`<a href="#${t}"><span class="fc"><img src="${picS(byId[t])}" alt="" loading="lazy" decoding="async"></span><i>${esc(r)}</i><b>${esc(byId[t].n.replace(/（.*）/,''))}</b></a>`).join('')}</div>`:'';
-    return `<div class="row ${side}${['noah','abraham','isaac'].includes(p.id)?' pick':''} reveal">${who}<div class="info">${mystBtn(p.id)}${GAMES[p.id]?`<a class="gbadge" href="${GAMES[p.id]}" target="_blank" rel="noopener" aria-label="ダビデの3Dゲームをひらく"><b>🎮</b><span>ゲームあり</span></a>`:''}<div class="nm">${nm}<span class="en">${g.map(q=>esc(q.en)).join(' & ')}</span></div><p>${g.length>1?esc(GTXT.adam):esc(p.one)}</p>${auHasFile(p.id)?`<a class="aub" href="#${p.id}">🎧 音声で学べる<small>約5分</small></a>`:''}${lkh}${GAMES[p.id]?`<a class="go game" href="${GAMES[p.id]}" target="_blank" rel="noopener">🎮 3Dゲームであそぶ</a> `:''}${p.id==='noah'?`<a class="go" href="#noah" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読む箱舟の物語</a> `:p.id==='abraham'?`<a class="go" href="#abraham" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読むアブラハムの旅</a> `:p.id==='isaac'?`<a class="go" href="#isaac" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読むイサクの物語</a> `:''}<a class="go" href="#${p.id}">${g.length>1?'2人のページを見る':'くわしく見る'} ➜</a></div></div>`}).join('');
+    return `<div class="row ${side}${['noah','abraham','isaac','ezekiel'].includes(p.id)?' pick':''} reveal">${who}<div class="info">${mystBtn(p.id)}${GAMES[p.id]?`<a class="gbadge" href="${GAMES[p.id]}" target="_blank" rel="noopener" aria-label="ダビデの3Dゲームをひらく"><b>🎮</b><span>ゲームあり</span></a>`:''}<div class="nm">${nm}<span class="en">${g.map(q=>esc(q.en)).join(' & ')}</span></div><p>${g.length>1?esc(GTXT.adam):esc(p.one)}</p>${auHasFile(p.id)?`<a class="aub" href="#${p.id}">🎧 音声で学べる<small>約5分</small></a>`:''}${lkh}${GAMES[p.id]?`<a class="go game" href="${GAMES[p.id]}" target="_blank" rel="noopener">🎮 3Dゲームであそぶ</a> `:''}${p.id==='noah'?`<a class="go" href="#noah" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読む箱舟の物語</a> `:p.id==='abraham'?`<a class="go" href="#abraham" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読むアブラハムの旅</a> `:p.id==='isaac'?`<a class="go" href="#isaac" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読むイサクの物語</a> `:p.id==='ezekiel'?`<a class="go" href="#ezekiel" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読むエゼキエルの幻</a> `:''}<a class="go" href="#${p.id}">${g.length>1?'2人のページを見る':'くわしく見る'} ➜</a></div></div>`}).join('');
 }
 function eraScene(i){
   const src=(BGCFG[i]&&BGCFG[i].v2)?`img/w/bg2_era${i}.webp`:`img/bg_era${i}.jpg`;
@@ -1355,7 +1356,7 @@ function person(p){
     <blockquote class="qt">「${esc(p.q)}」<cite>${esc(p.qr)}（口語訳）${p.qs&&p.qs!==p.n?'・'+esc(p.qs):''}</cite></blockquote></div>
    <div class="fg" style="--h:${hh(p)}">${fig(p)}</div></div></section>
   ${audioBox(p)}
-  ${p.id==='noah'?noahStory():p.id==='abraham'?noahStory(window.ABRAHAM):p.id==='isaac'?noahStory(window.ISAAC):`<section class="sec2"><div class="wrap"><h2><span>主なできごと</span></h2><ol class="eps">${eps}</ol></div></section>`}
+  ${p.id==='noah'?noahStory():p.id==='abraham'?noahStory(window.ABRAHAM):p.id==='isaac'?noahStory(window.ISAAC):p.id==='ezekiel'?noahStory(window.EZEKIEL):`<section class="sec2"><div class="wrap"><h2><span>主なできごと</span></h2><ol class="eps">${eps}</ol></div></section>`}
   ${real.length||other.length?`<section class="sec2 alt"><div class="wrap"><h2><span>物語のつながり</span></h2><div class="links">${cards}</div></div></section>`:''}
   ${noteBox(p)}
   <section class="sec2"><div class="wrap"><h2><span>クイズにちょうせん！</span></h2>
