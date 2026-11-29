@@ -943,20 +943,6 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
 .ezf .eztvs{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:#fff6dc;border:3px solid var(--ink);border-radius:18px;padding:18px}
 .ezf .eztv b{font:400 15px/1.6 "Mochiy Pop One",sans-serif;color:var(--green2)}.ezf .eztv p{margin:2px 0 0;font-size:14px;line-height:1.85}
 @media(max-width:760px){.ezf .ezlife::before,.ezf .ezl::after{display:none}.ezf .ezl{grid-template-columns:1fr;gap:12px;margin-bottom:30px}.ezf .ezl.rv .ezimg{order:0}.ezf .ez2{grid-template-columns:1fr}.ezf .ez2.r>div{order:2}.ezf .ezmapw{overflow-x:auto;border:3px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 #4e463633}.ezf .ezmapw>img{width:680px;max-width:none;border:0;border-radius:0;box-shadow:none;display:block}.ezf .ezswipe{display:block;font:400 13px/1.6 "Mochiy Pop One",sans-serif;color:var(--red)}.ezf .ezhint{display:flex}}
-#wpick{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:#2b261c80;padding:18px;backdrop-filter:blur(2px)}
-#wpick.on{display:grid;animation:nfade .35s ease}
-#wpick .wp-pb{position:relative;width:min(420px,100%);background:#fffaf0;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 7px 0 #4e463633;animation:npop .5s cubic-bezier(.3,1.6,.5,1);overflow:visible}
-#wpick .wp-pimg{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:19px 19px 0 0;border-bottom:3px solid var(--ink)}
-#wpick .wp-pbadge{position:absolute;top:-20px;left:14px;transform:rotate(-3deg);background:var(--red);color:#fff;font:400 16px/1 "Mochiy Pop One",sans-serif;letter-spacing:.08em;padding:10px 20px;border-radius:999px;border:3px solid var(--ink);white-space:nowrap;box-shadow:2px 3px 0 var(--ink);animation:btn 1.6s ease-in-out infinite}
-#wpick .wp-pbadge::before{content:"★ "}
-#wpick .wp-pc{padding:14px 22px 20px;text-align:center}
-#wpick .wp-pnm{font:400 13px/1.4 "Mochiy Pop One",sans-serif;color:var(--green2);letter-spacing:.1em}
-#wpick h3{margin:4px 0 6px;font:400 clamp(20px,6vw,25px)/1.35 "Mochiy Pop One",sans-serif;color:var(--ink)}
-#wpick p{margin:0 0 12px;font-size:14px;line-height:1.85;text-align:left}
-#wpick .wp-pgo{display:block;text-decoration:none;font:400 17px/1 "Mochiy Pop One",sans-serif;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:14px 18px;box-shadow:3px 3px 0 var(--ink)}
-#wpick .wp-pgo:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-#wpick .wp-pno{margin-top:10px;background:none;border:0;font:700 13px/1 "Noto Sans JP",sans-serif;color:#7a7266;text-decoration:underline;cursor:pointer;padding:6px}
-#wpick .wp-px{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:3px solid var(--ink);background:#fffaf0;font:700 18px/1 sans-serif;cursor:pointer;z-index:2}
 #notice{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:#2b261c66;padding:20px;backdrop-filter:blur(2px)}
 #notice.on{display:grid;animation:nfade .35s ease}
 @keyframes nfade{from{opacity:0}to{opacity:1}}
@@ -993,6 +979,18 @@ footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color
 .au .auopt select{font:13px "Noto Sans JP",sans-serif;border:2px solid var(--ink);border-radius:8px;padding:4px 6px;background:#fff;color:var(--ink);max-width:220px}
 .au .aunt{font-size:12px;color:var(--sub);line-height:1.7;margin:8px 0 0}
 
+.wkpick{position:relative;display:block;width:min(100%,430px);margin:22px auto 4px;text-decoration:none;color:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:5px 6px 0 #4e463644;overflow:visible;transition:transform .2s}
+.wkpick:hover{transform:translateY(-3px) rotate(-.4deg)}
+.wkpick .wkimg{display:block;border-radius:17px;overflow:hidden;aspect-ratio:16/10;position:relative}
+.wkpick .wkimg img{width:100%;height:100%;object-fit:cover;display:block;animation:wkzoom 14s ease-in-out infinite alternate}
+@keyframes wkzoom{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,2%)}}
+.wkpick .wkimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#0b1a33d9 88%)}
+.wkpick .wktx{position:absolute;left:0;right:0;bottom:0;padding:0 18px 14px;text-align:left;line-height:1.4}
+.wkpick .wktx small{display:block;font:700 12.5px/1.5 "Noto Sans JP",sans-serif;color:#f6dc8c;letter-spacing:.06em;text-shadow:0 1px 3px #0009}
+.wkpick .wktx b{display:block;font:400 clamp(26px,8vw,34px)/1.25 "Mochiy Pop One",sans-serif;letter-spacing:.06em;text-shadow:0 2px 0 #0b1a33,0 0 18px #000a}
+.wkpick .wktx i{display:inline-block;margin-top:6px;font:700 12px/1 "Noto Sans JP",sans-serif;font-style:normal;background:#fff;color:var(--ink);padding:7px 12px;border-radius:999px}
+.wkpick .wkrib{position:absolute;z-index:2;top:-16px;left:50%;transform:translateX(-50%) rotate(-2deg);background:var(--red);color:#fff;font:400 15px/1 "Mochiy Pop One",sans-serif;letter-spacing:.08em;white-space:nowrap;padding:10px 20px;border-radius:999px;border:3px solid var(--ink);box-shadow:2px 3px 0 var(--ink);animation:wkrb 1.6s ease-in-out infinite}
+@keyframes wkrb{0%,100%{transform:translateX(-50%) rotate(-2deg) scale(1)}50%{transform:translateX(-50%) rotate(-2deg) scale(1.07)}}
 .mbtn.nt{background:linear-gradient(135deg,#1f868d,#0f5b65);box-shadow:0 4px 0 #0a3f47;position:relative;overflow:hidden}
 .mbtn.nt::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:ntshine 3.2s ease-in-out infinite}
 @keyframes ntshine{0%,60%{left:-60%}100%{left:130%}}
@@ -1040,7 +1038,6 @@ footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color
 <a class="pagetop" href="#" id="ptop">▲<br>PAGE<br>TOP</a>
 <div class="menu" id="menu"><div class="in tex"><button class="x" id="close" aria-label="とじる">✕</button><h2>もくじ</h2><ul id="toc"></ul></div></div>
 <main id="view"></main>
-<div id="wpick" role="dialog" aria-modal="true" aria-labelledby="pkt"><div class="wp-pb"><span class="wp-pbadge">今週のPICK UP</span><button type="button" class="wp-px" aria-label="とじる">✕</button><img class="wp-pimg" src="img/ezekiel/s6-c.webp" alt=""><div class="wp-pc"><div class="wp-pnm">今週の特集</div><h3 id="pkt">幻を見た祭司 エゼキエル</h3><p>遠いバビロンで、ふるさとを失った人々のそばにいた祭司。彼の生涯と、彼が生きた時代・バビロンの都・捕囚の暮らしを、地図や年表でくわしく紹介します。</p><a class="wp-pgo" href="#ezekiel">★ 特集を読む ➜</a><button type="button" class="wp-pno">あとで見る</button></div></div></div>
 <div id="notice" role="dialog" aria-modal="true" aria-labelledby="ntt"><div class="nb"><span class="nbadge" id="ntt">この図鑑について</span>
 <p>聖書図鑑は、「聖書を少しでも身近に感じてほしい」という想いから、有志の手でつくった図鑑です。</p>
 <p>文章や音声は心をこめて確かめていますが、まちがっている所があるかもしれません。</p>
@@ -1218,7 +1215,7 @@ function cover(){
       <p class="pvc">まずはこの動画から ─ 約4分30秒・音が出ます</p>
       <div class="pvb"><button type="button" class="pbtn" data-pv="play">▶ ここで再生</button><button type="button" class="pbtn fs" data-pv="fs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>全画面で見る</button></div>
     </div></div>
-    <div class="side"><a class="mbtn" href="#era-0">時代でめぐる <b>➜</b></a><a class="mbtn map" href="#map">地図でめぐる <b>➜</b></a><a class="mbtn au" href="#audio">音声で学ぶ <b>🎧</b></a><a class="mbtn note" href="#notes">学習記録 <b>✎</b></a><a class="mbtn nt" href="https://galyea2.github.io/bible-zukan/nt/" target="_blank" rel="noopener">新約バージョンへ <b>✦</b></a></div>
+    <div class="side"><a class="mbtn" href="#era-0">時代でめぐる <b>➜</b></a><a class="mbtn map" href="#map">地図でめぐる <b>➜</b></a><a class="mbtn au" href="#audio">音声で学ぶ <b>🎧</b></a><a class="mbtn note" href="#notes">学習記録 <b>✎</b></a><a class="wkpick" href="#ezekiel"><span class="wkrib">★ 今週のPICK UP</span><span class="wkimg"><img src="img/ezekiel/x-babylon.webp" alt="" loading="lazy"></span><span class="wktx"><small>捕囚の地で希望を語った預言者</small><b>エゼキエル特集</b><i>生涯・時代・地図・バビロンの都 ── 読む ➜</i></span></a></div>
    </div>
    <p class="scrollhint">下へスクロールして、時代をめぐろう</p></div></section>${E.map((e,i)=>eraScene(i)).join("")}${nextVol()}`;
 }
@@ -1586,11 +1583,6 @@ try{history.scrollRestoration='manual'}catch(_){}
 (function(){const f=document.getElementById('flip'),im=new Image();im.onload=()=>{f.style.backgroundImage='url(img/w/flipbook.webp)';f.classList.add('on');let k=0;const t=setInterval(()=>{if(document.getElementById('load').classList.contains('out')){clearInterval(t);return}f.style.backgroundPosition=`${(k%4)*100/3}% ${Math.floor((k%8)/4)*100}%`;k++},300)};im.src='img/w/flipbook.webp'})();
 (function(){const t0=performance.now();let fired=0;const done=()=>{if(fired++)return;setTimeout(()=>{if(!location.hash||location.hash==='#top')scrollTo(0,0);document.getElementById("load").classList.add("out")},Math.max(0,2400-(performance.now()-t0)))};const lg=document.querySelector('.logo-t');if(lg&&!lg.complete){lg.addEventListener('load',()=>setTimeout(done,150));setTimeout(done,3000)}else setTimeout(done,400)})();
 
-(function(){const n=document.getElementById('wpick'),K='zukan-pickup-ezekiel';let shown=false;try{shown=!!sessionStorage.getItem(K)}catch(_){}
-if(shown||(location.hash&&location.hash!=='#top'))return;window.PK_PENDING=1;
-const hide=()=>{n.classList.remove('on');try{sessionStorage.setItem(K,'1')}catch(_){}window.PK_PENDING=0;dispatchEvent(new Event('pkclosed'))};
-n.querySelector('.wp-px').onclick=hide;n.querySelector('.wp-pno').onclick=hide;n.querySelector('.wp-pgo').addEventListener('click',hide);n.addEventListener('click',e=>{if(e.target===n)hide()});
-const L=document.getElementById('load');const go=()=>setTimeout(()=>n.classList.add('on'),600);if(L.classList.contains('out'))go();else new MutationObserver((m,o)=>{if(L.classList.contains('out')){o.disconnect();go()}}).observe(L,{attributes:true,attributeFilter:['class']})})();
 (function(){const n=document.getElementById('notice'),K='zukan-notice-seen';const show=()=>n.classList.add('on');const hide=()=>{n.classList.remove('on');try{localStorage.setItem(K,'1')}catch(_){}};
 document.getElementById('nok').onclick=hide;n.addEventListener('click',e=>{if(e.target===n)hide()});document.getElementById('nopen').onclick=show;
 let seen=false;try{seen=!!localStorage.getItem(K)}catch(_){}if(seen)return;const L=document.getElementById('load');const go=()=>{if(window.PK_PENDING)addEventListener('pkclosed',()=>setTimeout(show,350),{once:true});else setTimeout(show,700)};if(L.classList.contains('out'))go();else new MutationObserver((m,o)=>{if(L.classList.contains('out')){o.disconnect();go()}}).observe(L,{attributes:true,attributeFilter:['class']})})();
