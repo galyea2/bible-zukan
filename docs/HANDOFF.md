@@ -18,6 +18,8 @@
 | リポジトリ内 | ルート直下 | `nt/` |
 | アーティファクト | `aa79e9c9-8893-4d70-9807-20d7ff2f5ab9`（公開・public） | `04695894-cae5-4221-b39a-245d9ffdac63`（非公開） |
 
+- 初代教会 Vol.3：GitHub Pages https://galyea2.github.io/bible-zukan/ec/ （リポジトリ `ec/`）、アーティファクト `4c86e505-5a3e-4680-92ea-cab74a20cdd3`（非公開）。publish_files で ec 内のファイルを送る（as は ec からの相対パス）。
+
 - リポジトリ: `galyea2/bible-zukan`（main）。push は `git -c push.negotiate=true push -q origin main`。
 - 旧約アーティファクトの再公開は `shared_live:"public"`, `artifact_title:"聖書図鑑 Vol.1 旧約聖書"` を付ける。変更したファイルだけを publish_files で送る（patch）。
 
@@ -46,7 +48,7 @@
 - KV：5人（ヨハネ・ペテロ・イエス・ステパノ・パウロ）。鳩のアニメーションと五旬節の風・金色のオーラ付き。
 
 ## 初代教会サイト（ec/・Vol.3）※2026-11-29 骨組みを作成
-- 公開先：https://galyea2.github.io/bible-zukan/ec/ ／ アーティファクトは下の「Vol.3 アーティファクト」参照（非公開）。
+- 公開先：https://galyea2.github.io/bible-zukan/ec/ ／ アーティファクト `4c86e505-5a3e-4680-92ea-cab74a20cdd3`（非公開）。
 - **まだ旧約・新約サイトからはリンクしていない**（画像がそろってからつなぐ）。ec 側からは Vol.1・Vol.2 へリンク済み。
 - 色：カタコンベのランプの灯をイメージした、テラコッタ・こげ茶・金。構成は新約サイトと同じ（KV／Story＋年表／6章の人物／迫害した皇帝たち／About）。
 - `ec/data.js`：EC_ERAS（6章）、EC_PEOPLE（32項目。st:1＝★基本セット、trad:1＝伝承が多い、link＝新約へ飛ぶ、doc:1＝資料コラム）、EC_EMPERORS、EC_TIMELINE、EC_SIZE、EC_WORD、EC_ASSETS／EC_HASIMG（画像が届いたら名前を足す）。
