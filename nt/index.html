@@ -133,14 +133,12 @@ section{position:relative}
 .kvc.gust img{animation:gust 1.3s ease-in-out 2;transform-origin:50% 100%}
 @keyframes gust{0%,100%{transform:none}40%{transform:skewX(-2.5deg) translateX(-5px)}70%{transform:skewX(1deg)}}
 .kvc img{transition:filter 2s ease}
-.kvc .aura{position:absolute;left:0;bottom:0;z-index:-1;opacity:0;transform-origin:50% 100%;filter:brightness(0) invert(1) sepia(1) saturate(4) hue-rotate(-22deg) blur(9px);mix-blend-mode:screen;pointer-events:none}
-.kvc.filled .aura{animation:aurain 2.4s ease forwards,burn 1.6s ease-in-out 2.4s infinite alternate}
-.kvc .aura.b{filter:brightness(0) invert(1) blur(4px);transform:scale(1.015)}
-.kvc.filled .aura.b{animation:aurain2 2.4s ease forwards,burn2 1.2s ease-in-out 2.4s infinite alternate}
-@keyframes aurain{from{opacity:0;transform:scale(1)}to{opacity:.85;transform:scale(1.06,1.08)}}
-@keyframes aurain2{from{opacity:0}to{opacity:.45}}
-@keyframes burn{0%{opacity:.7;transform:scale(1.05,1.06) skewX(.6deg)}50%{opacity:.95;transform:scale(1.07,1.11) skewX(-.8deg)}100%{opacity:.75;transform:scale(1.06,1.09) skewX(.4deg)}}
-@keyframes burn2{from{opacity:.35}to{opacity:.55}}
+.kvc .glowb{position:absolute;left:-22%;right:-22%;top:-6%;bottom:-2%;z-index:-1;opacity:0;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse 50% 55% at 50% 52%,rgba(255,236,170,.75) 0%,rgba(255,206,110,.45) 40%,rgba(255,170,60,.12) 65%,rgba(255,170,60,0) 75%);transform-origin:50% 100%}
+.kvc.filled .glowb{animation:gin 2.4s ease forwards,gburn 1.8s ease-in-out 2.4s infinite alternate}
+@keyframes gin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes gburn{0%{opacity:.85;transform:scale(1,1)}50%{opacity:1;transform:scale(1.04,1.07)}100%{opacity:.9;transform:scale(1.02,1.03)}}
+.kvc.filled .fl>img{animation:gold 1.6s ease-in-out infinite alternate}
+@keyframes gold{from{filter:drop-shadow(0 0 6px rgba(255,226,140,.95)) drop-shadow(0 0 18px rgba(255,196,90,.6))}to{filter:drop-shadow(0 0 10px rgba(255,236,160,1)) drop-shadow(0 0 30px rgba(255,190,80,.75))}}
 .ember{position:absolute;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:radial-gradient(circle,#fffbe6 0,#ffd97a 45%,rgba(255,180,80,0) 72%);pointer-events:none;animation:ember 2.6s ease-out forwards}
 @keyframes ember{0%{transform:translate(0,0) scale(1);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-120px) scale(.3);opacity:0}}
 .kvc .fl{position:relative;isolation:isolate}
@@ -645,7 +643,7 @@ function kvDove(){
   an.onfinish=function(){clearInterval(t);dv.classList.remove('fly');dv.classList.add('perch');setTimeout(pentecost,700);setInterval(function(){dv.classList.add('flick');setTimeout(function(){dv.classList.remove('flick')},1000)},7000)};
  }
  var HX={johna:.44,peter:.45,jesus:.46,paul:.47,stephen:.39};
- function flames(now){kv.classList.add('spirit');[].forEach.call(kv.querySelectorAll('.kvc'),function(c,i){var fl=c.querySelector('.fl'),im=fl.querySelector('img');['a','b'].forEach(function(k){var a=im.cloneNode();a.className='aura '+k;a.removeAttribute('alt');a.setAttribute('aria-hidden','true');fl.insertBefore(a,im)});setTimeout(function(){c.classList.add('filled')},now?0:i*160)});
+ function flames(now){kv.classList.add('spirit');[].forEach.call(kv.querySelectorAll('.kvc'),function(c,i){var fl=c.querySelector('.fl'),im=fl.querySelector('img');if(!fl.querySelector('.glowb')){var g=document.createElement('span');g.className='glowb';fl.insertBefore(g,im)}setTimeout(function(){c.classList.add('filled')},now?0:i*160)});
   if(now)return;var t0=Date.now();(function em(){if(Date.now()-t0>9000)return;var cs=kv.querySelectorAll('.kvc .fl');var c=cs[Math.floor(Math.random()*cs.length)],r=c.getBoundingClientRect(),e=document.createElement('span');e.className='ember';e.style.left=(20+Math.random()*60)+'%';e.style.top=(15+Math.random()*60)+'%';e.style.setProperty('--dx',(Math.random()*30-15)+'px');c.appendChild(e);setTimeout(function(){e.remove()},2700);setTimeout(em,90)})();}
  function pentecost(){
   var w=document.createElement('div');w.className='windfx';
