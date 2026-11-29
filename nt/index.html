@@ -32,6 +32,7 @@ img{display:block;max-width:100%}
 #nav li a:hover{color:var(--gold);transform:translateX(4px);opacity:1}
 #nav .vol1{margin-top:auto;font-size:12px;border:1px solid rgba(232,246,243,.4);border-radius:30px;padding:8px 12px;text-align:center;transition:.3s}
 #nav .vol1:hover{background:rgba(232,246,243,.12)}
+#nav .vol1.v3{margin-top:8px}
 #burger{display:none}
 main{margin-left:var(--nav)}
 /* KV */
@@ -352,6 +353,7 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
  body.menu #nav .logo{text-align:center}
  body.menu #nav ul{display:flex;align-items:center;margin-top:30px;gap:16px}
  body.menu #nav .vol1{display:block;margin-top:24px}
+ body.menu #nav .vol1.v3{margin-top:8px}
  body.menu #burger{position:absolute;right:16px;top:12px}
  #kv{height:100svh;min-height:600px}
  .kvlogo{top:17%}
@@ -414,6 +416,7 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
   <li><a href="#about" class="sc">About <small>この図鑑</small></a></li>
  </ul>
  <a class="vol1" href="https://galyea2.github.io/bible-zukan/" target="_blank" rel="noopener">← Vol.1 旧約聖書へ</a>
+ <a class="vol1 v3" href="https://galyea2.github.io/bible-zukan/ec/" target="_blank" rel="noopener">Vol.3 初代教会へ →</a>
  <button id="burger" aria-label="メニュー"><i></i><i></i><i></i></button>
 </nav>
 
@@ -450,7 +453,7 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
  <div class="head rv"><span class="sc">About</span><span class="ja">この図鑑について</span></div>
  <div class="frame rv">
   <p>『聖書図鑑』は、聖書に登場する人たちを<br>絵本のようにたのしく知ってもらうための図鑑です。</p>
-  <p>Vol.1では旧約聖書を、このVol.2では新約聖書をあつかいます。<br>人物をえらぶと、その人の紹介がひらきます。<br>🎧 マークのある人は、紹介文を音声でも聞くことができます。</p>
+  <p>Vol.1では旧約聖書を、このVol.2では新約聖書を、Vol.3では新約聖書のあとの初代教会をあつかいます。<br>人物をえらぶと、その人の紹介がひらきます。<br>🎧 マークのある人は、紹介文を音声でも聞くことができます。</p>
   <p class="note">音声：Style-Bert-VITS2（音声モデル jvnv-M1-jp／JVNVコーパス、CC BY-SA 4.0）</p>
   <p class="note">この図鑑の文章や絵は、有志が手づくりしたものです。<br>聖書のことをもっと深く知りたいときは、ぜひ聖書そのものを読んだり、<br>教会など聖書にくわしい方に直接お話を聞いてみてください。</p>
  </div>
@@ -459,6 +462,7 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
 <footer>
  <a class="logo" href="#top"><span class="l2">聖書図鑑</span><span class="l3">新約バージョン</span></a>
  <a class="fbtn" href="https://galyea2.github.io/bible-zukan/" target="_blank" rel="noopener">Vol.1 旧約聖書をひらく ↗</a>
+ <a class="fbtn" href="https://galyea2.github.io/bible-zukan/ec/" target="_blank" rel="noopener">Vol.3 初代教会をひらく ↗</a>
  <small>© 聖書図鑑 有志制作</small>
 </footer>
 </main>
