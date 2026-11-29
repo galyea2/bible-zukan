@@ -173,14 +173,14 @@ section{position:relative}
 .nbox::before{content:"";position:absolute;inset:4px;border:1px solid rgba(11,63,73,.45);pointer-events:none}
 .nbox{display:flex;align-items:center;justify-content:center}
 .nbox span{display:block;writing-mode:vertical-rl;font-family:'SMB1',serif;font-weight:700;font-size:27px;letter-spacing:.2em;line-height:1.45;color:#0b3f49;text-shadow:none;white-space:nowrap}
-.nbox.n1{top:2%;right:-15%;width:170px;height:340px;padding-top:50px;transform:translate(16px,-10px) rotate(1.5deg)}
+.nbox.n1{top:2%;right:-15%;width:170px;height:340px;padding-top:50px;transform:translate(16px,-10px)}
 .nbox.n2{top:33%;left:50%;transform:translate(-50%,14px) scale(.92);padding:24px 18px}
 .nbox.n2 span{font-size:34px;letter-spacing:.26em}
-.nbox.n3{bottom:2%;left:-17%;width:170px;height:340px;padding-bottom:70px;transform:translate(-16px,10px) rotate(-1.5deg)}
+.nbox.n3{bottom:2%;left:-17%;width:170px;height:340px;padding-bottom:70px;transform:translate(-16px,10px)}
 .house-wrap.show .nbox{opacity:1}
-.house-wrap.show .n1{transform:rotate(1.5deg);transition-delay:.4s}
+.house-wrap.show .n1{transform:none;transition-delay:.4s}
 .house-wrap.show .n2{transform:translate(-50%,0) scale(1);transition-delay:1.3s}
-.house-wrap.show .n3{transform:rotate(-1.5deg);transition-delay:2.2s}
+.house-wrap.show .n3{transform:none;transition-delay:2.2s}
 /* eras */
 .era{padding:120px 0 140px;overflow-x:clip;overflow-y:visible}
 .era .side{position:absolute;top:0;bottom:0;width:38%;background:url(svg/roots_side.svg) left top/100% auto repeat-y;opacity:.55;pointer-events:none}
@@ -429,7 +429,6 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
   <span class="en sc">The Illustrated Bible</span>
   <h1>聖書図鑑</h1>
   <span class="vol">Vol.2&nbsp;<b>新約聖書</b></span>
-  <a class="otbtn" href="https://galyea2.github.io/bible-zukan/" target="_blank" rel="noopener">← Vol.1 旧約聖書もひらく</a>
  </div>
  <div id="kvchars"></div>
  <img class="olivebr" src="img/olive_branch.webp" alt="">
@@ -616,7 +615,7 @@ tryImg('img/kv_front2.webp',function(s){document.body.style.setProperty('--front
 tryImg('img/story_house.webp',function(s){var h=document.getElementById('house');h.classList.add('real');h.innerHTML='<img class="st" src="'+s+'" alt="新約聖書の物語の家">'});
 tryImg('img/ribbon.webp',function(s){document.body.style.setProperty('--ribbonimg','url('+s+')');document.body.classList.add('has-ribbon');
  document.querySelectorAll('.ribbon').forEach(function(r,k){var t=r.textContent,long=t.length>7,fs=long?Math.min(58,700/t.length):62,ls=long?6:18;
-  r.innerHTML='<svg viewBox="0 0 1400 467" aria-label="'+t+'"><path id="rp'+k+'" d="M300,232 Q700,156 1100,232" fill="none"/><text font-size="'+fs.toFixed(0)+'" letter-spacing="'+ls+'" text-anchor="middle" dominant-baseline="central"><textPath href="#rp'+k+'" startOffset="50%">'+t+'</textPath></text></svg>'})});
+  r.innerHTML='<svg viewBox="0 0 1400 467" aria-label="'+t+'"><path id="rp'+k+'" d="M300,242 Q700,170 1100,242" fill="none"/><text font-size="'+fs.toFixed(0)+'" letter-spacing="'+ls+'" text-anchor="middle"><textPath href="#rp'+k+'" startOffset="50%"><tspan dy="0.36em">'+t+'</tspan></textPath></text></svg>'})});
 function kvDove(){
  var kv=document.getElementById('kv');kv.insertAdjacentHTML('beforeend','<div class="rig dove" id="kvdove"><img class="w2" src="img/parts/dove3.webp" alt=""><img class="bd" src="img/parts/dove1.webp" alt=""><img class="w1" src="img/parts/dove2.webp" alt=""></div>');
  var dv=document.getElementById('kvdove');
