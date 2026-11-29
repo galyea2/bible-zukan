@@ -86,7 +86,7 @@ window.ezFeature=function(H){const {esc,byId,picS}=H,D=window.EZF,I='img/ezekiel
   <p class="ezsm">年代はおおよそ。<span class="k me">■</span>エゼキエルのできごと <span class="k big">■</span>大きな転機</p>
   <div class="ezpeople"><h4>同じ時代を生きた人たち</h4>${ppl}</div>
   <h3 class="ezh" id="ez-map"><i>3</i>エルサレムからバビロンへ</h3>
-  <figure class="ezfig"><div class="ezmapw">${map}</div><p class="ezswipe">← 地図は横にスクロールできます →</p><figcaption>砂漠を避けて、川沿いの道を北へ大きく回りました。徒歩で約4か月の旅です（エズラ記7章9節）。</figcaption></figure>
+  <figure class="ezfig"><div class="ezmapbox"><div class="ezmapw" onscroll="this.nextElementSibling.classList.add('gone')">${map}</div><div class="ezhint"><b><i>👆</i>横にスワイプして見てね</b></div></div><p class="ezswipe">◀ 地図は左右に動かせます ▶</p><figcaption>砂漠を避けて、川沿いの道を北へ大きく回りました。徒歩で約4か月の旅です（エズラ記7章9節）。</figcaption></figure>
   <h3 class="ezh" id="ez-bab"><i>4</i>バビロンの都</h3>
   <div class="ez2"><figure class="ezfig"><img src="${I}x-babylon.webp" alt="バビロンのイシュタル門" loading="lazy"><figcaption>イシュタル門と行列の道（イメージ）</figcaption></figure><div><p>ユーフラテス川の両岸に広がる、当時世界最大級の都です。</p>
    <ul class="ezul"><li><b>イシュタル門</b>　青いれんがに竜と牛。ベルリンの博物館に復元があります。</li><li><b>行列の道</b>　ライオンの壁が並ぶ大通り。</li><li><b>ジッグラト</b>　高い階段状の塔。バベルの塔のモデルとも。</li></ul></div></div>

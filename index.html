@@ -929,12 +929,19 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
 .ezmap .tel2{font:700 13px "Noto Sans JP",sans-serif;fill:#4e4636}.ezmap .rtl{font:900 17px "Noto Sans JP",sans-serif;fill:#a3271c;paint-order:stroke;stroke:#efe2bf;stroke-width:5}.ezmap .dist{font:700 15px "Noto Sans JP",sans-serif;fill:#8b6b3a}
 .ezmap .rt{animation:ezdash 2.4s linear infinite}@keyframes ezdash{to{stroke-dashoffset:-46}}
 .ezgate .gcap{font:700 16px "Noto Sans JP",sans-serif;fill:#4e4636}
+.ezf .ezhead h2 span{white-space:nowrap;font-size:clamp(19px,6.4vw,34px)}
+.ezf .ezmapbox{position:relative}
+.ezf .ezhint{position:absolute;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;border-radius:14px;background:linear-gradient(90deg,transparent 70%,#1d1a1755)}
+.ezf .ezhint b{display:flex;align-items:center;gap:8px;background:#1d1a17d9;color:#fff;font:400 15px/1 "Mochiy Pop One",sans-serif;padding:12px 18px;border-radius:999px;box-shadow:0 4px 12px #0005;animation:ezsw 1.6s ease-in-out infinite}
+.ezf .ezhint b i{font-style:normal;font-size:22px}
+@keyframes ezsw{0%,100%{transform:translateX(18px)}50%{transform:translateX(-18px)}}
+.ezf .ezhint.gone{opacity:0;transition:opacity .4s}
 .ezf .ezswipe{display:none;font-size:12px;color:#8b6b3a;text-align:center;margin:6px 0 0}
 .ezf .ez2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}.ezf .ez2 p{line-height:2;margin:0 0 .8em}
 .ezf .ezul{margin:0;padding-left:1.2em;line-height:1.95}.ezf .ezul li{margin-bottom:8px}
 .ezf .eztvs{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:#fff6dc;border:3px solid var(--ink);border-radius:18px;padding:18px}
 .ezf .eztv b{font:400 15px/1.6 "Mochiy Pop One",sans-serif;color:var(--green2)}.ezf .eztv p{margin:2px 0 0;font-size:14px;line-height:1.85}
-@media(max-width:760px){.ezf .ezlife::before,.ezf .ezl::after{display:none}.ezf .ezl{grid-template-columns:1fr;gap:12px;margin-bottom:30px}.ezf .ezl.rv .ezimg{order:0}.ezf .ez2{grid-template-columns:1fr}.ezf .ez2.r>div{order:2}.ezf .ezmapw{overflow-x:auto;border:3px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 #4e463633}.ezf .ezmapw svg{width:720px;max-width:none;border:0;border-radius:0;box-shadow:none}.ezf .ezswipe{display:block}}
+@media(max-width:760px){.ezf .ezlife::before,.ezf .ezl::after{display:none}.ezf .ezl{grid-template-columns:1fr;gap:12px;margin-bottom:30px}.ezf .ezl.rv .ezimg{order:0}.ezf .ez2{grid-template-columns:1fr}.ezf .ez2.r>div{order:2}.ezf .ezmapw{overflow-x:auto;border:3px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 #4e463633}.ezf .ezmapw svg{width:720px;max-width:none;border:0;border-radius:0;box-shadow:none}.ezf .ezswipe{display:block;font:400 13px/1.6 "Mochiy Pop One",sans-serif;color:var(--red)}.ezf .ezhint{display:flex}}
 #wpick{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:#2b261c80;padding:18px;backdrop-filter:blur(2px)}
 #wpick.on{display:grid;animation:nfade .35s ease}
 #wpick .wp-pb{position:relative;width:min(420px,100%);background:#fffaf0;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 7px 0 #4e463633;animation:npop .5s cubic-bezier(.3,1.6,.5,1);overflow:visible}
