@@ -920,7 +920,7 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
 .ezf .ezpeople{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.ezf .ezpeople h4,.ezf .eztvs h4{grid-column:1/-1;margin:0;font:400 17px/1.6 "Mochiy Pop One",sans-serif}
 .ezf .ezp{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:#fffaf0;border:2px solid var(--ink);border-radius:14px;padding:10px;box-shadow:3px 3px 0 #4e463633}
 .ezf .ezp img{width:64px;height:84px;object-fit:contain;flex:none}.ezf .ezp b{display:block;font:400 16px/1.5 "Mochiy Pop One",sans-serif}.ezf .ezp small{display:block;font-size:12.5px;line-height:1.7}
-.ezf .ezfig{margin:0}.ezf .ezfig svg,.ezf .ezfig>img{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 #4e463633;background:#fff}
+.ezf .ezfig{margin:0}.ezf .ezfig svg,.ezf .ezfig>img,.ezf .ezmapw{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 #4e463633;background:#fff}
 .ezf .ezfig figcaption{font-size:13px;line-height:1.9;margin-top:8px;color:#4e4636}
 .ezmap .sea{font:700 22px "Noto Sans JP",sans-serif;fill:#3f7488;letter-spacing:.2em}.ezmap .dsrt{font:700 20px "Noto Sans JP",sans-serif;fill:#b0915a;letter-spacing:.3em}
 .ezmap .rv{font:700 15px "Noto Sans JP",sans-serif;fill:#3f7488}.ezmap .cn{font:700 16px "Noto Sans JP",sans-serif;fill:#1d1a17;paint-order:stroke;stroke:#efe2bf;stroke-width:4}
@@ -936,12 +936,13 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
 .ezf .ezhint b i{font-style:normal;font-size:22px}
 @keyframes ezsw{0%,100%{transform:translateX(18px)}50%{transform:translateX(-18px)}}
 .ezf .ezhint.gone{opacity:0;transition:opacity .4s}
+.ezf .ezmapw{overflow:hidden}.ezf .ezmapw>img{width:100%;height:auto;display:block}
 .ezf .ezswipe{display:none;font-size:12px;color:#8b6b3a;text-align:center;margin:6px 0 0}
 .ezf .ez2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}.ezf .ez2 p{line-height:2;margin:0 0 .8em}
 .ezf .ezul{margin:0;padding-left:1.2em;line-height:1.95}.ezf .ezul li{margin-bottom:8px}
 .ezf .eztvs{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;background:#fff6dc;border:3px solid var(--ink);border-radius:18px;padding:18px}
 .ezf .eztv b{font:400 15px/1.6 "Mochiy Pop One",sans-serif;color:var(--green2)}.ezf .eztv p{margin:2px 0 0;font-size:14px;line-height:1.85}
-@media(max-width:760px){.ezf .ezlife::before,.ezf .ezl::after{display:none}.ezf .ezl{grid-template-columns:1fr;gap:12px;margin-bottom:30px}.ezf .ezl.rv .ezimg{order:0}.ezf .ez2{grid-template-columns:1fr}.ezf .ez2.r>div{order:2}.ezf .ezmapw{overflow-x:auto;border:3px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 #4e463633}.ezf .ezmapw svg{width:720px;max-width:none;border:0;border-radius:0;box-shadow:none}.ezf .ezswipe{display:block;font:400 13px/1.6 "Mochiy Pop One",sans-serif;color:var(--red)}.ezf .ezhint{display:flex}}
+@media(max-width:760px){.ezf .ezlife::before,.ezf .ezl::after{display:none}.ezf .ezl{grid-template-columns:1fr;gap:12px;margin-bottom:30px}.ezf .ezl.rv .ezimg{order:0}.ezf .ez2{grid-template-columns:1fr}.ezf .ez2.r>div{order:2}.ezf .ezmapw{overflow-x:auto;border:3px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 #4e463633}.ezf .ezmapw>img{width:680px;max-width:none;border:0;border-radius:0;box-shadow:none;display:block}.ezf .ezswipe{display:block;font:400 13px/1.6 "Mochiy Pop One",sans-serif;color:var(--red)}.ezf .ezhint{display:flex}}
 #wpick{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:#2b261c80;padding:18px;backdrop-filter:blur(2px)}
 #wpick.on{display:grid;animation:nfade .35s ease}
 #wpick .wp-pb{position:relative;width:min(420px,100%);background:#fffaf0;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 7px 0 #4e463633;animation:npop .5s cubic-bezier(.3,1.6,.5,1);overflow:visible}
