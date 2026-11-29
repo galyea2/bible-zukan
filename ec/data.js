@@ -73,7 +73,7 @@ window.EC_TIMELINE=[
 // ChatGPTで作った素材を img/ に入れたら、ここにファイル名を追加（無いものは仮の絵で表示）
 window.EC_ASSETS=[];
 // 人物画像が届いたら id を追加（img/c_{id}.webp と img/c_{id}_s.webp）
-window.EC_HASIMG=['polycarp','ignatius','perpetua','athanasius','nicholas'];
+window.EC_HASIMG=['clement','ignatius','polycarp','justin','blandina','irenaeus','perpetua','origen','cyprian','agnes','eusebius','constantine','helena','athanasius','nicholas','antony','basil','macrina','ambrose','theodosius','augustine'];
 
 // 実寸（cm、頭のてっぺんまで）と、画像の中の頭の位置（上から何割か）。全員同じ倍率で表示する。
 window.EC_SIZE={
