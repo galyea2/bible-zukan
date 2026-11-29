@@ -16,6 +16,7 @@
 :root{color-scheme:light;--green:#44843f;--green2:#2f6a2c;--mustard:#c6a23c;--olive:#8b8455;--khaki:#a29b6c;--cream:#f7f1df;--paper:#efe7d2;--ink:#4e4636;--sub:#7a705c;--red:#c8463c;--hl:#f6e27a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:60px}
+html{overflow-x:hidden}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/2.4 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
 h1,h2,h3,.hand{font-family:"Mochiy Pop One","Noto Sans JP",sans-serif;font-weight:400}
 a{color:inherit}
@@ -891,6 +892,20 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
 @media(max-width:760px){.hback{bottom:16px!important;right:auto!important;left:50%!important;transform:translateX(-50%)}}
 
 /* はじめての方へのお知らせ */
+#wpick{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:#2b261c80;padding:18px;backdrop-filter:blur(2px)}
+#wpick.on{display:grid;animation:nfade .35s ease}
+#wpick .wp-pb{position:relative;width:min(420px,100%);background:#fffaf0;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 7px 0 #4e463633;animation:npop .5s cubic-bezier(.3,1.6,.5,1);overflow:visible}
+#wpick .wp-pimg{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:19px 19px 0 0;border-bottom:3px solid var(--ink)}
+#wpick .wp-pbadge{position:absolute;top:-20px;left:14px;transform:rotate(-3deg);background:var(--red);color:#fff;font:400 16px/1 "Mochiy Pop One",sans-serif;letter-spacing:.08em;padding:10px 20px;border-radius:999px;border:3px solid var(--ink);white-space:nowrap;box-shadow:2px 3px 0 var(--ink);animation:btn 1.6s ease-in-out infinite}
+#wpick .wp-pbadge::before{content:"★ "}
+#wpick .wp-pc{padding:14px 22px 20px;text-align:center}
+#wpick .wp-pnm{font:400 13px/1.4 "Mochiy Pop One",sans-serif;color:var(--green2);letter-spacing:.1em}
+#wpick h3{margin:4px 0 6px;font:400 clamp(20px,6vw,25px)/1.35 "Mochiy Pop One",sans-serif;color:var(--ink)}
+#wpick p{margin:0 0 12px;font-size:14px;line-height:1.85;text-align:left}
+#wpick .wp-pgo{display:block;text-decoration:none;font:400 17px/1 "Mochiy Pop One",sans-serif;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:14px 18px;box-shadow:3px 3px 0 var(--ink)}
+#wpick .wp-pgo:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+#wpick .wp-pno{margin-top:10px;background:none;border:0;font:700 13px/1 "Noto Sans JP",sans-serif;color:#7a7266;text-decoration:underline;cursor:pointer;padding:6px}
+#wpick .wp-px{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:3px solid var(--ink);background:#fffaf0;font:700 18px/1 sans-serif;cursor:pointer;z-index:2}
 #notice{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:#2b261c66;padding:20px;backdrop-filter:blur(2px)}
 #notice.on{display:grid;animation:nfade .35s ease}
 @keyframes nfade{from{opacity:0}to{opacity:1}}
@@ -974,6 +989,7 @@ footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color
 <a class="pagetop" href="#" id="ptop">▲<br>PAGE<br>TOP</a>
 <div class="menu" id="menu"><div class="in tex"><button class="x" id="close" aria-label="とじる">✕</button><h2>もくじ</h2><ul id="toc"></ul></div></div>
 <main id="view"></main>
+<div id="wpick" role="dialog" aria-modal="true" aria-labelledby="pkt"><div class="wp-pb"><span class="wp-pbadge">今週のPICK UP</span><button type="button" class="wp-px" aria-label="とじる">✕</button><img class="wp-pimg" src="img/ezekiel/s6-c.webp" alt=""><div class="wp-pc"><div class="wp-pnm">エゼキエル特集・まんがで読む</div><h3 id="pkt">幻を見た祭司 エゼキエル</h3><p>遠いバビロンで、ふるさとを失った人々のそばにいた祭司。枯れた骨の谷、宮から流れるいのちの川──神さまが見せた不思議な幻を、6つの場面でたどろう。</p><a class="wp-pgo" href="#ezekiel">★ まんがを読む ➜</a><button type="button" class="wp-pno">あとで見る</button></div></div></div>
 <div id="notice" role="dialog" aria-modal="true" aria-labelledby="ntt"><div class="nb"><span class="nbadge" id="ntt">この図鑑について</span>
 <p>聖書図鑑は、「聖書を少しでも身近に感じてほしい」という想いから、有志の手でつくった図鑑です。</p>
 <p>文章や音声は心をこめて確かめていますが、まちがっている所があるかもしれません。</p>
@@ -1519,9 +1535,14 @@ try{history.scrollRestoration='manual'}catch(_){}
 (function(){const f=document.getElementById('flip'),im=new Image();im.onload=()=>{f.style.backgroundImage='url(img/w/flipbook.webp)';f.classList.add('on');let k=0;const t=setInterval(()=>{if(document.getElementById('load').classList.contains('out')){clearInterval(t);return}f.style.backgroundPosition=`${(k%4)*100/3}% ${Math.floor((k%8)/4)*100}%`;k++},300)};im.src='img/w/flipbook.webp'})();
 (function(){const t0=performance.now();let fired=0;const done=()=>{if(fired++)return;setTimeout(()=>{if(!location.hash||location.hash==='#top')scrollTo(0,0);document.getElementById("load").classList.add("out")},Math.max(0,2400-(performance.now()-t0)))};const lg=document.querySelector('.logo-t');if(lg&&!lg.complete){lg.addEventListener('load',()=>setTimeout(done,150));setTimeout(done,3000)}else setTimeout(done,400)})();
 
+(function(){const n=document.getElementById('wpick'),K='zukan-pickup-ezekiel';let shown=false;try{shown=!!sessionStorage.getItem(K)}catch(_){}
+if(shown||(location.hash&&location.hash!=='#top'))return;window.PK_PENDING=1;
+const hide=()=>{n.classList.remove('on');try{sessionStorage.setItem(K,'1')}catch(_){}window.PK_PENDING=0;dispatchEvent(new Event('pkclosed'))};
+n.querySelector('.wp-px').onclick=hide;n.querySelector('.wp-pno').onclick=hide;n.querySelector('.wp-pgo').addEventListener('click',hide);n.addEventListener('click',e=>{if(e.target===n)hide()});
+const L=document.getElementById('load');const go=()=>setTimeout(()=>n.classList.add('on'),600);if(L.classList.contains('out'))go();else new MutationObserver((m,o)=>{if(L.classList.contains('out')){o.disconnect();go()}}).observe(L,{attributes:true,attributeFilter:['class']})})();
 (function(){const n=document.getElementById('notice'),K='zukan-notice-seen';const show=()=>n.classList.add('on');const hide=()=>{n.classList.remove('on');try{localStorage.setItem(K,'1')}catch(_){}};
 document.getElementById('nok').onclick=hide;n.addEventListener('click',e=>{if(e.target===n)hide()});document.getElementById('nopen').onclick=show;
-let seen=false;try{seen=!!localStorage.getItem(K)}catch(_){}if(seen)return;const L=document.getElementById('load');const go=()=>setTimeout(show,700);if(L.classList.contains('out'))go();else new MutationObserver((m,o)=>{if(L.classList.contains('out')){o.disconnect();go()}}).observe(L,{attributes:true,attributeFilter:['class']})})();
+let seen=false;try{seen=!!localStorage.getItem(K)}catch(_){}if(seen)return;const L=document.getElementById('load');const go=()=>{if(window.PK_PENDING)addEventListener('pkclosed',()=>setTimeout(show,350),{once:true});else setTimeout(show,700)};if(L.classList.contains('out'))go();else new MutationObserver((m,o)=>{if(L.classList.contains('out')){o.disconnect();go()}}).observe(L,{attributes:true,attributeFilter:['class']})})();
 }
 </script>
 </body>
