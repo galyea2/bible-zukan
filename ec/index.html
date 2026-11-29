@@ -6,8 +6,8 @@
 <title>聖書図鑑 Vol.3 初代教会</title>
 <meta name="description" content="使徒たちのあと、信仰を受けついだ初代教会の人々を、時代ごとにたどる絵本のような図鑑（30年ごろ〜380年）。">
 <style>
-@font-face{font-family:'SMB1';src:url(fonts/smb1-500.woff2?v=2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'SMB1';src:url(fonts/smb1-700.woff2?v=2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'SMB1';src:url(fonts/smb1-500.woff2?v=3) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'SMB1';src:url(fonts/smb1-700.woff2?v=3) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'PFS';src:url(fonts/pfs.woff2) format('woff2');font-display:swap}
 :root{--ink:#2b160c;--deep:#3a1f12;--umber:#5a2f1a;--terra:#b5653a;--mist:#f2dcc0;--silver:#fbf0e0;--gold:#e6bf6e;--nav:220px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -308,7 +308,7 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
  <div class="head rv"><span class="sc">About</span><span class="ja">この図鑑について</span></div>
  <div class="frame rv">
   <p>『聖書図鑑』は、聖書と、聖書につづく時代の人たちを<br>絵本のようにたのしく知ってもらうための図鑑です。</p>
-  <p>Vol.1は旧約聖書、Vol.2は新約聖書、<br>このVol.3では、新約聖書のあとの初代教会の人々をあつかいます。<br>★のついた人は、くわしい紹介を読むことができます。</p>
+  <p>Vol.1は旧約聖書、Vol.2は新約聖書、<br>このVol.3では、新約聖書のあとの初代教会の人々をあつかいます。<br>人物をえらぶと、その人の紹介がひらきます。</p>
   <p class="note">聖書のあとの時代の人々の生涯には、たしかな記録と、後の時代の伝承がまじっています。<br>伝承が多い人には「伝承」のしるしをつけ、「伝えられています」と書きわけました。<br>年は「〜ごろ」のものが多く、本によって数年ちがうことがあります。</p>
   <p class="note">「ことば」の欄は、昔の人が書いた文章を、この図鑑のために日本語にやさしく訳したもの（意訳）です。</p>
   <p class="note">この図鑑の文章や絵は、有志が手づくりしたものです。<br>もっと深く知りたいときは、聖書そのものを読んだり、<br>教会など、くわしい方に直接お話を聞いてみてください。</p>
@@ -328,8 +328,8 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 <div id="pm" role="dialog" aria-modal="true"><div class="box"></div></div>
 <div id="notice"><div class="box"><span class="sc">Welcome</span>この図鑑の文章や絵は、有志が手づくりしたものです。<br>聖書のあとの時代の人々については、たしかな記録と伝承がまじっています。くわしく知りたいときは、教会などくわしい方にもぜひ聞いてみてください。<br><button>はじめる</button></div></div>
 
-<script src="data.js?v=3"></script>
-<script src="detail.js?v=2"></script>
+<script src="data.js?v=4"></script>
+<script src="detail.js?v=3"></script>
 <script>
 (function(){
 var E=EC_ERAS,P=EC_PEOPLE,D=window.EC_DETAIL||{},ROMAN=['I','II','III','IV','V','VI'];
@@ -351,9 +351,9 @@ function nmLines(n){var m;
  if(n.length<=6)return [n];
  var k=n.lastIndexOf('の');if(k>0&&k<n.length-1)return [n.slice(0,k+1),n.slice(k+1)];
  return [n]}
-function bub(p){var L=nmLines(p.n),mx=Math.max.apply(null,L.map(function(x){return x.length})),big=mx>=7,sz=(kmob?74:92)+(big?(kmob?14:16):0),fs=Math.min(kmob?11:12,Math.floor(sz*.8/mx*10)/10);
+function bub(p){var L=p.bn?p.bn.split('|'):nmLines(p.n),mx=Math.max.apply(null,L.map(function(x){return x.length})),big=mx>=7,sz=(kmob?74:92)+(big?(kmob?14:16):0),fs=Math.min(kmob?11:12,Math.floor(sz*.8/mx*10)/10);
  var en=p.en.length>15?p.en.replace(/ (of|the) .*/,''):p.en;
- return '<span class="bub'+(big?' big':'')+'">'+(p.st?'<i class="stbadge" title="くわしい紹介あり">★</i>':'')+'<span class="e">'+en+'</span><span class="j" style="font-size:'+fs+'px">'+L.join('<br>')+'</span><span class="ar"><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24M19 1l6 5-6 5"/></svg></span></span>'}
+ return '<span class="bub'+(big?' big':'')+'">'+'<span class="e">'+en+'</span><span class="j" style="font-size:'+fs+'px">'+L.join('<br>')+'</span><span class="ar"><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h24M19 1l6 5-6 5"/></svg></span></span>'}
 function href(p){return p.link||('#p/'+p.id)}
 function tgt(p){return p.link?' target="_blank" rel="noopener"':''}
 
@@ -403,7 +403,7 @@ function openP(id){
  else{box.className='box rich';
   var h=x+'<div class="top"><div class="fig"><img src="'+img(p.id)+'" alt="'+p.n+'"></div><div class="tx">'+head+'</div></div>';
   if(d.q)h+='<div class="verse"><span class="vs sc">Words</span><div class="vq">「'+d.q+'」</div><span class="vr">'+d.qr+'</span></div>';
-  h+='<div class="sec intro"><h4><span class="sc">Story</span>どんな人？</h4>'+d.intro.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div>';
+  h+='<div class="sec intro"><h4><span class="sc">Story</span>'+(p.doc?'どんな書物？':'どんな人？')+'</h4>'+d.intro.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div>';
   h+='<div class="sec"><h4><span class="sc">Life</span>あゆみ</h4><ol class="life">'+d.life.map(function(l,i){return '<li data-n="'+(i+1)+'"><b>'+l[0]+'</b><span class="lr">'+l[2]+'</span><p>'+l[1]+'</p></li>'}).join('')+'</ol></div>';
   h+='<div class="sec"><h4><span class="sc">Connections</span>つながり</h4><div class="fam">'+d.fam.map(famLink).join('')+'</div></div>';
   h+='<div class="sec"><h4><span class="sc">Trivia</span>まめ知識</h4><div class="tri">'+d.tri+'</div></div>';

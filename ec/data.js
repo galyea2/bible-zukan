@@ -26,7 +26,7 @@ window.EC_PEOPLE=[
  {id:'origen',era:2,st:1,n:'オリゲネス',en:'Origen',one:'6つの訳を並べた聖書『ヘクサプラ』を作った、聖書研究の大学者。'},
  {id:'cyprian',era:2,st:1,n:'キプリアヌス',en:'Cyprian of Carthage',one:'迫害と疫病の中で教会を導き、殉教したカルタゴの監督。'},
  {id:'laurence',era:2,trad:1,n:'ラウレンティウス',en:'Laurence of Rome',one:'「教会の宝は貧しい人々です」と答えたと伝わる、ローマの助祭。'},
- {id:'gregoryt',era:2,trad:1,n:'不思議を行うグレゴリオス',en:'Gregory Thaumaturgus',one:'オリゲネスに学び、小アジアで多くの人を信仰に導いた監督。'},
+ {id:'gregoryt',era:2,trad:1,n:'不思議を行うグレゴリオス',bn:'不思議を行う|グレゴリオス',en:'Gregory Thaumaturgus',one:'オリゲネスに学び、小アジアで多くの人を信仰に導いた監督。'},
  {id:'agnes',era:3,st:1,trad:1,n:'アグネス',en:'Agnes of Rome',one:'12〜13歳で信仰を守りとおした、ローマの少女。'},
  {id:'alban',era:3,trad:1,n:'アルバヌス',en:'Alban',one:'追われる司祭をかくまったと伝わる、ブリタニア最初の殉教者。'},
  {id:'eusebius',era:3,st:1,n:'エウセビオス',en:'Eusebius of Caesarea',one:'迫害を生きのび、最初の『教会史』を書いた「教会史の父」。'},
@@ -73,7 +73,7 @@ window.EC_TIMELINE=[
 // ChatGPTで作った素材を img/ に入れたら、ここにファイル名を追加（無いものは仮の絵で表示）
 window.EC_ASSETS=[];
 // 人物画像が届いたら id を追加（img/c_{id}.webp と img/c_{id}_s.webp）
-window.EC_HASIMG=['clement','ignatius','polycarp','justin','blandina','irenaeus','perpetua','origen','cyprian','agnes','eusebius','constantine','helena','athanasius','nicholas','antony','basil','macrina','ambrose','theodosius','augustine'];
+window.EC_HASIMG=['clement','ignatius','jamesb','didache','polycarp','justin','blandina','irenaeus','perpetua','tertullian','clementa','origen','cyprian','laurence','gregoryt','agnes','alban','eusebius','constantine','helena','athanasius','arius','nicholas','antony','pachomius','basil','macrina','gregoryn','gregoryny','ambrose','theodosius','augustine'];
 
 // 実寸（cm、頭のてっぺんまで）と、画像の中の頭の位置（上から何割か）。全員同じ倍率で表示する。
 window.EC_SIZE={
