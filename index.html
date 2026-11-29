@@ -979,6 +979,11 @@ footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color
 .au .auopt select{font:13px "Noto Sans JP",sans-serif;border:2px solid var(--ink);border-radius:8px;padding:4px 6px;background:#fff;color:var(--ink);max-width:220px}
 .au .aunt{font-size:12px;color:var(--sub);line-height:1.7;margin:8px 0 0}
 
+.ibtns{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;width:min(100%,560px);margin:0 auto}
+.ibtn{display:block;transition:transform .15s,filter .15s;filter:drop-shadow(0 4px 0 #4e463655) drop-shadow(0 6px 8px #4e463633)}
+.ibtn img{display:block;width:100%;height:auto}
+.ibtn:hover{transform:translateY(-2px) rotate(-.6deg);filter:drop-shadow(0 6px 0 #4e463655) drop-shadow(0 10px 12px #4e463644)}
+.ibtn:active{transform:translateY(3px);filter:drop-shadow(0 1px 0 #4e463655)}
 .wkpick{position:relative;display:block;width:min(100%,430px);margin:22px auto 4px;text-decoration:none;color:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:5px 6px 0 #4e463644;overflow:visible;transition:transform .2s}
 .wkpick:hover{transform:translateY(-3px) rotate(-.4deg)}
 .wkpick .wkimg{display:block;border-radius:17px;overflow:hidden;aspect-ratio:16/10;position:relative}
@@ -1215,7 +1220,7 @@ function cover(){
       <p class="pvc">まずはこの動画から ─ 約4分30秒・音が出ます</p>
       <div class="pvb"><button type="button" class="pbtn" data-pv="play">▶ ここで再生</button><button type="button" class="pbtn fs" data-pv="fs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>全画面で見る</button></div>
     </div></div>
-    <div class="side"><a class="mbtn" href="#era-0">時代でめぐる <b>➜</b></a><a class="mbtn map" href="#map">地図でめぐる <b>➜</b></a><a class="mbtn au" href="#audio">音声で学ぶ <b>🎧</b></a><a class="mbtn note" href="#notes">学習記録 <b>✎</b></a><a class="wkpick" href="#ezekiel"><span class="wkrib">★ 今週のPICK UP</span><span class="wkimg"><img src="img/ezekiel/x-babylon.webp" alt="" loading="lazy"></span><span class="wktx"><small>捕囚の地で希望を語った預言者</small><b>エゼキエル特集</b><i>生涯・時代・地図・バビロンの都 ── 読む ➜</i></span></a></div>
+    <div class="side"><div class="ibtns"><a class="ibtn" href="#era-0"><img src="img/w/btn_era.webp" alt="時代でめぐる" width="800" height="248"></a><a class="ibtn" href="#map"><img src="img/w/btn_map.webp" alt="地図でめぐる" width="800" height="250"></a><a class="ibtn" href="#audio"><img src="img/w/btn_audio.webp" alt="音声で学ぶ" width="800" height="249"></a><a class="ibtn" href="#notes"><img src="img/w/btn_note.webp" alt="学習記録" width="800" height="248"></a></div><a class="wkpick" href="#ezekiel"><span class="wkrib">★ 今週のPICK UP</span><span class="wkimg"><img src="img/ezekiel/x-babylon.webp" alt="" loading="lazy"></span><span class="wktx"><small>捕囚の地で希望を語った預言者</small><b>エゼキエル特集</b><i>生涯・時代・地図・バビロンの都 ── 読む ➜</i></span></a></div>
    </div>
    <p class="scrollhint">下へスクロールして、時代をめぐろう</p></div></section>${E.map((e,i)=>eraScene(i)).join("")}${nextVol()}`;
 }
