@@ -435,7 +435,9 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
  .row{padding:0 10px;gap:8px;margin-top:4vh}
  .row .who{--kk:min(.25vh,2.2px)}
  .row .who .fig img{max-width:58vw}
- .row .who{margin-inline:-9vw;z-index:1}
+ .row .who{z-index:1}
+ .row .who .fig{min-width:34vw}
+ .row .info{max-width:62vw}
  .row .info{flex:1 1 0;padding:10px 12px;border-radius:14px;margin-bottom:5vh;position:relative;z-index:2}
  .row .info .nm .ltr{height:22px!important}
  .row .info p{font-size:13px;line-height:1.7;margin:6px 0 8px}
@@ -454,6 +456,7 @@ footer{background:var(--green);color:#e8f1e3;font-size:13px;padding:24px 0 120px
 .row .info .nm .nmf .nsub{display:block;font:700 12px/1.5 "Noto Sans JP",sans-serif;color:#8a5a2a;letter-spacing:.02em;margin-top:2px}
 @media(max-width:760px){
  .row .info .nm .nmf{font-size:22px!important}
+ .row .info .nm .nmf.lg{font-size:15px!important;letter-spacing:0}
  .row .info .nm .nmf .nsub{font-size:10.5px}
  .row .info .lk{gap:3px;margin-bottom:8px}
  .row .info .lk a{min-width:0!important;padding:3px 2px 2px!important;border-radius:10px}
@@ -1212,7 +1215,7 @@ function eraRows(i){
     const figs=g.length>1?`<div class="figs">${g.map(q=>`<a class="fig" href="#adam" aria-label="${esc(q.n)}" style="--h:${hh(q)}">${fig(q)}</a>`).join('')}</div>`:`<div class="fig">${fig(p)}</div>`;
     const spk=['noah','abraham','isaac','ezekiel'].includes(p.id)?`<span class="glow"></span><span class="beam"></span><span class="spk">${[[6,22,22],[86,16,18],[90,46,24],[4,56,16],[80,74,18],[12,82,22]].map(([x,y,z],k)=>`<i style="left:${x}%;top:${y}%;font-size:${z}px;animation-delay:${k*.35}s">✦</i>`).join('')}</span>`:'';
     const who=g.length>1?`<div class="who" style="--h:${hh(p)}">${figs}</div>`:`<a class="who" href="#${p.id}" style="--h:${hh(p)}" aria-label="${esc(p.n)}">${spk}${figs}</a>`;
-    const nm=g.map(q=>`<span class="nmf">${esc(q.n.replace(/（.*）/,''))}${/（/.test(q.n)?`<small class="nsub">${esc(q.n.match(/（.*）/)[0])}</small>`:''}</span>`).join('<span class="to">と</span>');
+    const nm=g.map(q=>`<span class="nmf${q.n.replace(/（.*）/,'').length>8?' lg':''}">${esc(q.n.replace(/（.*）/,''))}${/（/.test(q.n)?`<small class="nsub">${esc(q.n.match(/（.*）/)[0])}</small>`:''}</span>`).join('<span class="to">と</span>');
     const lks=(g.length>1?grpLinks(g):allLinks(p)).filter(([r,t])=>byId[t]&&!g.some(q=>q.id===t)).slice(0,4);
     const lkh=lks.length?`<div class="lk">${lks.map(([r,t])=>`<a href="#${t}"><span class="fc"><img src="${picS(byId[t])}" alt="" loading="lazy" decoding="async"></span><i>${esc(r)}</i><b>${esc(byId[t].n.replace(/（.*）/,''))}</b></a>`).join('')}</div>`:'';
     return `<div class="row ${side}${['noah','abraham','isaac','ezekiel'].includes(p.id)?' pick':''} reveal">${who}<div class="info">${mystBtn(p.id)}${GAMES[p.id]?`<a class="gbadge" href="${GAMES[p.id]}" target="_blank" rel="noopener" aria-label="ダビデの3Dゲームをひらく"><b>🎮</b><span>ゲームあり</span></a>`:''}<div class="nm">${nm}<span class="en">${g.map(q=>esc(q.en)).join(' & ')}</span></div><p>${g.length>1?esc(GTXT.adam):esc(p.one)}</p>${auHasFile(p.id)?`<a class="aub" href="#${p.id}">🎧 音声で学べる<small>約5分</small></a>`:''}${lkh}${GAMES[p.id]?`<a class="go game" href="${GAMES[p.id]}" target="_blank" rel="noopener">🎮 3Dゲームであそぶ</a> `:''}${p.id==='noah'?`<a class="go" href="#noah" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読む箱舟の物語</a> `:p.id==='abraham'?`<a class="go" href="#abraham" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読むアブラハムの旅</a> `:p.id==='isaac'?`<a class="go" href="#isaac" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ まんがで読むイサクの物語</a> `:p.id==='ezekiel'?`<a class="go" href="#ezekiel" style="background:var(--red);box-shadow:0 3px 0 #8a2a22">★ エゼキエル特集を読む</a> `:''}<a class="go" href="#${p.id}">${g.length>1?'2人のページを見る':'くわしく見る'} ➜</a></div></div>`}).join('');
@@ -1606,6 +1609,8 @@ try{history.scrollRestoration='manual'}catch(_){}
 (function(){const f=document.getElementById('flip'),im=new Image();im.onload=()=>{f.style.backgroundImage='url(img/w/flipbook.webp)';f.classList.add('on');let k=0;const t=setInterval(()=>{if(document.getElementById('load').classList.contains('out')){clearInterval(t);return}f.style.backgroundPosition=`${(k%4)*100/3}% ${Math.floor((k%8)/4)*100}%`;k++},300)};im.src='img/w/flipbook.webp'})();
 (function(){const t0=performance.now();let fired=0;const done=()=>{if(fired++)return;setTimeout(()=>{if(!location.hash||location.hash==='#top')scrollTo(0,0);document.getElementById("load").classList.add("out")},Math.max(0,2400-(performance.now()-t0)))};const lg=document.querySelector('.logo-t');if(lg&&!lg.complete){lg.addEventListener('load',()=>setTimeout(done,150));setTimeout(done,3000)}else setTimeout(done,400)})();
 
+(function(){const fit=()=>{const mob=innerWidth<=760,vw=innerWidth/100;document.querySelectorAll('.row').forEach(r=>{const w=r.querySelector('.who'),i=r.querySelector('.info');if(!w||!i)return;w.style.marginLeft=w.style.marginRight='';if(!mob)return;if(w.querySelector(".figs")||w.getAttribute("href")==="#three")return;const cs=getComputedStyle(r);const avail=r.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-(parseFloat(cs.columnGap)||8)-w.getBoundingClientRect().width;const need=55*vw-avail;if(need>0){w.style[r.classList.contains("R")?"marginLeft":"marginRight"]=(-Math.min(need,26*vw))+'px'}})};
+let t;const q=()=>{clearTimeout(t);t=setTimeout(fit,60)};addEventListener('resize',q);addEventListener('load',q);document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.closest('.row .who'))q()},true);new MutationObserver(q).observe(document.getElementById('view')||document.body,{childList:true});setTimeout(fit,300);window.rowFit=fit})();
 (function(){const n=document.getElementById('notice'),K='zukan-notice-seen';const show=()=>n.classList.add('on');const hide=()=>{n.classList.remove('on');try{localStorage.setItem(K,'1')}catch(_){}};
 document.getElementById('nok').onclick=hide;n.addEventListener('click',e=>{if(e.target===n)hide()});document.getElementById('nopen').onclick=show;
 let seen=false;try{seen=!!localStorage.getItem(K)}catch(_){}if(seen)return;const L=document.getElementById('load');const go=()=>{if(window.PK_PENDING)addEventListener('pkclosed',()=>setTimeout(show,350),{once:true});else setTimeout(show,700)};if(L.classList.contains('out'))go();else new MutationObserver((m,o)=>{if(L.classList.contains('out')){o.disconnect();go()}}).observe(L,{attributes:true,attributeFilter:['class']})})();
