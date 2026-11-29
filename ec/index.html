@@ -6,8 +6,8 @@
 <title>聖書図鑑 Vol.3 初代教会</title>
 <meta name="description" content="使徒たちのあと、信仰を受けついだ初代教会の人々を、時代ごとにたどる絵本のような図鑑（30年ごろ〜380年）。">
 <style>
-@font-face{font-family:'SMB1';src:url(fonts/smb1-500.woff2?v=3) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'SMB1';src:url(fonts/smb1-700.woff2?v=3) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'SMB1';src:url(fonts/smb1-500.woff2?v=4) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'SMB1';src:url(fonts/smb1-700.woff2?v=4) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'PFS';src:url(fonts/pfs.woff2) format('woff2');font-display:swap}
 :root{--ink:#2b160c;--deep:#3a1f12;--umber:#5a2f1a;--terra:#b5653a;--mist:#f2dcc0;--silver:#fbf0e0;--gold:#e6bf6e;--nav:220px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -194,6 +194,39 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 #eranav a span{font-size:13px;font-weight:700;letter-spacing:.12em;opacity:0;transition:opacity .25s}
 #eranav a:hover{width:min(250px,70vw)}#eranav a:hover span{opacity:1}
 #eranav a.cur{background:linear-gradient(90deg,#f6dfa8,#e6bf6e);width:60px}
+/* features */
+#features{padding:120px 20px 40px}
+.feats{display:flex;flex-wrap:wrap;justify-content:center;gap:26px;max-width:1080px;margin:0 auto}
+.feats .fc{flex:0 1 330px}
+.fc{display:block;border:1px solid rgba(251,240,224,.45);border-radius:140px 140px 12px 12px/80px 80px 12px 12px;overflow:hidden;background:rgba(40,16,6,.4);transition:.35s}
+.fc:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 30px rgba(30,8,0,.45)}
+.fc .ph{aspect-ratio:3/2;background:radial-gradient(circle at 50% 40%,#9a5a34,#4a2414);overflow:hidden}
+.fc .ph img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.fc:hover .ph img{transform:scale(1.04)}
+.fc .tx{padding:16px 20px 20px;text-align:center}
+.fc .tx .sc{display:block;font-size:20px;color:var(--gold);line-height:1.3}
+.fc .tx b{display:block;font-size:18px;letter-spacing:.14em;margin-top:4px}
+.fc .tx small{display:block;margin-top:8px;font-size:12.5px;line-height:1.9;opacity:.85;text-align:left}
+#pm .fhero{margin:0 0 6px;aspect-ratio:3/2;overflow:hidden;border-radius:300px 300px 0 0/160px 160px 0 0}
+#pm .fhero img{width:100%;height:100%;object-fit:cover}
+#pm .fhead{text-align:center;padding:24px 50px 0}
+#pm .fhead h2{font-size:28px}
+#pm .flead{margin:16px 50px 0;font-size:15.5px;line-height:2.15}
+#pm .fnote{margin-top:12px;padding:12px 16px;border-left:3px solid var(--gold);background:rgba(251,240,224,.07);font-size:13.5px;line-height:1.9}
+#pm .plist{list-style:none;display:grid;gap:14px}
+#pm .plist li{padding:14px 18px;border:1px solid rgba(251,240,224,.3);border-radius:10px;background:rgba(251,240,224,.05)}
+#pm .plist b{font-size:15.5px;letter-spacing:.1em;color:#f6dfa8}
+#pm .plist p{font-size:14px;line-height:1.9;margin-top:4px}
+#pm .plist .fam{margin-top:8px;gap:8px}
+#pm .plist .fam a{font-size:12.5px;padding:3px 12px 3px 3px}
+#pm .plist .fam img{width:30px;height:30px}
+#pm .ftl{list-style:none;border-left:2px solid var(--gold);padding-left:18px}
+#pm .ftl li{position:relative;padding:4px 0 12px;font-size:14.5px;line-height:1.8}
+#pm .ftl li::before{content:"";position:absolute;left:-24px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+#pm .ftl b{display:inline-block;min-width:96px;color:#f6dfa8;font-size:13px;letter-spacing:.04em}
+#pm .fq{margin:6px 0 14px;padding:16px 20px;text-align:center;border:1px solid rgba(251,240,224,.5);background:rgba(251,240,224,.07);font-size:15.5px;line-height:2}
+#pm .fq span{display:block;margin-top:6px;font-size:12px;color:var(--gold);letter-spacing:.1em}
+@media (max-width:960px){#pm .fhead{padding:20px 20px 0}#pm .flead{margin:14px 20px 0;font-size:14.5px}#pm .fhead h2{font-size:22px;letter-spacing:.1em}#pm .ftl b{display:block}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes breathe{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -260,6 +293,7 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
   <li><a href="#top" class="sc">Top</a></li>
   <li><a href="#story" class="sc">Story <small>はじまり</small></a></li>
   <li><a href="#people" class="sc">People <small>人物</small></a></li>
+  <li><a href="#features" class="sc">Features <small>特集</small></a></li>
   <li><a href="#rulers" class="sc">Rulers <small>皇帝たち</small></a></li>
   <li><a href="#about" class="sc">About <small>この図鑑</small></a></li>
  </ul>
@@ -298,6 +332,11 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 
 <div id="people"></div>
 
+<section id="features">
+ <div class="head rv"><span class="sc">Features</span><span class="ja">テーマ特集</span></div>
+ <div class="feats rv" id="feats"></div>
+</section>
+
 <section id="rulers">
  <div class="head rv"><span class="sc">Rulers</span><span class="ja">迫害した皇帝たち</span></div>
  <div class="emps rv" id="emps"></div>
@@ -330,6 +369,7 @@ footer small{display:block;margin-top:30px;font-size:11px;opacity:.6;letter-spac
 
 <script src="data.js?v=4"></script>
 <script src="detail.js?v=3"></script>
+<script src="features.js?v=1"></script>
 <script>
 (function(){
 var E=EC_ERAS,P=EC_PEOPLE,D=window.EC_DETAIL||{},ROMAN=['I','II','III','IV','V','VI'];
@@ -386,7 +426,7 @@ var en=document.getElementById('eranav');
 en.innerHTML=E.map(function(e,i){return '<a href="#'+e.id+'"><b class="sc">'+ROMAN[i]+'</b><span>'+e.ja+'</span></a>'}).join('');
 var eo=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var i=E.findIndex(function(e){return e.id===x.target.id});[].forEach.call(en.children,function(a,k){a.classList.toggle('cur',k===i)})}})},{rootMargin:'-45% 0px -50% 0px'});
 E.forEach(function(e){eo.observe(document.getElementById(e.id))});
-addEventListener('scroll',function(){var c1=document.getElementById('c1');en.classList.toggle('on',scrollY>c1.offsetTop-innerHeight*.5&&scrollY<document.getElementById('rulers').offsetTop-innerHeight*.5)},{passive:true});
+addEventListener('scroll',function(){var c1=document.getElementById('c1');en.classList.toggle('on',scrollY>c1.offsetTop-innerHeight*.5&&scrollY<document.getElementById('features').offsetTop-innerHeight*.5)},{passive:true});
 
 /* 人物の紹介（#p/id） */
 var pm=document.getElementById('pm'),box=pm.querySelector('.box');
@@ -413,13 +453,36 @@ function openP(id){
  }
  box.scrollTop=0;pm.classList.add('on');document.body.style.overflow='hidden';
 }
+
+/* テーマ特集 */
+var F=window.EC_FEAT||[];
+document.getElementById('feats').innerHTML=F.map(function(f){return '<a class="fc" href="#f/'+f.id+'"><div class="ph"><img src="img/'+f.img+'.webp" alt="" loading="lazy" onerror="this.remove()"></div><div class="tx"><span class="sc">'+f.en+'</span><b>'+f.ja+'</b><small>'+f.lead.slice(0,58)+'…</small></div></a>'}).join('');
+function famMini(ids){return ids&&ids.length?'<div class="fam">'+ids.map(function(id){return famLink(['',id])}).join('')+'</div>':''}
+function openF(id){var f=F.filter(function(x){return x.id===id})[0];if(!f)return;var k=F.indexOf(f);
+ var h='<button class="x" aria-label="閉じる">×</button><div class="fhero"><img src="img/'+f.img+'.webp" alt="" onerror="this.parentNode.remove()"></div><div class="fhead"><div class="era-t">テーマ特集 '+(k+1)+' / '+F.length+'</div><span class="sc">'+f.en+'</span><h2>'+f.ja+'</h2></div><p class="flead">'+f.lead+'</p>';
+ f.secs.forEach(function(s,i){h+='<div class="sec"><h4><span class="sc">'+(['I','II','III','IV','V'][i])+'</span>'+s.h+'</h4>';
+  if(s.q)h+='<div class="fq">「'+s.q[0]+'」<span>'+s.q[1]+'</span></div>';
+  if(s.p)h+=s.p.map(function(t){return '<p style="font-size:15px;line-height:2.1;margin-bottom:.8em">'+t+'</p>'}).join('');
+  if(s.list)h+='<ul class="plist">'+s.list.map(function(l){return '<li><b>'+l[0]+'</b><p>'+l[1]+'</p>'+famMini(l[2])+'</li>'}).join('')+'</ul>';
+  if(s.tl)h+='<ul class="ftl">'+s.tl.map(function(t){return '<li><b>'+t[0]+'</b>'+t[1]+'</li>'}).join('')+'</ul>';
+  if(s.note)h+='<div class="fnote">'+s.note+'</div>';
+  h+='</div>'});
+ if(f.people)h+='<div class="sec"><h4><span class="sc">People</span>関係する人物</h4>'+famMini(f.people)+'</div>';
+ h+='<div class="sec"><h4><span class="sc">Trivia</span>まめ知識</h4><div class="tri">'+f.tri+'</div></div>';
+ h+='<div class="sec quiz"><h4><span class="sc">Quiz</span>クイズ</h4><p>'+f.quiz[0]+'</p><div class="ch">'+f.quiz[1].map(function(c,i){return [Math.random(),'<button data-q="'+i+'">'+c+'</button>']}).sort(function(a,b){return a[0]-b[0]}).map(function(a){return a[1]}).join('')+'</div><div class="res"></div></div>';
+ h+='<div class="nb">'+(k>0?'<button data-gof="'+F[k-1].id+'">← '+F[k-1].ja+'</button>':'')+(k<F.length-1?'<button data-gof="'+F[k+1].id+'">'+F[k+1].ja+' →</button>':'')+'</div>';
+ box.className='box rich';box.innerHTML=h;
+ box.querySelectorAll('[data-q]').forEach(function(bt){bt.onclick=function(){var ok=+bt.getAttribute('data-q')===f.quiz[2];box.querySelectorAll('[data-q]').forEach(function(y){y.classList.add(+y.getAttribute('data-q')===f.quiz[2]?'ok':'ng')});box.querySelector('.res').textContent=ok?'せいかい！ よく知っていますね。':'ざんねん！ 正解は「'+f.quiz[1][f.quiz[2]]+'」です。'}});
+ box.scrollTop=0;pm.classList.add('on');document.body.style.overflow='hidden';
+}
 function closeP(){pm.classList.remove('on');document.body.style.overflow=''}
 pm.addEventListener('click',function(ev){
  var g=ev.target.closest('[data-go]');if(g){location.hash='#p/'+g.getAttribute('data-go');return}
+ var gf=ev.target.closest('[data-gof]');if(gf){location.hash='#f/'+gf.getAttribute('data-gof');return}
  if(ev.target===pm||ev.target.closest('.x')){history.replaceState(null,'',location.pathname+location.search);closeP()}
 });
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&pm.classList.contains('on')){history.replaceState(null,'',location.pathname+location.search);closeP()}});
-function route(){var h=location.hash;if(h.indexOf('#p/')===0)openP(h.slice(3));else closeP()}
+function route(){var h=location.hash;if(h.indexOf('#p/')===0)openP(h.slice(3));else if(h.indexOf('#f/')===0)openF(h.slice(3));else closeP()}
 addEventListener('hashchange',route);route();
 
 /* menu */
