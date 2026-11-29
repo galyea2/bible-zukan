@@ -454,6 +454,7 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
  <div class="frame rv">
   <p>『聖書図鑑』は、聖書に登場する人たちを<br>絵本のようにたのしく知ってもらうための図鑑です。</p>
   <p>Vol.1では旧約聖書を、このVol.2では新約聖書をあつかいます。<br>人物をえらぶと、その人の紹介がひらきます。<br>🎧 マークのある人は、紹介文を音声でも聞くことができます。</p>
+  <p class="note">音声：Style-Bert-VITS2（音声モデル jvnv-M1-jp／JVNVコーパス、CC BY-SA 4.0）</p>
   <p class="note">この図鑑の文章や絵は、有志が手づくりしたものです。<br>聖書のことをもっと深く知りたいときは、ぜひ聖書そのものを読んだり、<br>教会など聖書にくわしい方に直接お話を聞いてみてください。</p>
  </div>
 </section>
@@ -554,14 +555,14 @@ function auBox(id){if((window.NT_VOICE||[]).indexOf(id)<0)return '';
 function auFmt(x){x=Math.max(0,x|0);return (x/60|0)+':'+('0'+x%60).slice(-2)}
 function auInit(id){auStop();if((window.NT_VOICE||[]).indexOf(id)<0)return;
  var a=new Audio();a.preload='none';AUX={a:a,marks:null,id:id,url:null,user:0};
- fetch('media/v_'+id+'.json').then(function(r){return r.json()}).then(function(m){if(AUX.id===id)AUX.marks=m}).catch(function(){});
- fetch('media/v_'+id+'.mp3').then(function(r){return r.blob()}).then(function(b){if(AUX.id!==id)return;AUX.url=URL.createObjectURL(b);var t=a.currentTime,pl=!a.paused;a.src=AUX.url;if(t||pl){a.addEventListener('loadedmetadata',function f(){a.removeEventListener('loadedmetadata',f);a.currentTime=t;if(pl)a.play()})}}).catch(function(){});
+ fetch('media/v_'+id+'.json?v=2').then(function(r){return r.json()}).then(function(m){if(AUX.id===id)AUX.marks=m}).catch(function(){});
+ fetch('media/v_'+id+'.mp3?v=2').then(function(r){return r.blob()}).then(function(b){if(AUX.id!==id)return;AUX.url=URL.createObjectURL(b);var t=a.currentTime,pl=!a.paused;a.src=AUX.url;if(t||pl){a.addEventListener('loadedmetadata',function f(){a.removeEventListener('loadedmetadata',f);a.currentTime=t;if(pl)a.play()})}}).catch(function(){});
  a.addEventListener('timeupdate',auSync);a.addEventListener('play',function(){if(!AUX.user){a.pause();return}document.getElementById('aubox')&&document.getElementById('aubox').classList.add('on')});
  a.addEventListener('pause',function(){var b=document.getElementById('aubox');b&&b.classList.remove('on')});
  a.addEventListener('ended',function(){AUX.user=0;auSync();var b=document.getElementById('aubox');b&&b.classList.remove('on')});
 }
 function auStop(){if(AUX.a){AUX.a.pause();AUX.a.removeAttribute('src');AUX.a.load()}if(AUX.url)URL.revokeObjectURL(AUX.url);AUX={a:null,marks:null,id:null,url:null}}
-function auSrc(){var a=AUX.a;if(!a.src)a.src=AUX.url||('media/v_'+AUX.id+'.mp3')}
+function auSrc(){var a=AUX.a;if(!a.src)a.src=AUX.url||('media/v_'+AUX.id+'.mp3?v=2')}
 function auAt(i){var a=AUX.a;if(!a)return;AUX.user=1;auSrc();var t=AUX.marks?AUX.marks[i]:0;
  if(a.readyState>=1){a.currentTime=t;a.play()}else{a.addEventListener('loadedmetadata',function f(){a.removeEventListener('loadedmetadata',f);a.currentTime=t;a.play()});a.play()}}
 function auSync(){var a=AUX.a,m=AUX.marks;if(!a)return;var tm=document.getElementById('autm'),bar=document.querySelector('#aubar i');if(!tm)return;
