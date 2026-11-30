@@ -46,8 +46,8 @@ button{font-family:inherit}
 .crumb{padding:6px 5vw 24px;font-size:11px;color:var(--sub)}
 .crumb a{text-decoration:underline;text-underline-offset:3px}
 /* kv: 集合写真 */
-#kv{position:relative;height:max(100svh,660px);overflow:hidden;--u:min(1vh,.56vw);background:url(img/kv_bg.webp) center 70%/cover no-repeat,linear-gradient(180deg,#f9e3c3 0%,#f6d2a8 38%,#efc79a 60%,#e9dcc4 100%)}
-.kvsky{position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 26%,rgba(255,248,232,.85),transparent 70%);pointer-events:none}
+#kv{position:relative;height:max(100svh,660px);overflow:hidden;--u:min(1vh,.56vw);background:url(img/kv_bg.webp) center bottom/cover no-repeat,linear-gradient(180deg,#f9e3c3 0%,#f6d2a8 38%,#efc79a 60%,#e9dcc4 100%)}
+.kvsky{position:absolute;inset:0;background:radial-gradient(ellipse 42% 30% at 50% 24%,rgba(255,249,236,.95) 40%,rgba(255,249,236,.6) 70%,transparent 100%);pointer-events:none}
 .kvttl{position:absolute;left:0;right:0;top:calc(var(--hd) + 3.2vh);text-align:center;z-index:3}
 .kvsc{display:block;font-family:'PFS',cursive;font-size:clamp(20px,2.4vw,34px);color:#8a5a36}
 #kv h1{font-family:'SMB1',serif;font-weight:700;font-size:clamp(52px,7.2vw,104px);line-height:1.05;letter-spacing:.18em;margin-right:-.18em;color:#3b2416;text-shadow:0 2px 0 rgba(255,255,255,.7),0 0 30px rgba(255,245,225,.9)}
@@ -73,7 +73,7 @@ button{font-family:inherit}
 .kvdown{position:absolute;left:24px;bottom:18px;z-index:4;font-family:'QS';font-size:11px;letter-spacing:.24em;color:#6b4a32;writing-mode:vertical-rl;padding-bottom:46px}
 .kvdown::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:40px;background:#6b4a32;animation:drip 2s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:900px){#kv{height:auto;padding-bottom:20px;--u:.76vw}.grp{position:relative;height:calc(var(--u)*62);margin-top:20px}.kvttl{position:relative;top:auto;padding-top:calc(var(--hd) + 26px)}.kvlead{font-size:12px;padding:0 20px}.kvvol i{width:34px}.kvhint{position:relative;right:auto;bottom:auto;display:table;margin:12px auto 0;font-size:10.5px}.kvdown{display:none}.gp .nm{font-size:10px;padding:2px 8px}}
+@media (max-width:900px){#kv{height:auto;padding-bottom:20px;--u:.76vw}.grp{position:relative;height:calc(var(--u)*62);margin-top:20px}.kvttl{position:relative;top:auto;padding:calc(var(--hd) + 26px) 0 22px;background:linear-gradient(180deg,rgba(255,249,236,.96) 75%,rgba(255,249,236,0))}.kvlead{font-size:12px;padding:0 20px}.kvvol i{width:34px}.kvhint{position:relative;right:auto;bottom:auto;display:table;margin:12px auto 0;font-size:10.5px}.kvdown{display:none}.gp .nm{font-size:10px;padding:2px 8px}}
 /* intro band */
 #intro{position:relative;background:var(--teal);color:#fff;border-radius:64px 64px 0 0;padding:120px 6vw 150px;overflow:hidden}
 .scal{position:absolute;left:0;right:0;height:58px;background:radial-gradient(circle at 50% 100%,var(--teal3) 0 33px,var(--teal2) 33px 36px,transparent 37px) 0 0/84px 58px repeat-x,radial-gradient(circle at 50% 50%,var(--mustard) 0 5px,transparent 6px) 42px 30px/84px 58px repeat-x}
@@ -120,7 +120,7 @@ button{font-family:inherit}
 .ev .yr b small{font-family:'ZKG';font-size:16px;font-weight:700;margin-left:6px;letter-spacing:.06em}
 .ev.key .yr b{color:var(--terra)}
 .flw{position:relative;width:70px;height:70px;flex:none;display:grid;place-items:center;font-size:11.5px;background:url(img/t_wreath.webp) center/contain no-repeat;font-weight:700;letter-spacing:0;line-height:1.15;text-align:center}
-.flw svg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);opacity:var(--fo,1)}
+.flw svg{display:none;position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);opacity:var(--fo,1)}
 .flw span{position:relative}
 .ev ul{list-style:none;margin-top:20px}
 .ev li{position:relative;padding-left:1.1em;font-size:15.5px;line-height:2}
@@ -341,7 +341,7 @@ footer small{display:block;margin-top:24px;font-size:11px;opacity:.75}
   <div class="kvvol"><i></i>Vol.3<b>初代教会</b><i></i></div>
   <p class="kvlead">使徒たちのあと、迫害の中でも信仰を手わたしてきた人々。<br>380年、キリスト教がローマ帝国の宗教になるまで。</p>
  </div>
- <div class="grp" id="grp"><div class="steps"><i></i><i></i><i></i></div></div>
+ <div class="grp" id="grp"></div>
  <div class="kvhint">人物をえらぶと紹介がひらきます</div>
  <a class="kvdown" href="#intro"><span>scroll</span></a>
 </section>
@@ -415,7 +415,7 @@ function drawArt(h,i,c){var L='',k='img/k/',m='mk'+i,ims=[];
  ims.forEach(function(o){sk+='<image href="'+k+o.s+'.webp" x="'+o.x.toFixed(1)+'" y="'+o.y+'" width="'+o.w.toFixed(1)+'" height="'+o.h+'" preserveAspectRatio="'+o.par+'"/>';
   co+='<image href="img/'+(o.id?'c_'+o.id+'_s':o.s)+'.webp" x="'+o.x.toFixed(1)+'" y="'+o.y+'" width="'+o.w.toFixed(1)+'" height="'+o.h+'" preserveAspectRatio="'+o.par+'"/>';
   if(o.id)links+='<a href="'+href(o.id)+'"'+tgt(o.id)+' aria-label="'+byId[o.id].n+'"><rect x="'+o.x.toFixed(1)+'" y="'+o.y+'" width="'+o.w.toFixed(1)+'" height="'+o.h+'" fill="transparent"/></a>'});
- return '<div class="art'+(h.img.s?' s':'')+'" style="--b:'+CB[c]+';--r:'+BL[i%4]+'"><div class="bg"></div><svg class="dw" viewBox="0 0 115 100" aria-hidden="'+(links?'false':'true')+'"><defs><mask id="'+m+'" maskUnits="userSpaceOnUse" x="-20" y="-20" width="155" height="140"><path class="zz" d="'+ZZ+'" pathLength="1" stroke="#fff" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/></mask>'+(h.img.s?'<clipPath id="cl'+i+'"><rect x="0" y="0" width="115" height="100"/></clipPath>':'')+'</defs><g class="sk" mask="url(#'+m+')">'+sk+'</g><g class="co">'+co+'</g>'+links+'<g class="pen"><path d="M0 0 L5 -2 L26 -23 L23 -26 L2 -5 Z" fill="#e8b04c" stroke="#5a3a22" stroke-width=".8"/><path d="M0 0 L5 -2 L2 -5 Z" fill="#5a3a22"/><path d="M23 -26 L26 -23 L28 -25 L25 -28Z" fill="#e58f8f" stroke="#5a3a22" stroke-width=".6"/></g></svg></div>'}
+ return '<div class="art'+(h.img.s?' s':'')+'" style="--b:'+CB[c]+';--r:'+BL[i%4]+'"><div class="bg"></div><svg class="dw" viewBox="0 0 115 100" aria-hidden="'+(links?'false':'true')+'"><defs><mask id="'+m+'" maskUnits="userSpaceOnUse" x="-20" y="-20" width="155" height="140"><path class="zz" d="'+ZZ+'" pathLength="1" stroke="#fff" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/></mask>'+(h.img.s?'<clipPath id="cl'+i+'"><rect x="0" y="0" width="115" height="100"/></clipPath>':'')+'</defs><g class="sk" mask="url(#'+m+')">'+sk+'</g><g class="co">'+co+'</g>'+links+'<g class="pen"><image href="img/t_pencil.webp" x="-1.5" y="-27" width="28" height="28"/></g></svg></div>'}
 /* 年表 */
 var H=window.EC_HISTORY||[],th='',lastC=-1;
 H.forEach(function(h,i){var c=h.c,e=E[c];
