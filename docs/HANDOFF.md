@@ -82,7 +82,7 @@
 - フォント：見出し＝Yusei Magic（`fonts/ym.woff2`）、本文＝Zen Kaku Gothic New（`fonts/zkg-500/700.woff2`）、英数字＝Quicksand 500（`fonts/qs.woff2`）。どれも google/fonts の raw から取り、文章を変えたら再サブセット（ym は見出しの文字だけ）。
 - 旧デザインのページ（漫画つき）は `ec/manga.html` に移した。新トップの「漫画」から `manga.html#story` へ飛ぶ。
 - 人物・特集の紹介モーダル（#p/id, #f/id）は旧ページと同じJSを使い、見た目だけ明るく変えた。
-- 未完：ChatGPTの画像生成の上限に達したため、鳩のモザイクタイル（o_dove）とランプの静物（o_lamp）は作れなかった。いまは SVG のタイルと、ディダケーの絵で代用。380年の場面の絵（s380）は313年と同じ絵が出たので使っていない（テオドシウスの絵で代用）。
+- 飾りの絵（ChatGPT）：HISTORY帯の左右の鳩のモザイクタイル `img/o_dove.webp`、紹介の帯のランプとパンの静物 `img/o_lamp.webp`（rembgで切り抜き）、380年の場面 `img/s380.webp`（バシリカ）。2026-12-01 に差し替え済み。
 
 ## 次にやること
 - 第一候補だった「初代教会図鑑」は ec/ に骨組みができた（上記）。人物はすべて古代の人なので、肖像権の心配がほぼない。候補は `docs/early_church_list.md`。
