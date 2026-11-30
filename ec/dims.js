@@ -1,0 +1,2 @@
+// 人物の切り抜きの横÷縦（年表の絵の配置に使う）
+window.EC_AR={"gregoryt":0.552,"gregoryny":0.405,"gregoryn":0.388,"clement":0.455,"ambrose":0.431,"perpetua":0.605,"irenaeus":0.414,"laurence":0.456,"ignatius":0.406,"alban":0.423,"pachomius":0.58,"basil":0.411,"tertullian":0.47,"helena":0.4,"cyprian":0.556,"eusebius":0.412,"didache":1.58,"justin":0.537,"origen":0.375,"agnes":0.364,"arius":0.463,"macrina":0.389,"athanasius":0.405,"blandina":0.338,"constantine":0.594,"antony":0.444,"polycarp":0.4,"clementa":0.58,"augustine":0.767};
