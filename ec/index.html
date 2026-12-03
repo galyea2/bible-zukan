@@ -6,8 +6,8 @@
 <title>初代教会のはなし | 聖書図鑑 Vol.3</title>
 <meta name="description" content="使徒たちのあと、キリスト教がローマ帝国の宗教になる380年まで。初代教会のあゆみと人々を、年表でたどる絵本のような図鑑。">
 <style>
-@font-face{font-family:'ZKG';src:url(fonts/zkg-500.woff2?v=2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'ZKG';src:url(fonts/zkg-700.woff2?v=2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'ZKG';src:url(fonts/zkg-500.woff2?v=3) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'ZKG';src:url(fonts/zkg-700.woff2?v=3) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'YM';src:url(fonts/ym.woff2?v=1) format('woff2');font-display:swap}
 @font-face{font-family:'SMB1';src:url(fonts/smb1-700.woff2?v=6) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'PFS';src:url(fonts/pfs.woff2) format('woff2');font-display:swap}
@@ -69,11 +69,39 @@ button{font-family:inherit}
 .gp:hover{transform:translateY(-8px);z-index:9}.gp:hover .nm{opacity:1;transform:translate(-50%,0)}
 .gp.gin{animation:gpin .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes gpin{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-.kvhint{position:absolute;right:24px;bottom:18px;z-index:4;font-size:11.5px;padding:4px 14px;border-radius:20px;background:rgba(255,250,240,.9);border:1px solid #c9ab85}
+.kvhint{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:4;font-size:11.5px;padding:4px 14px;border-radius:20px;background:rgba(255,250,240,.9);border:1px solid #c9ab85}
 .kvdown{position:absolute;left:24px;bottom:18px;z-index:4;font-family:'QS';font-size:11px;letter-spacing:.24em;color:#6b4a32;writing-mode:vertical-rl;padding-bottom:46px}
 .kvdown::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:40px;background:#6b4a32;animation:drip 2s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:900px){#kv{height:auto;padding-bottom:20px;--u:.76vw}.grp{position:relative;height:calc(var(--u)*62);margin-top:20px}.kvttl{position:relative;top:auto;padding:calc(var(--hd) + 26px) 0 22px;background:linear-gradient(180deg,rgba(255,249,236,.96) 75%,rgba(255,249,236,0))}.kvlead{font-size:12px;padding:0 20px}.kvvol i{width:34px}.kvhint{position:relative;right:auto;bottom:auto;display:table;margin:12px auto 0;font-size:10.5px}.kvdown{display:none}.gp .nm{font-size:10px;padding:2px 8px}}
+@media (max-width:900px){#kv{height:auto;padding-bottom:20px;--u:.76vw}.grp{position:relative;height:calc(var(--u)*62);margin-top:20px}.kvttl{position:relative;top:auto;padding:calc(var(--hd) + 26px) 0 22px;background:linear-gradient(180deg,rgba(255,249,236,.96) 75%,rgba(255,249,236,0))}.kvlead{font-size:12px;padding:0 20px}.kvvol i{width:34px}.kvhint{position:relative;left:auto;transform:none;bottom:auto;display:table;margin:12px auto 0;font-size:10.5px}.kvdown{display:none}.gp .nm{font-size:10px;padding:2px 8px}}
+/* 音声ガイド */
+.gstart{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:9px 22px 9px 12px;border-radius:40px;background:#3b2416;color:#fdf3df;font-size:14px;font-weight:700;letter-spacing:.06em;box-shadow:0 4px 14px rgba(60,30,10,.25);cursor:pointer;border:0;transition:.25s}
+.gstart:hover{transform:translateY(-2px)}
+.gstart i,.gbar .pp i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f3c47c}
+.gstart i::before{content:"";border-left:10px solid #3b2416;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.gfab{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:8px;padding:10px 18px 10px 12px;border-radius:40px;border:0;background:#3b2416;color:#fdf3df;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(60,30,10,.3);cursor:pointer;transition:.3s}
+.gfab svg{width:22px;height:22px}
+body.gon .gfab{opacity:0;pointer-events:none;transform:translateY(20px)}
+.gbar{position:fixed;left:50%;bottom:14px;z-index:75;width:min(760px,calc(100% - 20px));transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.2,.8,.2,1);border-radius:22px;background:rgba(59,36,22,.96);color:#fdf3df;box-shadow:0 12px 34px rgba(40,20,5,.35);padding:12px 16px 12px}
+body.gon .gbar{transform:translate(-50%,0)}
+.gcap{font-size:14.5px;line-height:1.85;letter-spacing:.04em;min-height:2.6em;max-height:5.6em;overflow:hidden;padding:2px 4px 10px;border-bottom:1px solid rgba(253,243,223,.18)}
+.gcap small{display:block;font-family:'QS';font-size:10.5px;letter-spacing:.2em;color:#f3c47c;margin-bottom:2px}
+.gctl{display:flex;align-items:center;gap:10px;padding-top:10px}
+.gctl button{border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:13px}
+.gctl button:hover{background:rgba(253,243,223,.12)}
+.gctl .pp{width:40px;height:40px}
+.gctl .pp i{width:38px;height:38px}
+.gctl .pp i::before{content:"";border-left:11px solid #3b2416;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.gbar.playing .pp i::before{border:0;width:12px;height:13px;margin:0;background:linear-gradient(90deg,#3b2416 0 4px,transparent 4px 8px,#3b2416 8px)}
+.gctl svg{width:18px;height:18px;fill:currentColor}
+.gprog{flex:1;height:6px;border-radius:4px;background:rgba(253,243,223,.2);position:relative;cursor:pointer}
+.gprog b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#f3c47c;width:0}
+.gnum{font-family:'QS';font-size:11.5px;letter-spacing:.06em;min-width:52px;text-align:right;opacity:.85}
+.gctl .sp{width:auto;padding:0 10px;border-radius:14px;font-family:'QS';font-size:12px;border:1px solid rgba(253,243,223,.35)}
+.gnow{outline:3px solid rgba(243,196,124,.0);box-shadow:0 0 0 0 rgba(243,196,124,.0);transition:box-shadow .6s}
+.ev.gnow{background:linear-gradient(90deg,rgba(243,196,124,.22),rgba(243,196,124,0) 70%);border-radius:24px}
+.chap.gnow{box-shadow:0 0 0 4px rgba(243,196,124,.6)}
+@media (max-width:900px){.gcap{font-size:13px}.gfab{right:12px;bottom:12px;padding:9px 14px 9px 10px;font-size:12px}.gbar{padding:10px 12px}.gctl{gap:6px}}
 /* intro band */
 #intro{position:relative;background:var(--teal);color:#fff;border-radius:64px 64px 0 0;padding:120px 6vw 150px;overflow:hidden}
 .scal{position:absolute;left:0;right:0;height:58px;background:radial-gradient(circle at 50% 100%,var(--teal3) 0 33px,var(--teal2) 33px 36px,transparent 37px) 0 0/84px 58px repeat-x,radial-gradient(circle at 50% 50%,var(--mustard) 0 5px,transparent 6px) 42px 30px/84px 58px repeat-x}
@@ -340,6 +368,7 @@ footer small{display:block;margin-top:24px;font-size:11px;opacity:.75}
   <h1>聖書図鑑</h1>
   <div class="kvvol"><i></i>Vol.3<b>初代教会</b><i></i></div>
   <p class="kvlead">使徒たちのあと、迫害の中でも信仰を手わたしてきた人々。<br>380年、キリスト教がローマ帝国の宗教になるまで。</p>
+  <button class="gstart" type="button" data-gstart><i></i>音声ガイドで聞く（約9分）</button>
  </div>
  <div class="grp" id="grp"></div>
  <div class="kvhint">人物をえらぶと紹介がひらきます</div>
@@ -373,9 +402,12 @@ footer small{display:block;margin-top:24px;font-size:11px;opacity:.75}
  <div class="logo">聖書図鑑<span>VOL.3 EARLY CHURCH</span></div>
  <div class="vols"><a href="https://galyea2.github.io/bible-zukan/" target="_blank" rel="noopener">Vol.1 旧約聖書 ↗</a><a href="https://galyea2.github.io/bible-zukan/nt/" target="_blank" rel="noopener">Vol.2 新約聖書 ↗</a></div>
  <p>聖書のあとの時代の人々の生涯には、たしかな記録と、後の時代の伝承がまじっています。伝承が多い人には「伝承が多い人物」のしるしをつけました。年は「〜ごろ」のものが多く、本によって数年ちがうことがあります。紹介の「ことば」は、昔の人の文章をこの図鑑のためにやさしく訳したもの（意訳）です。</p>
- <small>© 聖書図鑑 有志制作</small>
+ <small>音声ガイドの声は、無料の音声合成 Kokoro-82M（Apache License 2.0）で作りました。<br>© 聖書図鑑 有志制作</small>
 </footer>
 
+<button class="gfab" type="button" data-gstart aria-label="音声ガイドを聞く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>音声ガイド</button>
+<div class="gbar" id="gbar" role="region" aria-label="音声ガイド"><div class="gcap" id="gcap" aria-live="polite"><small>AUDIO GUIDE</small><span></span></div><div class="gctl"><button type="button" data-g="prev" aria-label="前へ"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button type="button" class="pp" data-g="pp" aria-label="再生／一時停止"><i></i></button><button type="button" data-g="next" aria-label="次へ"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button><div class="gprog" id="gprog"><b></b></div><span class="gnum" id="gnum">1 / 44</span><button type="button" class="sp" data-g="sp" aria-label="速さ">1.0×</button><button type="button" data-g="x" aria-label="音声ガイドを閉じる">✕</button></div></div>
+<audio id="gaud" preload="auto"></audio>
 <div id="pm" role="dialog" aria-modal="true"><div class="box"></div></div>
 <div id="notice"><div class="box"><b>ようこそ</b>この図鑑の文章や絵は、有志が手づくりしたものです。聖書のあとの時代の人々については、たしかな記録と伝承がまじっています。くわしく知りたいときは、教会などくわしい方にもぜひ聞いてみてください。<br><button>はじめる</button></div></div>
 
@@ -384,6 +416,7 @@ footer small{display:block;margin-top:24px;font-size:11px;opacity:.75}
 <script src="features.js?v=1"></script>
 <script src="history.js?v=2"></script>
 <script src="dims.js?v=1"></script>
+<script src="guide.js?v=1"></script>
 <script>
 (function(){
 var E=EC_ERAS,P=EC_PEOPLE,D=window.EC_DETAIL||{},ROMAN=['I','II','III','IV','V','VI'];
@@ -503,6 +536,29 @@ function drawTick(){var vh=innerHeight;arts.forEach(function(a){var r=a.el.getBo
  a.co.style.opacity=Math.max(0,Math.min(1,(p-.55)/.4));
  if(d>0&&d<1){var L=a.zz.getTotalLength(),pt=a.zz.getPointAtLength(L*d);a.pen.style.transform='translate('+pt.x.toFixed(1)+'px,'+pt.y.toFixed(1)+'px)';a.pen.style.opacity=1}else a.pen.style.opacity=0})}
 var ticking=false;addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){drawTick();ticking=false})}},{passive:true});addEventListener('resize',drawTick);drawTick();
+/* 音声ガイド：上から順にナレーションしながらスクロール */
+(function(){var G=window.EC_GUIDE||[],au=document.getElementById('gaud'),bar=document.getElementById('gbar'),cap=document.querySelector('#gcap span'),num=document.getElementById('gnum'),pb=document.querySelector('#gprog b'),i=0,on=false,rate=1,nowEl=null,pre=new Audio();
+ if(!G.length)return;
+ function src(k){return 'audio/g'+(k<10?'0':'')+k+'.mp3'}
+ function target(t){if(t.indexOf('ev:')===0)return document.querySelectorAll('.ev')[+t.slice(3)];if(t.indexOf('chap:')===0)return document.getElementById(t.slice(5));return document.querySelector(t)}
+ function go(el){if(!el)return;var r=el.getBoundingClientRect(),vh=innerHeight,y;
+  if(el.classList.contains('ev'))y=scrollY+r.top-(innerWidth<900?130:Math.max(150,(vh-r.height)/2));else if(el.classList.contains('chap'))y=scrollY+r.top-200;else y=scrollY+r.top-(el.id==='kv'?0:70);
+  window.scrollTo({top:Math.max(0,y),behavior:'smooth'})}
+ function show(k){var g=G[k];cap.textContent=g.t;num.textContent=(k+1)+' / '+G.length;pb.style.width=(k/G.length*100)+'%';
+  if(nowEl)nowEl.classList.remove('gnow');nowEl=target(g.to);if(nowEl&&(nowEl.classList.contains('ev')||nowEl.classList.contains('chap')))nowEl.classList.add('gnow');go(nowEl)}
+ function play(k){i=Math.max(0,Math.min(G.length-1,k));show(i);au.src=src(i);au.playbackRate=rate;au.play().catch(function(){});if(i+1<G.length){pre.src=src(i+1)}}
+ function start(){document.body.classList.add('gon');on=true;play(i>=G.length-1?0:i)}
+ function stop(){au.pause();document.body.classList.remove('gon');on=false;if(nowEl)nowEl.classList.remove('gnow')}
+ au.addEventListener('play',function(){bar.classList.add('playing')});au.addEventListener('pause',function(){bar.classList.remove('playing')});
+ au.addEventListener('timeupdate',function(){if(au.duration)pb.style.width=((i+au.currentTime/au.duration)/G.length*100)+'%'});
+ au.addEventListener('ended',function(){if(i+1<G.length)setTimeout(function(){if(on)play(i+1)},450);else{pb.style.width='100%';bar.classList.remove('playing')}});
+ document.querySelectorAll('[data-gstart]').forEach(function(b){b.addEventListener('click',start)});
+ bar.addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;var a=b.getAttribute('data-g');
+  if(a==='pp'){au.paused?au.play():au.pause()}else if(a==='prev')play(i-1);else if(a==='next')play(i+1);else if(a==='x')stop();
+  else if(a==='sp'){rate=rate===1?1.25:rate===1.25?.85:1;au.playbackRate=rate;b.textContent=(rate===1?'1.0':rate)+'×'}});
+ document.getElementById('gprog').addEventListener('click',function(e){var r=this.getBoundingClientRect();play(Math.floor((e.clientX-r.left)/r.width*G.length))});
+ addEventListener('keydown',function(e){if(on&&e.key==='Escape'&&!document.getElementById('pm').classList.contains('on'))stop()});
+})();
 /* reveal */
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
