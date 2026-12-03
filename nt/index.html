@@ -401,6 +401,23 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
  .stage{bottom:13%}
  .stage .pc .bub .e{font-size:9px}.stage .pc .bub .j{font-size:10px}
 }
+/* PV「ほむら」 */
+#pvsec{position:relative;z-index:2;padding:90px 20px 40px;text-align:center}
+#pvsec .pvbox{position:relative;width:min(880px,94vw);margin:0 auto;padding:14px;border-radius:14px;background:linear-gradient(180deg,rgba(232,246,243,.14),rgba(10,47,58,.35));border:1px solid rgba(216,196,138,.55);box-shadow:0 18px 50px rgba(0,0,0,.35),0 0 0 6px rgba(216,196,138,.08)}
+#pvsec .scr{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;cursor:pointer}
+#pvsec .scr img,#pvsec .scr video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+#pvsec .play{position:absolute;left:50%;top:50%;width:84px;height:84px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(10,47,58,.45);border:3px solid #fffd;box-shadow:0 0 18px #0006;display:grid;place-items:center;transition:transform .3s cubic-bezier(.175,.885,.32,1.275)}
+#pvsec .play::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid rgba(216,196,138,.8);animation:pvring 1.8s ease-out infinite}
+#pvsec .play b{border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:8px}
+#pvsec .scr:hover .play{transform:translate(-50%,-50%) scale(1.1)}
+@keyframes pvring{0%{transform:scale(1);opacity:1}100%{transform:scale(1.35);opacity:0}}
+#pvsec .pvc{margin:14px 0 0;font-size:14px;letter-spacing:.12em;color:var(--silver)}
+#pvsec .pvb{margin-top:12px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#pvsec .pvb button{font:inherit;font-size:14px;letter-spacing:.1em;padding:9px 22px;border-radius:999px;cursor:pointer;color:var(--ink);background:linear-gradient(180deg,#f4fbfa,#c9e7e3 55%,#a9d3ce);border:1px solid rgba(216,196,138,.8);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+#pvsec .pvb button.fs{background:transparent;color:var(--silver)}
+#pvsec .pvb a.yt{font-size:14px;letter-spacing:.1em;padding:9px 22px;border-radius:999px;color:var(--silver);text-decoration:none;border:1px solid rgba(216,196,138,.8)}
+#pvsec.playing .play,#pvsec.playing [data-pv=play]{display:none}
+@media(max-width:760px){#pvsec{padding:60px 12px 30px}#pvsec .play{width:62px;height:62px}#pvsec .play b{border-left-width:18px;border-top-width:11px;border-bottom-width:11px}}
 </style>
 </head>
 <body>
@@ -411,6 +428,7 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
  <a class="logo" href="#top"><span class="l2">聖書図鑑</span><span class="l3">新約バージョン</span></a>
  <ul>
   <li><a href="#top" class="sc">Top</a></li>
+  <li><a href="#pvsec" class="sc">PV <small>ほむら</small></a></li>
   <li><a href="#story" class="sc">Story <small>はじまり</small></a></li>
   <li><a href="#people" class="sc">People <small>人物</small></a></li>
   <li><a href="#about" class="sc">About <small>この図鑑</small></a></li>
@@ -435,6 +453,15 @@ var hwo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIn
  <img class="olivebr" src="img/olive_branch.webp" alt="">
  <div class="front" data-px="-.12"></div>
  
+</section>
+
+<section id="pvsec">
+ <div class="head rv"><span class="sc">PV</span><span class="ja">ほむら</span></div>
+ <div class="pvbox rv">
+  <div class="scr" role="button" tabindex="0" aria-label="PV「ほむら」を再生"><img src="https://i.ytimg.com/vi/kvf2AVVs7yU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/kvf2AVVs7yU/hqdefault.jpg'" alt="PV「ほむら」 イエスと十二弟子の物語" loading="lazy" decoding="async"><span class="play"><b></b></span></div>
+ </div>
+ <p class="pvc">イエスと十二弟子の物語 ─ 約5分30秒・音が出ます</p>
+ <div class="pvb"><button type="button" data-pv="play">▶ ここで再生</button><button type="button" class="fs" data-pv="fs">⛶ 全画面で見る</button><a class="yt" href="https://youtu.be/kvf2AVVs7yU" target="_blank" rel="noopener">YouTubeで見る</a></div>
 </section>
 
 <section id="story">
@@ -667,6 +694,16 @@ if(HAS.indexOf('parts')>=0){kvDove();var hw=document.querySelector('#story .hous
 tryImg('img/frame.webp',function(s){document.body.style.setProperty('--frameimg','url('+s+')');document.body.classList.add('has-frame')});
 document.querySelectorAll('.eimg>img').forEach(function(im){tryImg(im.getAttribute('data-src'),function(s){im.src=s;var era=im.closest('.era');era.classList.add('has-bg');var st=era.querySelector('.stage'),pcs=era.querySelectorAll('.grid .pc'),n=Math.min(3,pcs.length);for(var i=0;i<n;i++){var pc=pcs[i];pc.classList.remove('rv');var im2=pc.querySelector('img');im2.src=im2.src.replace('_s.webp','.webp');im2.style.setProperty('--sh',hgt(pc.getAttribute('data-id'),0.205,'cqw'));st.appendChild(pc)}})});
 tryImg('img/footer.webp',function(s){document.body.classList.add('has-footer')});
+})();
+</script>
+<script>
+(function(){var sec=document.getElementById('pvsec');if(!sec)return;var sc=sec.querySelector('.scr');
+var YT='kvf2AVVs7yU';
+function start(){var v=sc.querySelector('iframe');if(!v){sc.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+YT+'?autoplay=1&playsinline=1&rel=0" title="PV「ほむら」 イエスと十二弟子の物語" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';v=sc.querySelector('iframe');sc.removeAttribute('role');sc.style.cursor='auto';sec.classList.add('playing')}return v}
+sc.addEventListener('click',function(){if(!sc.querySelector('iframe'))start()});
+sc.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!sc.querySelector('iframe')){e.preventDefault();start()}});
+sec.querySelector('[data-pv=play]').addEventListener('click',start);
+sec.querySelector('[data-pv=fs]').addEventListener('click',function(){var v=start();var f=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(f)try{var r=f.call(v);if(r&&r.then)r.then(function(){try{screen.orientation.lock('landscape').catch(function(){})}catch(_){}}).catch(function(){})}catch(_){}});
 })();
 </script>
 </body>
