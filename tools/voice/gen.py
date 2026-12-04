@@ -2,11 +2,11 @@ import sys,json,os,subprocess,numpy as np,soundfile as sf
 sys.path.insert(0,'/home/claude/vs');sys.path.insert(0,'/home/claude/vg')
 import sbv
 from yomi import apply,d
-P={'tobu':dict(L=1.05,V=1.12),'ueda':dict(L=1.0,V=1.06),'suma':dict(L=1.07,V=1.13,S=0.45)}
+P={'tobu':dict(L=1.05,V=1.12),'ueda':dict(L=1.0,V=1.06),'suma':dict(L=1.07,V=1.13,S=0.45),'sakaki':dict(L=1.0,V=1.06,S=0.3,K=dict(intonation_scale=1.15,assist_text='皆さま、こんにちは。ただいまより、合唱コンクールを始めます。最初に歌うのは、三年一組の皆さんです。',use_assist_text=True,assist_text_weight=0.6))}
 voice=sys.argv[1]; only=sys.argv[2:] 
 m=sbv.load(voice); pr=P[voice]; OUT=os.environ.get('OUT','out');os.makedirs(OUT,exist_ok=True)
 def say(t,L):
-    sr,a=m.infer(text=apply(t),length=L,sdp_ratio=pr.get('S',0.25),noise=0.6,noise_w=0.8,style="Neutral")
+    sr,a=m.infer(text=apply(t),length=L,sdp_ratio=pr.get('S',0.25),noise=0.6,noise_w=0.8,style="Neutral",**pr.get("K",{}))
     return sr,a.astype(np.float32)/32768
 for key,job in d['jobs'].items():
     if only and key not in only: continue

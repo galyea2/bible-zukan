@@ -44,7 +44,7 @@
 
 ## 新約サイト（nt/）の構成
 - 人物56人：`data.js`（NT_PEOPLE ほか）と `detail.js` / `detail2.js`（NT_DETAIL）。
-- 音声：Style-Bert-VITS2（声「月見山須磨」、itoolsjp/Style-Bert-VITS2-Voice-Assets）。ファイルは `media/v_{id}.mp3` と `.json`（7区切りの開始秒）。2026-12-04 に jvnv-M1 → 上田菅平 → 月見山須磨（女性）に差しかえ。
+- 音声：Style-Bert-VITS2（声「千曲川さかき」、itoolsjp/Style-Bert-VITS2-Voice-Assets）。ファイルは `media/v_{id}.mp3` と `.json`（7区切りの開始秒）。2026-12-04 に jvnv-M1 → 上田菅平 → 月見山須磨 → 千曲川さかき（明るい女性・アナウンス風）に差しかえ。
 - KV：5人（ヨハネ・ペテロ・イエス・ステパノ・パウロ）。鳩のアニメーションと五旬節の風・金色のオーラ付き。
 
 ## 初代教会サイト（ec/・Vol.3）※2026-11-29 骨組みを作成
@@ -104,8 +104,8 @@
 - 偉人は聖書の人物と違って歴史上の事実（年・できごと）が多いので、生没年や事績は Web で裏取りしてから書く。
 
 ## 音声の声（2026-12-04 作り直し）
-- 旧約（`media/voice_*.mp3/json`・ツアー含む）も新約（`nt/media/v_*`）も「月見山須磨」（落ち着いた低めの女性）。ユーザーの希望＝「女性の落ち着いた声で温かみがあり、聖書が親しみやすく思えるナレーション」。設定 length 1.07・聖句 1.13・sdp_ratio 0.45（`gen.py suma`、出力は環境変数 OUT）。男性版（東部湯の丸・上田菅平）も gen.py に残してある。どちらも Style-Bert-VITS2 2.7 JP-Extra、HuggingFace `itoolsjp/Style-Bert-VITS2-Voice-Assets`（実在の人の声を使わない合成音声。個人・商用可、激しい政治・宗教の宣伝は禁止）。
+- 旧約（`media/voice_*.mp3/json`・ツアー含む）も新約（`nt/media/v_*`）も「千曲川さかき」（明るく若い女性）。ユーザーの希望＝「明るく元気で、ナレーションに相応しい声。合唱コンクールのアナウンスの声質」。設定 length 1.0・聖句 1.06・sdp 0.3・intonation 1.15、アナウンス調の文を assist_text（重み0.6）に入れて読ませる（`gen.py sakaki`、出力は環境変数 OUT）。前の案（月見山須磨＝落ち着いた女性 `gen.py suma`）も残してある。男性版（東部湯の丸・上田菅平）も gen.py に残してある。どちらも Style-Bert-VITS2 2.7 JP-Extra、HuggingFace `itoolsjp/Style-Bert-VITS2-Voice-Assets`（実在の人の声を使わない合成音声。個人・商用可、激しい政治・宗教の宣伝は禁止）。
 - 作り方：`tools/voice/`。`node export.js` で台本を jobs.json に → `python3 gen.py tobu` / `gen.py ueda`（出力 out/）。読み方の直しは audio.js の YOMI ＋ `extra.json`（先に適用）。BERT は ku-nlp/deberta-v2-large-japanese-char-wwm（`.float()` が必要）。インストールは `CMAKE_POLICY_VERSION_MINIMUM=3.5 pip install style-bert-vits2`。
 - 速さ：旧約 length 1.05・聖句 1.12、新約 1.0・聖句 1.06。読み方は pyopenjtalk の読みを一覧にして確認、whisper で抜き取り確認。
 - 聞きくらべページ（アーティファクト 91feb6f0-d2f4-4604-b843-2c4dabc2002d）に候補8種の見本あり。
-- キャッシュ対策で旧約は `?v=3`、新約は `?v=4` を付けた。声を作り直したら数字を上げる。
+- キャッシュ対策で旧約は `?v=4`、新約は `?v=5` を付けた。声を作り直したら数字を上げる。
