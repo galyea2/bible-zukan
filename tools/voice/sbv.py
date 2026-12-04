@@ -5,9 +5,10 @@ from style_bert_vits2.tts_model import TTSModel
 B="/home/claude/voices/bert"
 bert_models.load_model(Languages.JP,B).float(); bert_models.load_tokenizer(Languages.JP,B)
 M={"tobu":"itools/Tobu_Yunomaru/Tobu_Yunomaru","ueda":"itools/Ueda_Kanpei/Ueda_Kanpei","suma":"itools/Tsukimiyama_Suma/Tsukimiyama_Suma","toku":"itools/Sakura_Tokujiro/Sakura_Tokujiro",
- "m1":"jvnv/jvnv-M1-jp/jvnv-M1-jp_e158_s14000","m2":"jvnv/jvnv-M2-jp/jvnv-M2-jp_e159_s17000","f2":"jvnv/jvnv-F2-jp/jvnv-F2_e166_s20000"}
+ "m1":"jvnv/jvnv-M1-jp/jvnv-M1-jp_e158_s14000","m2":"jvnv/jvnv-M2-jp/jvnv-M2-jp_e159_s17000","f2":"jvnv/jvnv-F2-jp/jvnv-F2_e166_s20000","f1":"jvnv/jvnv-F1-jp/jvnv-F1-jp_e160_s14000","lux":"lux/Lux_e100_s21300"}
 def load(k):
     p="/home/claude/voices/"+M[k]; d=os.path.dirname(p)
+    if k=="lux": d="/home/claude/voices/lux"
     return TTSModel(model_path=p+".safetensors",config_path=d+"/config.json",style_vec_path=d+"/style_vectors.npy",device="cpu")
 if __name__=="__main__":
     text=open(sys.argv[1]).read().strip().split("\n")
