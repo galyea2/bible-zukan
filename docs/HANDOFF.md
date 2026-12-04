@@ -44,7 +44,7 @@
 
 ## 新約サイト（nt/）の構成
 - 人物56人：`data.js`（NT_PEOPLE ほか）と `detail.js` / `detail2.js`（NT_DETAIL）。
-- 音声：Style-Bert-VITS2（jvnv-M1-jp、CC BY-SA 4.0）。ファイルは `media/v_{id}.mp3` と `.json`。
+- 音声：Style-Bert-VITS2（声「上田菅平」、itoolsjp/Style-Bert-VITS2-Voice-Assets）。ファイルは `media/v_{id}.mp3` と `.json`（7区切りの開始秒）。2026-12-04 に jvnv-M1 から差しかえ。
 - KV：5人（ヨハネ・ペテロ・イエス・ステパノ・パウロ）。鳩のアニメーションと五旬節の風・金色のオーラ付き。
 
 ## 初代教会サイト（ec/・Vol.3）※2026-11-29 骨組みを作成
@@ -102,3 +102,10 @@
 - その先の候補として「クリスチャンの偉人図鑑」（全時代）。候補は `docs/christian_figures_list.md`。20世紀の人物は肖像・パブリシティ権に注意（キング牧師の遺族管理、マザー・テレサのサリー商標など）。写真は参考にしない。
 - 旧約・新約と同じ世界観（水彩・羊皮紙・木の看板・オリーブ）で作り、Vol.3 として両サイトからつなぐ想定。
 - 偉人は聖書の人物と違って歴史上の事実（年・できごと）が多いので、生没年や事績は Web で裏取りしてから書く。
+
+## 音声の声（2026-12-04 作り直し）
+- 旧約（`media/voice_*.mp3/json`・ツアー含む）＝「東部湯の丸」（低く落ち着いた中年男性）、新約（`nt/media/v_*`）＝「上田菅平」（落ち着いた若い男性）。どちらも Style-Bert-VITS2 2.7 JP-Extra、HuggingFace `itoolsjp/Style-Bert-VITS2-Voice-Assets`（実在の人の声を使わない合成音声。個人・商用可、激しい政治・宗教の宣伝は禁止）。
+- 作り方：`tools/voice/`。`node export.js` で台本を jobs.json に → `python3 gen.py tobu` / `gen.py ueda`（出力 out/）。読み方の直しは audio.js の YOMI ＋ `extra.json`（先に適用）。BERT は ku-nlp/deberta-v2-large-japanese-char-wwm（`.float()` が必要）。インストールは `CMAKE_POLICY_VERSION_MINIMUM=3.5 pip install style-bert-vits2`。
+- 速さ：旧約 length 1.05・聖句 1.12、新約 1.0・聖句 1.06。読み方は pyopenjtalk の読みを一覧にして確認、whisper で抜き取り確認。
+- 聞きくらべページ（アーティファクト 91feb6f0-d2f4-4604-b843-2c4dabc2002d）に候補8種の見本あり。
+- キャッシュ対策で旧約は `?v=2`、新約は `?v=3` を付けた。声を作り直したら数字を上げる。
