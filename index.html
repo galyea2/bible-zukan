@@ -1370,11 +1370,11 @@ function audioBox(p){const S=window.SCRIPTS&&SCRIPTS[p.id];if(!S)return'';const 
   return `<section class="sec2 alt"><div class="wrap"><h2><span>音声で学ぶ</span></h2><div class="au" id="au">
   <div class="autop"><button class="aupl" id="aupl" aria-label="再生">▶</button><div class="auti"><b>${esc(p.n.replace(/（.*）/,''))}のお話を聞く</b><small>約5分・聖書のことばは口語訳</small><div class="aubr"><i id="aubar"></i></div></div></div>
   <div class="auchs" id="auch">${chs}</div><div class="autr" id="autr">${tr}</div>
-  <div class="auopt">${auHasFile(p.id)?`<label>はやさ <select id="aurate"><option value=".85">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.15">はやめ</option></select></label><audio id="auel" preload="none" src="media/voice_${p.id}.mp3?v=4"></audio>`:TTS?`<label>はやさ <select id="aurate"><option value=".85">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.15">はやめ</option></select></label><label>声 <select id="auvoice"></select></label>`:''}</div>
+  <div class="auopt">${auHasFile(p.id)?`<label>はやさ <select id="aurate"><option value=".85">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.15">はやめ</option></select></label><audio id="auel" preload="none" src="media/voice_${p.id}.mp3?v=5"></audio>`:TTS?`<label>はやさ <select id="aurate"><option value=".85">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.15">はやめ</option></select></label><label>声 <select id="auvoice"></select></label>`:''}</div>
   <p class="aunt">${auHasFile(p.id)?'AIの音声（Style-Bert-VITS2・千曲川さかき）で読んでいます。':TTS?'お使いのスマホ・パソコンの読み上げ機能で読んでいます（無料）。声や読み方は端末によって変わります。':'この端末は読み上げ機能に対応していません。下の文を読んでみてください。'}</p></div></div></section>`}
 function auHasFile(id){return (window.VOICE_FILES||[]).includes(id)}
 function auFileInit(p){const a=document.getElementById('auel'),pl=document.getElementById('aupl'),box=document.getElementById('au');AU.file=a;AU.marks=null;AU.blob=null;AU.ok=0;
-  fetch(`media/voice_${p.id}.json?v=4`).then(r=>r.json()).then(m=>{AU.marks=m}).catch(()=>{});
+  fetch(`media/voice_${p.id}.json?v=5`).then(r=>r.json()).then(m=>{AU.marks=m}).catch(()=>{});
   // 音声全体を先に読み込んでから再生（どのサーバーでも正しい位置へ飛べるように）
   const ready=()=>AU.blob||(AU.blob=fetch(a.getAttribute('src')).then(r=>r.blob()).then(b=>{const t=a.currentTime,rate=a.playbackRate;a.src=URL.createObjectURL(b);a.playbackRate=rate;return new Promise(res=>{a.addEventListener('loadedmetadata',()=>{a.currentTime=t;res()},{once:true});a.load()})}).catch(()=>{}));
   const at=(sec)=>{AU.user=1;if(AU.ok){if(sec!=null)a.currentTime=sec;else if(a.ended)a.currentTime=0;a.play();return}
@@ -1383,7 +1383,7 @@ function auFileInit(p){const a=document.getElementById('auel'),pl=document.getEl
   a.ontimeupdate=sync;a.onseeked=sync;a.onplay=()=>{if(!AU.user){a.pause();return}AU.user=0;AU.on=true;auMark()};a.onpause=()=>{AU.on=false;auMark()};a.onended=()=>{AU.on=false;AU.user=0;auMark()};
   pl.onclick=()=>{a.paused?at(null):a.pause()};
   document.getElementById('aurate').onchange=e=>{a.playbackRate=+e.target.value};
-  box.querySelectorAll('[data-j]').forEach(el=>el.onclick=()=>{const j=+el.dataset.j;const go=()=>{const s=AU.marks?AU.marks[j]:null;if(s==null)return;AU.i=j;auMark();at(s+0.01)};if(AU.marks)go();else fetch(`media/voice_${p.id}.json?v=4`).then(r=>r.json()).then(m=>{AU.marks=m;go()})});auMark()}
+  box.querySelectorAll('[data-j]').forEach(el=>el.onclick=()=>{const j=+el.dataset.j;const go=()=>{const s=AU.marks?AU.marks[j]:null;if(s==null)return;AU.i=j;auMark();at(s+0.01)};if(AU.marks)go();else fetch(`media/voice_${p.id}.json?v=5`).then(r=>r.json()).then(m=>{AU.marks=m;go()})});auMark()}
 function auInit(p){AU.gen++;if(TTS)speechSynthesis.cancel();AU.on=false;const S=window.SCRIPTS&&SCRIPTS[p.id];const box=document.getElementById('au');if(!S||!box)return;
   AU.items=auParse(S);AU.i=0;AU.s=0;AU.pid=p.id;if(AU.file){try{AU.file.pause()}catch(_){}AU.file=null}if(auHasFile(p.id)){auFileInit(p);return}const pl=document.getElementById('aupl');if(!TTS){pl.disabled=true;pl.style.opacity=.4;return}
   const fill=()=>{const sel=document.getElementById('auvoice');if(!sel)return;const vs=auPick();sel.innerHTML=vs.length?vs.map(v=>`<option${v===AU.voice?' selected':''}>${esc(v.name)}</option>`).join(''):'<option>日本語の声が見つかりません</option>'};
@@ -1425,13 +1425,13 @@ function tourGo(j){const tg=TOUR[j][0];document.querySelectorAll('.row.tourhl').
   const nm=/^era-(\d)$/.exec(tg)?E[+RegExp.$1][0]:byId[tg]?byId[tg].n.replace(/（.*）/,''):tg==='next'?'新約聖書へ':'聖書図鑑';const b=document.querySelector('#tourbar .tt b');if(b)b.textContent=nm}
 function tourStart(){tourStop();const bar=document.createElement('div');bar.id='tourbar';
   bar.innerHTML='<button class="tp" aria-label="一時停止">❚❚</button><div class="tt"><b>聖書図鑑</b><small>音声ツアー（約5分）</small><div class="tb"><i></i></div></div><button class="tx" aria-label="ツアーを終える">×</button>';document.body.appendChild(bar);
-  const a=new Audio();TR.a=a;TR.user=1;fetch('media/voice_tour.json?v=4').then(r=>r.json()).then(m=>{TR.marks=m});
+  const a=new Audio();TR.a=a;TR.user=1;fetch('media/voice_tour.json?v=5').then(r=>r.json()).then(m=>{TR.marks=m});
   const tp=bar.querySelector('.tp');tp.onclick=()=>{if(a.paused){if(a.ended)return;TR.user=1;a.play()}else a.pause()};bar.querySelector('.tx').onclick=()=>{tourStop()};
   a.onplay=()=>{if(!TR.user){a.pause();return}TR.user=0;tp.textContent='❚❚';tp.setAttribute('aria-label','一時停止')};a.onpause=()=>{tp.textContent='▶';tp.setAttribute('aria-label','再生')};
   a.ontimeupdate=()=>{if(!TR.marks||a.muted)return;let j=0;for(let k=0;k<TR.marks.length;k++){if(TR.marks[k]<=a.currentTime+.1)j=k;else break}if(j!==TR.i){TR.i=j;tourGo(j)}bar.querySelector('.tb i').style.width=(a.currentTime/(a.duration||1)*100)+'%'};
   a.onended=()=>{a.onended=a.ontimeupdate=null;tp.textContent='▶';setTimeout(()=>{if(TR.a===a)tourStop()},1500)};
-  tp.textContent='…';a.src='media/voice_tour.mp3?v=4';a.muted=true;TR.user=1;a.play().catch(()=>{});
-  fetch('media/voice_tour.mp3?v=4').then(r=>r.blob()).then(b=>{if(TR.a!==a)return;a.pause();a.src=URL.createObjectURL(b);a.addEventListener('loadedmetadata',()=>{a.currentTime=0;a.muted=false;TR.user=1;TR.i=-1;a.play().catch(()=>{tp.textContent='▶'})},{once:true});a.load()}).catch(()=>{a.muted=false})}
+  tp.textContent='…';a.src='media/voice_tour.mp3?v=5';a.muted=true;TR.user=1;a.play().catch(()=>{});
+  fetch('media/voice_tour.mp3?v=5').then(r=>r.blob()).then(b=>{if(TR.a!==a)return;a.pause();a.src=URL.createObjectURL(b);a.addEventListener('loadedmetadata',()=>{a.currentTime=0;a.muted=false;TR.user=1;TR.i=-1;a.play().catch(()=>{tp.textContent='▶'})},{once:true});a.load()}).catch(()=>{a.muted=false})}
 function person(p){
   const k=P.indexOf(p), prev=P[k-1], next=P[k+1];
   const eps=p.life.map(([img,t,d])=>`<li><div class="bx">${img?`<img src="img/${img.replace(/\.jpg$/,'.webp')}" alt="" loading="lazy" decoding="async">`:''}<div><b>${esc(t)}</b><p>${esc(d)}</p></div></div></li>`).join('');
