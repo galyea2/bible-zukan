@@ -1,5 +1,5 @@
 const R='/home/claude/bible-zukan/';global.window={};
-require(R+'audio.js');require(R+'tour.js');require(R+'nt/data.js');require(R+'nt/detail.js');try{require(R+'nt/detail2.js')}catch(e){}
+require(R+'audio.js');require(R+'audio2.js');require(R+'tour.js');require(R+'nt/data.js');require(R+'nt/detail.js');try{require(R+'nt/detail2.js')}catch(e){}
 const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const sent=t=>(t.match(/[^。！？]+[。！？」』）]*|[^。！？]+$/g)||[t]).map(s=>s.trim()).filter(Boolean);
 const jobs={};

@@ -1071,7 +1071,7 @@ footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color
 <button type="button" id="nok">わかりました</button></div></div>
 <footer><div class="wrap">※人物の絵は、AIを使って描いたイメージです。聖書の時代の人の写真や肖像画は残っていないので、聖書の記事と当時の暮らしをもとに想像して描きました。地図の位置はおおよそです。<br><a class="nlink ntl" href="https://galyea2.github.io/bible-zukan/nt/" target="_blank" rel="noopener">新約バージョン（Vol.2）をひらく ➜</a><br><a class="nlink ntl" href="https://galyea2.github.io/bible-zukan/ec/" target="_blank" rel="noopener">初代教会バージョン（Vol.3）をひらく ➜</a><br><button type="button" class="nlink" id="nopen">この図鑑について（有志による制作です）</button></div></footer>
 
-<script src="data.js"></script><script src="links.js"></script><script src="noah.js"></script><script src="abraham.js"></script><script src="audio.js"></script><script src="tour.js"></script>
+<script src="data.js"></script><script src="links.js"></script><script src="noah.js"></script><script src="abraham.js"></script><script src="audio.js"></script><script src="audio2.js"></script><script src="tour.js"></script>
 <script src="isaac.js"></script>
 <script src="ezekiel.js"></script>
 <script>
@@ -1368,7 +1368,7 @@ function audioBox(p){const S=window.SCRIPTS&&SCRIPTS[p.id];if(!S)return'';const 
   const chs=it.map((o,j)=>o.k==='h'&&o.t!=='はじめに'?`<button data-j="${j}">${esc(o.t.replace(/^物語[０-９0-9]+　/,''))}</button>`:'').join('');
   const tr=it.map((o,j)=>o.k==='h'&&o.t==='はじめに'?'':o.k==='h'?`<p class="h" data-j="${j}">${esc(o.t)}</p>`:o.k==='v'?`<p class="v" data-j="${j}">「${esc(o.t)}」<small>${esc(o.r)}（口語訳）</small></p>`:o.k==='n'?`<p data-j="${j}">${esc(o.t)}</p>`:'').join('');
   return `<section class="sec2 alt"><div class="wrap"><h2><span>音声で学ぶ</span></h2><div class="au" id="au">
-  <div class="autop"><button class="aupl" id="aupl" aria-label="再生">▶</button><div class="auti"><b>${esc(p.n.replace(/（.*）/,''))}のお話を聞く</b><small>約5分・聖書のことばは口語訳</small><div class="aubr"><i id="aubar"></i></div></div></div>
+  <div class="autop"><button class="aupl" id="aupl" aria-label="再生">▶</button><div class="auti"><b>${esc(p.n.replace(/（.*）/,''))}のお話を聞く</b><small>${(window.AU_LEN&&AU_LEN[p.id])||'約5分'}・聖書のことばは口語訳</small><div class="aubr"><i id="aubar"></i></div></div></div>
   <div class="auchs" id="auch">${chs}</div><div class="autr" id="autr">${tr}</div>
   <div class="auopt">${auHasFile(p.id)?`<label>はやさ <select id="aurate"><option value=".85">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.15">はやめ</option></select></label><audio id="auel" preload="none" src="media/voice_${p.id}.mp3?v=6"></audio>`:TTS?`<label>はやさ <select id="aurate"><option value=".85">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.15">はやめ</option></select></label><label>声 <select id="auvoice"></select></label>`:''}</div>
   <p class="aunt">${auHasFile(p.id)?'AIの音声（Irodori-TTS）で読んでいます。':TTS?'お使いのスマホ・パソコンの読み上げ機能で読んでいます（無料）。声や読み方は端末によって変わります。':'この端末は読み上げ機能に対応していません。下の文を読んでみてください。'}</p></div></div></section>`}
