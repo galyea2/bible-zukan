@@ -115,6 +115,17 @@ footer{background:#efe5d2;padding:26px 0 40px;font-size:13px;color:var(--sub);te
  .tl .d{grid-column:2;justify-self:start;margin:4px 0 0}
  .src ul{columns:1}
 }
+#tourbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:12px;background:#fffaf0;border:2px solid var(--ink);border-radius:999px;padding:8px 10px 8px 8px;box-shadow:0 6px 20px rgba(15,22,48,.35);width:min(520px,calc(100vw - 24px))}
+#tourbar .tp{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--terra);color:#fff;font-size:18px;cursor:pointer;padding:0}
+#tourbar .tt{flex:1;min-width:0;line-height:1.35}
+#tourbar .tt b{display:block;font-family:'YM','ZKG',sans-serif;font-weight:400;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tourbar .tt small{font-size:11px;color:var(--sub)}
+#tourbar .tb{height:5px;border-radius:3px;background:#eadcc4;margin-top:4px;overflow:hidden}#tourbar .tb i{display:block;height:100%;width:0;background:var(--terra)}
+#tourbar .tx{flex:none;border:0;background:none;font-size:22px;cursor:pointer;color:var(--sub);padding:4px 8px}
+.ch.tourhl .pic{box-shadow:0 0 0 5px var(--gold),0 14px 40px rgba(46,34,24,.25)}
+.kvtour{display:inline-flex;align-items:center;gap:10px;margin:22px auto 0;padding:9px 20px 9px 10px;border-radius:999px;background:rgba(255,250,240,.95);border:0;font-size:14px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35);font-family:inherit;color:var(--ink)}
+.kvtour b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;font-size:12px}
+.kvtour small{color:var(--sub);font-size:11px}
 @media (prefers-reduced-motion:reduce){.kv>img{animation:none}.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
@@ -126,6 +137,7 @@ footer{background:#efe5d2;padding:26px 0 40px;font-size:13px;color:var(--sub);te
   <a href="#days">7日間</a>
   <a href="#timeline">年表</a>
   <a href="#sources">出典</a>
+  <a href="#tour" data-tour="1">音声ツアー</a>
   <a class="vol" href="../">Vol.1 旧約 ↗</a>
  </nav>
 </header>
@@ -137,6 +149,7 @@ footer{background:#efe5d2;padding:26px 0 40px;font-size:13px;color:var(--sub);te
   <h1>宇宙誕生、天地創造</h1>
   <p class="lead">科学が語る138億年の宇宙の歴史と、創世記の「7日」をならべてみると――</p>
   <p class="kvv">はじめに神は天と地とを創造された。<small>創世記1章1節（口語訳）</small></p>
+  <button class="kvtour" data-tour="1"><b>▶</b>音声ツアーで聞く<small>約3分</small></button>
  </div>
  <div class="scroll">SCROLL</div>
 </section>
@@ -179,6 +192,7 @@ footer{background:#efe5d2;padding:26px 0 40px;font-size:13px;color:var(--sub);te
 </footer>
 
 <script src="data.js?v=1"></script>
+<script src="tour.js?v=1"></script>
 <script>
 (function(){
  const $=s=>document.querySelector(s);
@@ -220,6 +234,28 @@ footer{background:#efe5d2;padding:26px 0 40px;font-size:13px;color:var(--sub);te
  // reveal
  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
  document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('on'));
+ /* 音声ツアー */
+ var TR=window.TR={a:null,marks:null,i:-1};
+ document.addEventListener('click',function(e){var c=e.target.closest('[data-tour]');if(!c)return;e.preventDefault();tourStart()});
+ function tourClear(){document.querySelectorAll('.tourhl').forEach(function(r){r.classList.remove('tourhl')})}
+ function tourStop(){if(TR.a){TR.a.pause();TR.a=null}TR.i=-1;var b=document.getElementById('tourbar');if(b)b.remove();tourClear()}
+ function tourGo(j){var tg=TOUR[j][0],el=null,nm='聖書図鑑 天地創造';tourClear();
+  if(tg==='top')el=document.getElementById('top');
+  else if(tg==='timeline'){el=document.getElementById('timeline');nm='138億年の年表'}
+  else if(tg==='next'){el=document.getElementById('sources');nm='ご案内のおわりに'}
+  else{el=document.getElementById(tg);var c=G_CH.filter(function(x){return x.id===tg})[0];if(c)nm=c.day+'　'+c.ttl;if(el)el.classList.add('tourhl')}
+  if(el){var sc=function(){var y=el.getBoundingClientRect().top+scrollY-(tg==='top'?0:70);if(Math.abs(y-scrollY)>8)window.scrollTo({top:y,behavior:'smooth'})};sc();[900,1800].forEach(function(ms){setTimeout(function(){if(TR.i===j)sc()},ms)})}
+  var b=document.querySelector('#tourbar .tt b');if(b)b.textContent=nm}
+ function tourStart(){tourStop();var bar=document.createElement('div');bar.id='tourbar';
+  bar.innerHTML='<button class="tp" aria-label="一時停止">❚❚</button><div class="tt"><b>聖書図鑑 天地創造</b><small>音声ツアー（約3分）</small><div class="tb"><i></i></div></div><button class="tx" aria-label="ツアーを終える">×</button>';document.body.appendChild(bar);
+  var a=new Audio();TR.a=a;TR.user=1;fetch('media/voice_tour.json?v=1').then(function(r){return r.json()}).then(function(m){TR.marks=m});
+  var tp=bar.querySelector('.tp');tp.onclick=function(){if(a.paused){if(a.ended)return;TR.user=1;a.play()}else a.pause()};bar.querySelector('.tx').onclick=tourStop;
+  a.onplay=function(){if(!TR.user){a.pause();return}TR.user=0;tp.textContent='❚❚';tp.setAttribute('aria-label','一時停止')};a.onpause=function(){tp.textContent='▶';tp.setAttribute('aria-label','再生')};
+  a.ontimeupdate=function(){if(!TR.marks||a.muted)return;var j=0;for(var k=0;k<TR.marks.length;k++){if(TR.marks[k]<=a.currentTime+.1)j=k;else break}if(j!==TR.i){TR.i=j;tourGo(j)}bar.querySelector('.tb i').style.width=(a.currentTime/(a.duration||1)*100)+'%'};
+  a.onended=function(){a.onended=a.ontimeupdate=null;tp.textContent='▶';setTimeout(function(){if(TR.a===a)tourStop()},1500)};
+  tp.textContent='…';a.src='media/voice_tour.mp3?v=1';a.muted=true;TR.user=1;a.play().catch(function(){});
+  fetch('media/voice_tour.mp3?v=1').then(function(r){return r.blob()}).then(function(b){if(TR.a!==a)return;a.pause();a.src=URL.createObjectURL(b);a.addEventListener('loadedmetadata',function(){a.currentTime=0;a.muted=false;TR.user=1;TR.i=-1;a.play().catch(function(){tp.textContent='▶'})},{once:true});a.load()}).catch(function(){a.muted=false})}
+ if(location.hash==='#tour'){history.replaceState(null,'',location.pathname);setTimeout(tourStart,400)}
 })();
 </script>
 </body>
