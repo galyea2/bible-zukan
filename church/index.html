@@ -353,7 +353,7 @@ footer small{display:block;margin-top:24px;font-size:11px;opacity:.75}
   <h1>聖書図鑑</h1>
   <div class="kvvol"><i></i>Vol.4<b>中世の教会と宗教改革</b><i></i></div>
   <p class="kvlead">修道院の祈り、大聖堂の光、印刷された聖書。<br>帝国の宗教となった教会が、宗教改革をむかえるまで。</p>
-  <button class="kvtour" data-tour="1"><b>▶</b>音声ツアーで聞く<small>約6分</small></button>
+  <button class="kvtour" data-tour="1"><b>▶</b>音声ツアーで聞く<small>約5分</small></button>
  </div>
  <div class="grp" id="grp"></div>
  <div class="kvhint">人物をえらぶと紹介がひらきます</div>
@@ -524,7 +524,7 @@ function tourGo(j){var tg=TOUR[j][0],el=null,nm='聖書図鑑 Vol.4';tourClear()
  if(el){var sc=function(bh){var off=(tg==='top')?0:(/^c\d$/.test(tg)?150:170);var y=el.getBoundingClientRect().top+scrollY-off;if(Math.abs(y-scrollY)>8)window.scrollTo({top:y,behavior:bh})};sc('smooth');[900,1800].forEach(function(ms){setTimeout(function(){if(TR.i===j)sc('smooth')},ms)})}
  var b=document.querySelector('#tourbar .tt b');if(b)b.textContent=nm}
 function tourStart(){tourStop();closeP();var bar=document.createElement('div');bar.id='tourbar';
- bar.innerHTML='<button class="tp" aria-label="一時停止">❚❚</button><div class="tt"><b>聖書図鑑 Vol.4</b><small>音声ツアー（約6分）</small><div class="tb"><i></i></div></div><button class="tx" aria-label="ツアーを終える">×</button>';document.body.appendChild(bar);
+ bar.innerHTML='<button class="tp" aria-label="一時停止">❚❚</button><div class="tt"><b>聖書図鑑 Vol.4</b><small>音声ツアー（約5分）</small><div class="tb"><i></i></div></div><button class="tx" aria-label="ツアーを終える">×</button>';document.body.appendChild(bar);
  var a=new Audio();TR.a=a;TR.user=1;fetch('media/voice_tour.json').then(function(r){return r.json()}).then(function(m){TR.marks=m});
  var tp=bar.querySelector('.tp');tp.onclick=function(){if(a.paused){if(a.ended)return;TR.user=1;a.play()}else a.pause()};bar.querySelector('.tx').onclick=tourStop;
  a.onplay=function(){if(!TR.user){a.pause();return}TR.user=0;tp.textContent='❚❚';tp.setAttribute('aria-label','一時停止')};a.onpause=function(){tp.textContent='▶';tp.setAttribute('aria-label','再生')};
