@@ -46,7 +46,7 @@ button{font-family:inherit}
 .crumb{padding:6px 5vw 24px;font-size:11px;color:var(--sub)}
 .crumb a{text-decoration:underline;text-underline-offset:3px}
 /* kv: 集合写真 */
-#kv{position:relative;height:max(100svh,660px);overflow:hidden;--u:min(1vh,.56vw);background:url(img/kv_bg.webp) center bottom/cover no-repeat,linear-gradient(180deg,#f9e3c3 0%,#f6d2a8 38%,#efc79a 60%,#e9dcc4 100%)}
+#kv{position:relative;height:max(100svh,660px);overflow:hidden;--u:min(1vh,.56vw);background:url(img/kv_bg.webp) center 30%/cover no-repeat,linear-gradient(180deg,#f9e3c3 0%,#f6d2a8 38%,#efc79a 60%,#e9dcc4 100%);background-blend-mode:multiply}
 .kvsky{position:absolute;inset:0;background:radial-gradient(ellipse 42% 30% at 50% 24%,rgba(255,249,236,.95) 40%,rgba(255,249,236,.6) 70%,transparent 100%);pointer-events:none}
 .kvttl{position:absolute;left:0;right:0;top:calc(var(--hd) + 3.2vh);text-align:center;z-index:3}
 .kvsc{display:block;font-family:'PFS',cursive;font-size:clamp(20px,2.4vw,34px);color:#8a5a36}
@@ -317,6 +317,19 @@ footer small{display:block;margin-top:24px;font-size:11px;opacity:.75}
  #pm h2{font-size:28px}
  #pm .ftl b{display:block}
 }
+.chap .chimg{margin:-8px -14px 16px;border-radius:12px;overflow:hidden}.chap .chimg img{width:100%;display:block;mix-blend-mode:multiply}
+#tourbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:12px;background:#fffaf0;border:2px solid var(--ink);border-radius:999px;padding:8px 10px 8px 8px;box-shadow:0 6px 20px rgba(59,36,22,.25);width:min(520px,calc(100vw - 24px))}
+#tourbar .tp{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--terra);color:#fff;font-size:18px;cursor:pointer;padding:0}
+#tourbar .tt{flex:1;min-width:0;line-height:1.35}
+#tourbar .tt b{display:block;font-family:'YM','ZKG',sans-serif;font-weight:400;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tourbar .tt small{font-size:11px;color:var(--sub)}
+#tourbar .tb{height:5px;border-radius:3px;background:#eadcc4;margin-top:4px;overflow:hidden}#tourbar .tb i{display:block;height:100%;width:0;background:var(--terra)}
+#tourbar .tx{flex:none;border:0;background:none;font-size:22px;cursor:pointer;color:var(--sub);padding:4px 8px}
+.ev.tourhl .art{filter:drop-shadow(0 0 16px #ffd98a)}.ev.tourhl ul{background:rgba(255,236,190,.55);border-radius:12px;box-shadow:0 0 0 8px rgba(255,236,190,.55);transition:background .4s}
+.chap.tourhl{box-shadow:0 0 0 4px var(--terra),0 8px 24px rgba(59,36,22,.2)}
+.kvtour{display:inline-flex;align-items:center;gap:10px;margin:16px auto 0;padding:9px 20px 9px 10px;border-radius:999px;background:#fffaf0;border:2px solid var(--ink);font-size:14px;cursor:pointer;box-shadow:0 4px 12px rgba(59,36,22,.18);font-family:inherit;color:var(--ink)}
+.kvtour b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;font-size:12px}
+.kvtour small{color:var(--sub);font-size:11px}
 </style>
 </head>
 <body>
@@ -325,6 +338,7 @@ footer small{display:block;margin-top:24px;font-size:11px;opacity:.75}
  <nav>
   <a href="#history">あゆみ<small>HISTORY</small></a>
   <a href="#people">人物<small>PEOPLE</small></a>
+  <a href="#tour" data-tour="1">音声<small>TOUR</small></a>
   <a class="vol" href="https://galyea2.github.io/bible-zukan/" target="_blank" rel="noopener">Vol.1 旧約</a>
   <a class="vol" href="https://galyea2.github.io/bible-zukan/nt/" target="_blank" rel="noopener">Vol.2 新約</a>
   <a class="vol" href="https://galyea2.github.io/bible-zukan/ec/" target="_blank" rel="noopener">Vol.3 初代教会</a>
@@ -339,6 +353,7 @@ footer small{display:block;margin-top:24px;font-size:11px;opacity:.75}
   <h1>聖書図鑑</h1>
   <div class="kvvol"><i></i>Vol.4<b>中世の教会と宗教改革</b><i></i></div>
   <p class="kvlead">修道院の祈り、大聖堂の光、印刷された聖書。<br>帝国の宗教となった教会が、宗教改革をむかえるまで。</p>
+  <button class="kvtour" data-tour="1"><b>▶</b>音声ツアーで聞く<small>約6分</small></button>
  </div>
  <div class="grp" id="grp"></div>
  <div class="kvhint">人物をえらぶと紹介がひらきます</div>
@@ -376,11 +391,12 @@ footer small{display:block;margin-top:24px;font-size:11px;opacity:.75}
 <div id="pm" role="dialog" aria-modal="true"><div class="box"></div></div>
 <div id="notice"><div class="box"><b>ようこそ</b>この図鑑の文章や絵は、有志が手づくりしたものです。聖書のあとの時代の人々については、たしかな記録と伝承がまじっています。くわしく知りたいときは、教会などくわしい方にもぜひ聞いてみてください。<br><button>はじめる</button></div></div>
 
-<script src="data.js?v=4"></script>
-<script src="detail.js?v=3"></script>
+<script src="data.js?v=549917"></script>
+<script src="detail.js?v=549917"></script>
 <script src="features.js?v=1"></script>
-<script src="history.js?v=2"></script>
-<script src="dims.js?v=1"></script>
+<script src="history.js?v=549917"></script>
+<script src="tour.js?v=1"></script>
+<script src="dims.js?v=545983"></script>
 <script>
 (function(){
 var E=EC_ERAS,P=EC_PEOPLE,D=window.EC_DETAIL||{},ROMAN=['I','II','III','IV','V','VI','VII'];
@@ -417,7 +433,7 @@ function drawArt(h,i,c){if(!h.img)return '';var L='',k='img/k/',m='mk'+i,ims=[];
 /* 年表 */
 var H=window.EC_HISTORY||[],th='',lastC=-1;
 H.forEach(function(h,i){var c=h.c,e=E[c];
- if(c!==lastC){lastC=c;th+='<div class="chap rv" id="'+e.id+'" style="--c:'+CC[c]+'"><span class="no qs">CHAPTER '+ROMAN[c]+'</span><h3>'+e.ja+'<small>'+e.yr+'</small></h3><p>'+e.txt+'</p></div>'}
+ if(c!==lastC){lastC=c;th+='<div class="chap rv" id="'+e.id+'" style="--c:'+CC[c]+'">'+((window.EC_HASCH||[]).indexOf(e.id)>=0?'<div class="chimg"><img src="img/ch_'+e.id+'.webp" alt="" loading="lazy"></div>':'')+'<span class="no qs">CHAPTER '+ROMAN[c]+'</span><h3>'+e.ja+'<small>'+e.yr+'</small></h3><p>'+e.txt+'</p></div>'}
  var art=drawArt(h,i,c);
  var chips=(h.ppl||[]).map(function(id){var p=byId[id];return p?'<a class="chip" href="'+href(id)+'"'+tgt(id)+'><img src="'+img(id,1)+'" alt="">'+p.n+'</a>':''}).join('');
  th+='<div class="ev'+(h.key?' key':'')+'" style="--c:'+CC[c]+'" data-c="'+c+'"><div class="rv"><div class="yr"><b>'+h.y+'<small>'+(h.g==='年代'?'年代':(h.g&&h.g.charAt(0)==='〜')?h.g+'年':'年'+(h.g||''))+'</small></b><span class="flw">'+FLOWER.replace('VAR',CB[c])+'<span>第'+(c+1)+'章</span></span></div><ul>'+h.t.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'+(chips?'<div class="chips">'+chips+'</div>':'')+'</div>'+art+'</div>'});
@@ -448,7 +464,7 @@ function openP(id){
  if(!d){box.className='box';box.innerHTML=x+'<div class="fig"><img src="'+img(p.id)+'" alt="'+p.n+'"></div><div class="tx">'+head+'<p class="soon">'+(p.doc?'この資料のコラムは準備中です。':'くわしい紹介文は準備中です。')+'</p>'+nav+'</div>'}
  else{box.className='box rich';
   var h=x+'<div class="top"><div class="fig"><img src="'+img(p.id)+'" alt="'+p.n+'"></div><div class="tx">'+head+'</div></div>';
-  if(d.q)h+='<div class="verse"><span class="vs sc">Words</span><div class="vq">「'+d.q+'」</div><span class="vr">'+d.qr+'</span></div>';
+  if(d.q)h+='<div class="verse"><span class="vs sc">Words</span>'+(d.qimg?'<img class="qimg" src="img/'+d.qimg+'.webp" alt="" style="display:block;width:min(360px,80%);margin:6px auto 12px">':'')+'<div class="vq">「'+d.q+'」</div><span class="vr">'+d.qr+'</span></div>';
   h+='<div class="sec intro"><h4><span class="sc">Story</span>'+(p.doc?'どんな書物？':'どんな人？')+'</h4>'+d.intro.map(function(t){return '<p>'+t+'</p>'}).join('')+'</div>';
   h+='<div class="sec"><h4><span class="sc">Life</span>あゆみ</h4><ol class="life">'+d.life.map(function(l,i){return '<li data-n="'+(i+1)+'"><b>'+l[0]+'</b><span class="lr">'+l[2]+'</span><p>'+l[1]+'</p></li>'}).join('')+'</ol></div>';
   h+='<div class="sec"><h4><span class="sc">Connections</span>つながり</h4><div class="fam">'+d.fam.map(famLink).join('')+'</div></div>';
@@ -493,6 +509,30 @@ document.querySelectorAll('#hd nav a').forEach(function(a){a.addEventListener('c
 /* notice */
 try{if(!localStorage.getItem('zukan4-notice-seen'))document.getElementById('notice').classList.add('on')}catch(e){}
 document.querySelector('#notice button').onclick=function(){document.getElementById('notice').classList.remove('on');try{localStorage.setItem('zukan4-notice-seen','1')}catch(e){}};
+
+/* 音声ツアー */
+var TR=window.TR={a:null,marks:null,i:-1};
+document.addEventListener('click',function(e){var c=e.target.closest('[data-tour]');if(!c)return;e.preventDefault();document.body.classList.remove('menu');tourStart()});
+function tourClear(){document.querySelectorAll('.tourhl').forEach(function(r){r.classList.remove('tourhl')})}
+function tourStop(){if(TR.a){TR.a.pause();TR.a=null}TR.i=-1;var b=document.getElementById('tourbar');if(b)b.remove();tourClear()}
+function tourGo(j){var tg=TOUR[j][0],el=null,nm='聖書図鑑 Vol.4';tourClear();
+ if(tg==='top')el=document.getElementById('kv');
+ else if(tg==='next'){el=document.getElementById('people');nm='人物図鑑へ'}
+ else if(/^c\d$/.test(tg)){el=document.getElementById(tg);var e=E.filter(function(x){return x.id===tg})[0];if(e)nm='第'+tg.slice(1)+'章　'+e.ja}
+ else{var ch=document.querySelector('.ev .chips a[href="#p/'+tg+'"]');el=ch?ch.closest('.ev'):null;if(byId[tg])nm=byId[tg].n}
+ if(el&&tg!=='top'&&tg!=='next')el.classList.add('tourhl');
+ if(el){var sc=function(bh){var off=(tg==='top')?0:(/^c\d$/.test(tg)?150:170);var y=el.getBoundingClientRect().top+scrollY-off;if(Math.abs(y-scrollY)>8)window.scrollTo({top:y,behavior:bh})};sc('smooth');[900,1800].forEach(function(ms){setTimeout(function(){if(TR.i===j)sc('smooth')},ms)})}
+ var b=document.querySelector('#tourbar .tt b');if(b)b.textContent=nm}
+function tourStart(){tourStop();closeP();var bar=document.createElement('div');bar.id='tourbar';
+ bar.innerHTML='<button class="tp" aria-label="一時停止">❚❚</button><div class="tt"><b>聖書図鑑 Vol.4</b><small>音声ツアー（約6分）</small><div class="tb"><i></i></div></div><button class="tx" aria-label="ツアーを終える">×</button>';document.body.appendChild(bar);
+ var a=new Audio();TR.a=a;TR.user=1;fetch('media/voice_tour.json').then(function(r){return r.json()}).then(function(m){TR.marks=m});
+ var tp=bar.querySelector('.tp');tp.onclick=function(){if(a.paused){if(a.ended)return;TR.user=1;a.play()}else a.pause()};bar.querySelector('.tx').onclick=tourStop;
+ a.onplay=function(){if(!TR.user){a.pause();return}TR.user=0;tp.textContent='❚❚';tp.setAttribute('aria-label','一時停止')};a.onpause=function(){tp.textContent='▶';tp.setAttribute('aria-label','再生')};
+ a.ontimeupdate=function(){if(!TR.marks||a.muted)return;var j=0;for(var k=0;k<TR.marks.length;k++){if(TR.marks[k]<=a.currentTime+.1)j=k;else break}if(j!==TR.i){TR.i=j;tourGo(j)}bar.querySelector('.tb i').style.width=(a.currentTime/(a.duration||1)*100)+'%'};
+ a.onended=function(){a.onended=a.ontimeupdate=null;tp.textContent='▶';setTimeout(function(){if(TR.a===a)tourStop()},1500)};
+ tp.textContent='…';a.src='media/voice_tour.mp3';a.muted=true;TR.user=1;a.play().catch(function(){});
+ fetch('media/voice_tour.mp3').then(function(r){return r.blob()}).then(function(b){if(TR.a!==a)return;a.pause();a.src=URL.createObjectURL(b);a.addEventListener('loadedmetadata',function(){a.currentTime=0;a.muted=false;TR.user=1;TR.i=-1;a.play().catch(function(){tp.textContent='▶'})},{once:true});a.load()}).catch(function(){a.muted=false})}
+if(location.hash==='#tour'){history.replaceState(null,'',location.pathname);setTimeout(tourStart,400)}
 /* スクロールに合わせて描く */
 var arts=[].slice.call(document.querySelectorAll('.art')).map(function(el){var p=el.querySelector('.zz');return {el:el,zz:p,co:el.querySelector('.co'),pen:el.querySelector('.pen'),len:1,last:-1}});
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;

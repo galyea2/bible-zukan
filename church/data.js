@@ -61,7 +61,7 @@ window.EC_PEOPLE=[
 ];
 
 // 届いた切り抜き画像（img/c_*.webp）。ここにない人物は仮の絵（ph_m / ph_f）で表示する。
-window.EC_HASIMG=[];
+window.EC_HASIMG=['leo','patrick','simeon','augustine','justinian','bede','augustinec','columba','gregory','benedict','vladimir','cyrilmethodius','johndamascene','alcuin','charlemagne','boniface','francis','innocent3','bernard','urban2','schism1054','hildegard','julian','catherine','wycliffe','aquinas','dominic','clare','michelangelo','erasmus','savonarola','gutenberg','kempis','hus','calvin','tyndale','zwingli','melanchthon','luther','leo10','teresa','xavier','ignatius','knox','menno'];
 
 // 身長（cm）。集合写真の大きさをそろえるのに使う。
 window.EC_SIZE={
@@ -82,3 +82,9 @@ urban2:'十字軍',bernard:'黙想',hildegard:'緑',innocent3:'権威',francis:'
 wycliffe:'英語聖書',catherine:'手紙',julian:'すべてはよくなる',hus:'真理',kempis:'ならう',
 gutenberg:'印刷',savonarola:'悔い改め',erasmus:'原典',michelangelo:'天井画',leo10:'贖宥状',
 luther:'信仰のみ',melanchthon:'告白',zwingli:'聖書の説教',tyndale:'鋤をひく少年',calvin:'綱要',menno:'平和',knox:'スコットランド',ignatius:'霊操',xavier:'日本へ',teresa:'内なる城'};
+
+// 章のとびらの絵（img/ch_*.webp）
+window.EC_HASCH=['c1','c2','c3','c4','c5','c6','c7'];
+
+// 年表の場面の絵（img/s*.webp）
+window.EC_HASSCENE=['s451','s476','s500','s910','s1099','s1163','s1309','s1378','s1453','s1521','s1545','s1555','s1563'];
