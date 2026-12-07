@@ -42,12 +42,15 @@ h2.sec{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,40px)
 </style>
 </head>
 <body>
+<div id="stars2" aria-hidden="true"></div>
 <header class="hd">
  <a class="logo" href="#top">聖書図鑑　天地創造<i>Genesis</i></a>
  <nav>
   <a href="#about">はじめに</a><a href="#days">七日間</a><a href="#timeline">年表</a><a href="#sources" class="pc">出典</a><a href="#tour" data-tour="1">音声ツアー</a><a href="../" class="pc">Vol.1 旧約 ↗</a>
  </nav>
 </header>
+<div id="prog" aria-hidden="true"></div>
+<div id="era" aria-hidden="true"><b></b><span></span><div class="dots"></div></div>
 
 <style>
 .kv{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:var(--bg)}
@@ -58,8 +61,8 @@ h2.sec{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,40px)
 .kv .lbl{font-size:clamp(16px,1.8vw,20px);color:var(--gold2);text-shadow:0 1px 12px rgba(0,0,0,.9)}
 .kv h1{font-family:var(--serif);font-weight:700;white-space:nowrap;font-size:clamp(28px,8.4vw,84px);letter-spacing:.08em;line-height:1.2;margin:.15em 0 .35em;color:#f6f0e2;text-shadow:0 2px 30px rgba(0,0,0,.5)}
 .kv .line{width:min(420px,60%);margin:0 auto 1.2em;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.kv .lead{font-size:clamp(14px,1.7vw,17px);color:#d9d3c4;margin:0 0 1.4em;letter-spacing:.06em}
-.kv .kvv{font-family:var(--serif);font-size:clamp(17px,2.1vw,23px);color:var(--gold2);letter-spacing:.12em;margin:0}
+.kv .lead{font-size:clamp(11px,3.5vw,17px);white-space:nowrap;color:#d9d3c4;margin:0 0 1.4em;letter-spacing:.04em}
+.kv .kvv{font-family:var(--serif);font-size:clamp(14px,4.6vw,23px);white-space:nowrap;color:var(--gold2);letter-spacing:.08em;margin:0}
 .kv .kvv small{display:block;font-family:var(--sans);font-size:12px;color:var(--sub);letter-spacing:.1em;margin-top:6px}
 .kvtour{display:inline-flex;align-items:center;gap:12px;margin:26px auto 0;padding:10px 22px 10px 10px;border-radius:999px;background:transparent;border:1px solid var(--gold);font:inherit;font-size:14px;letter-spacing:.08em;color:var(--ink);cursor:pointer;transition:background .3s}
 .kvtour:hover{background:rgba(200,169,107,.14)}
@@ -96,7 +99,7 @@ h2.sec{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,40px)
 .steps li{position:relative;padding:34px 14px 0 0;font-size:14px;line-height:1.75;color:#cfc9ba}
 .steps li:before{content:'';position:absolute;left:0;top:4px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--gold)}
 .steps li.bib:before{background:var(--gold);box-shadow:0 0 12px var(--gold)}
-.steps .y{display:block;font-family:var(--latin);font-size:30px;line-height:1;color:var(--gold2);margin-bottom:8px;font-weight:600}
+.steps .y{display:block;font-family:var(--serif);font-size:24px;line-height:1.2;color:var(--gold2);margin-bottom:6px;font-variant-numeric:lining-nums;letter-spacing:.04em}
 .steps li.bib .y{font-family:var(--serif);font-size:19px;line-height:1.5}
 .hook .wrapup{font-family:var(--serif);font-size:clamp(17px,2.1vw,22px);line-height:1.9;letter-spacing:.05em;text-align:center;margin:10px 0 0;color:#f1ead9}
 .daynav{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;margin:clamp(60px,8vw,100px) 0 0}
@@ -139,14 +142,14 @@ h2.sec{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,40px)
 <style>
 .ch{padding-top:clamp(80px,11vw,140px);padding-bottom:10px}
 .ch .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(18px,3vw,34px);align-items:end;margin-bottom:26px}
-.ch .num{font-family:var(--latin);font-weight:500;font-size:clamp(72px,11vw,140px);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--gold);letter-spacing:-.02em}
+.ch .num{font-family:var(--serif);font-weight:700;font-variant-numeric:lining-nums;font-size:clamp(72px,11vw,140px);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--gold);letter-spacing:-.02em}
 .ch .num.w{font-size:clamp(44px,6vw,74px)}
 .ch .meta .lbl{display:block;font-size:16px}
 .ch h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,48px);line-height:1.25;letter-spacing:.06em;margin:.05em 0 .15em}
 .ch .catch{font-family:var(--serif);color:var(--gold2);font-size:clamp(15px,1.7vw,18px);letter-spacing:.08em;margin:0}
 .ch .pic{position:relative;border:1px solid var(--line);padding:8px;background:rgba(255,255,255,.02)}
 .ch .pic img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:saturate(.92)}
-.ch .when{position:absolute;right:20px;bottom:20px;background:rgba(9,12,23,.82);border:1px solid var(--line);color:var(--gold2);font-size:13px;letter-spacing:.1em;padding:5px 14px}
+.ch .when{position:absolute;right:20px;bottom:20px;background:rgba(9,12,23,.82);border:1px solid var(--line);color:var(--gold2);font-weight:700;font-size:13px;letter-spacing:.06em;padding:5px 14px}
 .ch .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);margin-top:clamp(30px,4vw,48px);align-items:start}
 .verse{border-left:1px solid var(--gold);padding:4px 0 4px clamp(18px,2.4vw,28px);position:sticky;top:calc(var(--hd) + 24px)}
 .verse .lbl{display:block;margin-bottom:10px}
@@ -179,10 +182,26 @@ h2.sec{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,40px)
 .diff .two div{background:var(--bg2);padding:12px 16px}.diff .two h4{margin-top:0}
 .diff ol{list-style:none;margin:6px 0 10px;padding:0;counter-reset:m}
 .diff li{counter-increment:m;position:relative;padding:12px 0 12px 42px;border-top:1px solid var(--line2);color:#d6d0c1;font-size:15.5px}
-.diff li:before{content:counter(m);position:absolute;left:0;top:10px;font-family:var(--latin);font-size:26px;line-height:1;color:var(--gold)}
+.diff li:before{content:counter(m);position:absolute;left:0;top:12px;font-family:var(--serif);font-size:22px;line-height:1;color:var(--gold)}
 .diff li b{display:block;font-family:var(--serif);color:#f1ead9;font-weight:700;margin-bottom:2px}
 .diff .ask{margin-top:14px;padding:16px 18px;border-left:2px solid var(--gold);background:rgba(200,169,107,.07);font-family:var(--serif);color:#f1ead9;line-height:1.9}
 .diff .ask:before{content:'あなたはどう考えますか';display:block;font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--gold)}
+.morebtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 30px;padding:13px;border:1px solid var(--line);background:transparent;color:var(--sub);font:inherit;font-size:14px;letter-spacing:.12em;cursor:pointer;transition:color .3s,border-color .3s}
+.morebtn:hover{color:var(--gold2);border-color:var(--gold)}
+.morebtn:after{content:'';width:7px;height:7px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .3s}
+.morebtn[aria-expanded=true]:after{transform:rotate(-135deg)}
+.more{animation:fadein .6s ease}@keyframes fadein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.ch .pic{overflow:hidden}.ch .pic img{transform:scale(1.12);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}.ch .pic.on img{transform:scale(1)}
+.ch .num{transition:color 1.2s ease,text-shadow 1.2s ease}.ch.seen .num{color:rgba(200,169,107,.18);text-shadow:0 0 30px rgba(200,169,107,.35)}
+#prog{position:fixed;left:0;top:var(--hd);height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8fa7d8,var(--gold),#f3dfb0);z-index:51}
+#era{position:fixed;left:50%;top:calc(var(--hd) + 12px);z-index:49;transform:translate(-50%,-8px);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;display:flex;align-items:center;gap:10px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(9,12,23,.82);backdrop-filter:blur(8px);font-size:13px;white-space:nowrap}
+#era.on{opacity:1;transform:translate(-50%,0)}
+#era b{font-family:var(--serif);color:var(--ink);letter-spacing:.08em}#era span{color:var(--gold2);font-weight:700}
+#era .dots{display:flex;gap:5px}#era .dots i{width:6px;height:6px;border-radius:50%;border:1px solid var(--gold);transition:background .3s}#era .dots i.f{background:var(--gold)}
+#stars2{position:fixed;inset:-50% 0 0 0;z-index:-1;pointer-events:none;background:radial-gradient(1.6px 1.6px at 18% 12%,rgba(255,255,255,.6),transparent 60%),radial-gradient(1.2px 1.2px at 66% 22%,rgba(230,207,156,.6),transparent 60%),radial-gradient(1.6px 1.6px at 44% 48%,rgba(255,255,255,.45),transparent 60%),radial-gradient(1.2px 1.2px at 82% 64%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1.4px 1.4px at 8% 78%,rgba(230,207,156,.5),transparent 60%),radial-gradient(1px 1px at 52% 90%,rgba(255,255,255,.5),transparent 60%);will-change:transform}
+@media (max-width:820px){#era{font-size:12px;padding:5px 12px}#era .dots{display:none}}
+.vmore{display:none}
+@media (max-width:820px){.verse.clamp p:nth-of-type(n+3){display:none}.verse.clamp .vmore{display:inline-flex;align-items:center;gap:8px;margin:2px 0 4px;padding:6px 14px;border:1px solid var(--line);background:transparent;color:var(--gold2);font:inherit;font-size:13px;letter-spacing:.1em;cursor:pointer}.verse.clamp .vmore:after{content:'…'}}
 @media (max-width:820px){.ch .grid{grid-template-columns:1fr}.verse{position:static}.diff .two{grid-template-columns:1fr}.ch .pic{padding:5px}.ch .when{right:12px;bottom:12px;font-size:12px}}
 </style>
 <main id="chapters"></main>
@@ -194,7 +213,7 @@ h2.sec{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,40px)
 .tl ol{list-style:none;margin:36px 0 0;padding:0;position:relative}
 .tl ol:before{content:'';position:absolute;left:190px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),rgba(143,167,216,.6))}
 .tl li{display:grid;grid-template-columns:176px 28px minmax(0,1fr) auto;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line2)}
-.tl .t{text-align:right;font-family:var(--serif);font-size:14px;color:var(--gold2);padding-right:10px;letter-spacing:.03em}
+.tl .t{text-align:right;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--gold2);padding-right:10px;letter-spacing:.02em;font-variant-numeric:lining-nums tabular-nums}
 .tl .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);justify-self:center;align-self:center}
 .tl .e{font-size:15px;color:#e1dbcc}
 .tl .d{font-size:12px;text-decoration:none;color:var(--sub);border:1px solid var(--line2);padding:2px 10px;white-space:nowrap;margin-left:12px;letter-spacing:.06em}
@@ -240,7 +259,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:13px;color
 </section>
 <footer><div class="wrap">聖書図鑑は、聖書を少しでも身近に感じてほしいという想いから、有志の手でつくった図鑑です。絵はAIを使って描いたイメージで、神さまは人の姿では描かず、光や風で表しています。</div></footer>
 
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script src="tour.js?v=1"></script>
 <script>
 (function(){
@@ -256,6 +275,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:13px;color
    <h4>聖書の順番どおりに読める可能性</h4><ol>${d.maybe.map(m=>`<li>${m}</li>`).join('')}</ol>
    <p class="ask">${d.ask}</p>
   </div>`}
+ document.addEventListener('click',e=>{const v=e.target.closest('.vmore');if(v){v.closest('.verse').classList.remove('clamp');}});
+ document.addEventListener('click',e=>{const m=e.target.closest('.morebtn');if(m){const p=document.getElementById(m.getAttribute('aria-controls'));const o=m.getAttribute('aria-expanded')==='true';m.setAttribute('aria-expanded',String(!o));m.textContent=o?'続きを読む':'閉じる';p.hidden=o;if(o)m.closest('.ch').querySelector('.grid').scrollIntoView({block:'start'});}});
  document.addEventListener('click',e=>{const b=e.target.closest('.diffbtn');if(!b)return;const p=document.getElementById(b.getAttribute('aria-controls'));const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));p.hidden=o});
  $('#days').innerHTML=G_CH.map(c=>`<a href="#${c.id}"><img src="img/g_${c.id}_s.webp?v=1" alt="" loading="lazy"><b>${c.day}</b>${c.ttl}</a>`).join('');
  $('#chapters').innerHTML=G_CH.map(c=>{
@@ -273,14 +294,18 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:13px;color
    <div class="head rv"><div class="num${n.length>1||n==='∞'?' w':''}">${c.id==='c0'||c.id==='c8'?'':n}</div><div class="meta"><span class="lbl">${en} — ${c.en}</span><h2>${c.day==='序章'||c.day==='結び'?c.day+'　'+c.ttl:c.day.replace('第','第')+'　'+c.ttl}</h2><p class="catch">${c.head}</p></div></div>
    <div class="pic rv"><img src="img/g_${c.id}.webp?v=1" alt="${c.day} ${c.ttl}の絵" loading="lazy">${c.when?`<span class="when">${c.when}</span>`:''}</div>
    <div class="grid">
-    <div class="verse rv"><span class="lbl">口語訳</span>${v}<cite>${c.ref}</cite></div>
+    <div class="verse rv${c.v.length>2?' clamp':''}"><span class="lbl">口語訳</span>${v}${c.v.length>2?'<button class="vmore">聖句をすべて読む</button>':''}<cite>${c.ref}</cite></div>
     <div class="rv">
-     <div class="box"><h3>${c.sciT||'科学のはなし'}</h3>${c.sci.map(p=>`<p>${p}</p>`).join('')}</div>
+     <div class="box"><h3>${c.sciT||'科学のはなし'}</h3><p>${c.sci[0]}</p></div>
      ${c.match?`<div class="box match"><h3>重なるところ</h3><p>${c.match}</p></div>`:''}
-     ${th}
      ${G_DIFFAT[c.id]?diffHTML(c.id):''}
-     ${c.mame?`<div class="box mame"><h3>まめ知識</h3><p>${c.mame}</p></div>`:''}
-     ${c.note?`<div class="box note"><p>${c.note}</p></div>`:''}
+     <button class="morebtn" aria-expanded="false" aria-controls="mo-${c.id}">続きを読む</button>
+     <div class="more" id="mo-${c.id}" hidden>
+      ${c.sci.length>1?`<div class="box"><h3>${c.sciT?'つづき':'もっとくわしく'}</h3>${c.sci.slice(1).map(p=>`<p>${p}</p>`).join('')}</div>`:''}
+      ${th}
+      ${c.mame?`<div class="box mame"><h3>まめ知識</h3><p>${c.mame}</p></div>`:''}
+      ${c.note?`<div class="box note"><p>${c.note}</p></div>`:''}
+     </div>
     </div>
    </div>
   </section>`;
@@ -290,6 +315,15 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:13px;color
  $('#srclist').innerHTML=G_SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('');
  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'}):null;
  document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('on'));
+ /* スクロールの演出：進み具合の線、いまの時代の札、星の奥行き、章番号の光 */
+ const prog=$('#prog'),era=$('#era'),st2=$('#stars2'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ era.querySelector('.dots').innerHTML=G_CH.map(()=>'<i></i>').join('');
+ let tick=0;function onScroll(){if(tick)return;tick=1;requestAnimationFrame(()=>{tick=0;const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';if(!RM)st2.style.transform='translateY('+(-scrollY*.08)+'px)'})}
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ const chs=[...document.querySelectorAll('.ch')];
+ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('seen')}),{threshold:.2});
+ chs.forEach(c=>io2.observe(c));
+ setInterval(()=>{const cur=chs.filter(c=>c.getBoundingClientRect().top<innerHeight*.45).pop();const inTl=$('#timeline').getBoundingClientRect().top<innerHeight*.45;if(!cur||inTl||cur.getBoundingClientRect().bottom<=0){era.classList.remove('on');return}const i=chs.indexOf(cur),c=G_CH[i];const t=c.day+'　'+c.ttl;if(era.querySelector('b').textContent!==t){era.querySelector('b').textContent=t;era.querySelector('span').textContent=c.when||'';era.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('f',k<=i))}era.classList.add('on')},400);
  /* 音声ツアー */
  var TR=window.TR={a:null,marks:null,i:-1};
  document.addEventListener('click',function(e){var c=e.target.closest('[data-tour]');if(!c)return;e.preventDefault();tourStart()});
