@@ -5,240 +5,259 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>宇宙誕生、天地創造 | 聖書図鑑</title>
 <meta name="description" content="科学が語る138億年の宇宙の歴史と、創世記1章の「7日」を、口語訳聖書の言葉とならべてたどる図鑑。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'ZKG';src:url(fonts/zkg-500.woff2?v=1) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'ZKG';src:url(fonts/zkg-700.woff2?v=1) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'YM';src:url(fonts/ym.woff2?v=1) format('woff2');font-display:swap}
-@font-face{font-family:'SMB';src:url(fonts/smb1-700.woff2?v=1) format('woff2');font-weight:700;font-display:swap}
-:root{--ink:#2e2218;--sub:#6e5847;--cream:#fbf6ec;--paper:#fffaf0;--night:#0f1630;--night2:#1c2550;--gold:#e9b85a;--gold2:#f6dca0;--terra:#c8663b;--teal:#2f8a86;--hd:60px}
-*{box-sizing:border-box}
+/* 声：静かで知的な、大人のための宇宙の科学図鑑。
+   見立て：博物館の図録。夜空の紙面に、金の細罫と明朝体。
+   絵：章ごとの大きな絵を、金の額縁のように一本線で囲む。
+   色と書体：深い夜の藍、生成りの文字、金の差し色。見出しは明朝、本文はゴシック、欧文はガラモン。
+   配置：章番号の大きな数字、左に聖句、右に科学の解説。スマホでは一列。 */
+@font-face{font-family:'ZKG';src:url(fonts/zkg-500.woff2?v=2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'ZKG';src:url(fonts/zkg-700.woff2?v=2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'SMB';src:url(fonts/smb1-700.woff2?v=2) format('woff2');font-weight:700;font-display:swap}
+:root{--bg:#090c17;--bg2:#0f1424;--panel:rgba(255,255,255,.035);--ink:#ece6d8;--sub:#a9a493;--dim:#7d7a6f;--gold:#c8a96b;--gold2:#e6cf9c;--line:rgba(200,169,107,.28);--line2:rgba(236,230,216,.12);--blue:#8fa7d8;--hd:58px;
+ --serif:'SMB','Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif;--sans:'ZKG','Hiragino Kaku Gothic ProN',sans-serif;--latin:'Cormorant Garamond','Times New Roman',serif}
+*{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:'ZKG','Hiragino Kaku Gothic ProN',sans-serif;font-weight:500;line-height:1.9;font-size:17px;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:500;font-size:16.5px;line-height:1.95;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.55),transparent 60%),radial-gradient(1px 1px at 72% 8%,rgba(255,255,255,.4),transparent 60%),radial-gradient(1.4px 1.4px at 38% 62%,rgba(255,255,255,.35),transparent 60%),radial-gradient(1px 1px at 88% 44%,rgba(255,255,255,.45),transparent 60%),radial-gradient(1px 1px at 22% 86%,rgba(255,255,255,.35),transparent 60%),radial-gradient(1.2px 1.2px at 58% 30%,rgba(255,255,255,.3),transparent 60%),radial-gradient(1px 1px at 93% 82%,rgba(255,255,255,.4),transparent 60%),
+ radial-gradient(60% 50% at 85% 10%,rgba(70,86,150,.16),transparent 70%),radial-gradient(50% 40% at 5% 70%,rgba(120,90,60,.10),transparent 70%)}
 img{max-width:100%;display:block}
 a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px)}
+.lbl{font-family:var(--latin);font-style:italic;font-size:17px;color:var(--gold);letter-spacing:.04em}
+h2.sec{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,40px);line-height:1.35;margin:.15em 0 .6em;letter-spacing:.04em;text-wrap:balance}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);border:0;margin:0}
 /* header */
-.hd{position:fixed;inset:0 0 auto 0;height:var(--hd);z-index:50;display:flex;align-items:center;gap:18px;padding:0 20px;background:rgba(15,22,48,.82);backdrop-filter:blur(8px);color:#f4ead6}
-.hd .logo{font-family:'YM',sans-serif;font-size:19px;text-decoration:none;white-space:nowrap}
-.hd .logo small{font-family:'ZKG';font-size:11px;letter-spacing:.15em;opacity:.75;margin-left:8px}
-.hd nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.hd nav::-webkit-scrollbar{display:none}
-.hd nav a{font-size:13px;text-decoration:none;padding:6px 10px;border-radius:999px;white-space:nowrap;opacity:.9}
-.hd nav a:hover{background:rgba(255,255,255,.12)}
-.hd nav a.vol{border:1px solid rgba(246,220,160,.45)}
-/* KV */
-.kv{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;background:var(--night);color:#fff;overflow:hidden}
-.kv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.95;animation:kvz 30s ease-out both}
-@keyframes kvz{from{transform:scale(1.08)}to{transform:scale(1)}}
-.kv:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,48,.35) 0%,rgba(15,22,48,0) 30%,rgba(15,22,48,.15) 55%,rgba(15,22,48,.85) 100%)}
-.kv .in{position:relative;z-index:2;text-align:center;padding:0 20px 11vh;max-width:900px}
-.kv .eyebrow{font-size:13px;letter-spacing:.35em;color:var(--gold2)}
-.kv h1{font-family:'YM',sans-serif;font-weight:400;white-space:nowrap;font-size:clamp(28px,9vw,86px);line-height:1.2;margin:.2em 0 .25em;text-shadow:0 4px 24px rgba(0,0,0,.45)}
-.kv .lead{font-size:clamp(15px,1.8vw,19px);margin:0 0 1.2em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
-.kv .kvv{font-family:'SMB',serif;font-size:clamp(16px,2vw,22px);color:var(--gold2);margin:0}
-.kv .kvv small{display:block;font-family:'ZKG';font-size:12px;color:#ddd;margin-top:4px}
-.kv .scroll{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;font-size:11px;letter-spacing:.3em;color:#ddd;animation:bob 2s ease-in-out infinite}
-@keyframes bob{50%{transform:translate(-50%,6px)}}
-/* common */
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-.sec-eyebrow{font-size:12px;letter-spacing:.3em;color:var(--terra);font-weight:700}
-h2.sec{font-family:'YM',sans-serif;font-weight:400;font-size:clamp(28px,4vw,40px);margin:.1em 0 .5em;line-height:1.4}
-.about{padding-top:90px;padding-bottom:40px;text-align:center}
-.about p{max-width:720px;margin:0 auto 1em}
-.daynav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:34px auto 0;max-width:980px}
-.daynav a{display:flex;flex-direction:column;align-items:center;width:92px;text-decoration:none;font-size:12px;color:var(--sub)}
-.daynav a img{width:92px;height:62px;object-fit:cover;border-radius:12px;box-shadow:0 4px 14px rgba(46,34,24,.18);margin-bottom:6px;transition:transform .25s}
-.daynav a:hover img{transform:translateY(-3px)}
-.daynav b{font-size:13px;color:var(--ink)}
-/* chapter */
-.ch{padding-top:70px;padding-bottom:40px}
-.ch .pic{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 14px 40px rgba(46,34,24,.18);background:#fff}
-.ch .pic img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.ch .badge{position:absolute;left:18px;top:16px;background:rgba(15,22,48,.78);color:var(--gold2);font-family:'YM';font-size:15px;padding:6px 16px;border-radius:999px}
-.ch .when{position:absolute;right:18px;bottom:16px;background:rgba(255,250,240,.92);font-size:13px;font-weight:700;padding:5px 14px;border-radius:999px}
-.ch .ttl{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:28px 0 4px}
-.ch .ttl h2{font-family:'YM',sans-serif;font-weight:400;font-size:clamp(30px,4.4vw,44px);margin:0;line-height:1.3}
-.ch .ttl .en{font-size:13px;letter-spacing:.2em;color:var(--sub)}
-.ch .head{font-size:clamp(17px,2vw,20px);color:var(--terra);font-weight:700;margin:0 0 22px}
-.ch .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}
-.verse{background:var(--paper);border:1px solid #e9dcc3;border-radius:18px;padding:22px 24px;position:relative}
-.verse:before{content:'口語訳';position:absolute;top:-11px;left:18px;background:var(--ink);color:#fff;font-size:11px;letter-spacing:.2em;padding:2px 10px;border-radius:999px}
-.verse p{font-family:'SMB',serif;font-size:17.5px;line-height:2;margin:0 0 .55em}
-.verse p.om{color:var(--sub);font-family:'ZKG';font-size:14px}
-.verse cite{display:block;text-align:right;font-style:normal;font-size:13px;color:var(--sub)}
-.box h3{font-size:15px;letter-spacing:.12em;margin:0 0 6px;display:flex;align-items:center;gap:8px}
-.box h3:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--c,var(--teal))}
-.box{margin-bottom:22px}
-.box p{margin:0 0 .7em}
-.box.match{background:#eef6f2;border-radius:16px;padding:16px 20px;--c:var(--teal)}
-.box.think{background:#fdf1e4;border-radius:16px;padding:16px 20px;--c:var(--terra)}
-.box.think ul{margin:.2em 0 .8em;padding-left:1.3em}
-.box.think li{margin-bottom:.5em}
-.box.think .q{font-weight:700;color:var(--terra)}
-.frame{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:.6em 0 .2em;font-size:14px}
-.frame div{background:#fff;border-radius:10px;padding:6px 10px;text-align:center}
-.frame .h{background:none;font-weight:700;color:var(--sub);font-size:12px;padding:0}
-.box.mame{border:2px dashed #e3cfa8;border-radius:16px;padding:14px 18px;--c:var(--gold)}
-.box.note{font-size:14px;color:var(--sub)}
-.sep{height:1px;background:linear-gradient(90deg,transparent,#d9c7a6,transparent);margin:40px auto 0;max-width:600px}
-/* timeline */
-.tl{background:var(--night);color:#f1e8d6;padding:90px 0 80px;margin-top:60px;position:relative}
-.tl .sec-eyebrow{color:var(--gold)}
-.tl ol{list-style:none;margin:30px 0 0;padding:0;position:relative}
-.tl ol:before{content:'';position:absolute;left:150px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),#6c78c4)}
-.tl li{display:grid;grid-template-columns:136px 28px 1fr auto;gap:0 0;align-items:center;padding:9px 0}
-.tl .t{text-align:right;font-size:13px;color:var(--gold2);padding-right:6px}
-.tl .dot{width:12px;height:12px;border-radius:50%;background:var(--gold);justify-self:center;box-shadow:0 0 10px var(--gold)}
-.tl .e{font-size:15px}
-.tl .e small{display:inline-block;margin-left:8px;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid #f2a07b;color:#f6c3a8}
-.tl .d{font-size:12px;text-decoration:none;background:rgba(255,255,255,.1);padding:3px 10px;border-radius:999px;white-space:nowrap;margin-left:10px}
-.tl .d:hover{background:rgba(255,255,255,.22)}
-.tl p.lead{max-width:720px}
-/* footer */
-.src{padding-top:60px;padding-bottom:30px;font-size:14px}
-.src ul{columns:2;column-gap:30px;padding-left:1.2em}
-.src li{margin-bottom:4px;break-inside:avoid}
-.vols{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
-.vols a{text-decoration:none;border:1px solid #d9c7a6;border-radius:999px;padding:6px 16px;font-size:14px;background:#fff}
-footer{background:#efe5d2;padding:26px 0 40px;font-size:13px;color:var(--sub);text-align:center}
-/* reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
-.rv.on{opacity:1;transform:none}
-@media (max-width:820px){
- body{font-size:16px}
- .ch .grid{grid-template-columns:1fr}
- .hd .logo small{display:none}
- .tl ol:before{left:18px}
- .tl li{grid-template-columns:28px 1fr;padding:8px 0}
- .tl .dot{grid-row:1/3;grid-column:1;justify-self:start;margin-left:13px}
- .tl .t{grid-column:2;text-align:left;padding:0}
- .tl .e{grid-column:2}
- .tl .d{grid-column:2;justify-self:start;margin:4px 0 0}
- .src ul{columns:1}
-}
-.hook{max-width:860px;margin:10px auto 0;text-align:left}
-.hook .q{font-family:'YM',sans-serif;font-size:clamp(22px,3vw,28px);text-align:center;margin:0 0 .6em}
-.who{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 26px}
-.who div{background:var(--paper);border:1px solid #e9dcc3;border-radius:16px;padding:14px 18px;font-size:15px}
-.who b{display:block;font-size:13px;color:var(--terra);letter-spacing:.08em}
-.steps{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}
-.steps li{position:relative;background:#fff;border-radius:16px;padding:14px 12px 12px;box-shadow:0 4px 14px rgba(46,34,24,.1);font-size:14px;line-height:1.6}
-.steps li:not(:last-child):after{content:'→';position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:700;z-index:1}
-.steps .y{display:block;font-family:'YM';font-size:20px;color:var(--night2);margin-bottom:4px}
-.steps li.bib{background:var(--night);color:#f4ead6}.steps li.bib .y{color:var(--gold2)}
-.hook .wrapup{text-align:center;font-weight:700;font-size:clamp(17px,2vw,20px);line-height:1.8}
-.diffbtn{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0 22px;padding:14px 18px;border:2px solid var(--night2);border-radius:14px;background:#fff;color:var(--night2);font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:left}
-.diffbtn:before{content:'＋';display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--night2);color:#fff;font-size:15px}
-.diffbtn[aria-expanded=true]:before{content:'－'}
-.diffbtn:hover{background:#f1f2fa}
-.diff{background:#f1f2fa;border-radius:16px;padding:18px 20px;margin:-12px 0 24px;font-size:15.5px}
-.diff h4{font-size:14px;margin:14px 0 4px;color:var(--night2)}.diff h4:first-child{margin-top:0}
-.diff p{margin:0 0 .5em}
-.diff ol{margin:.2em 0 .6em;padding-left:1.4em}.diff li{margin-bottom:.6em}
-.diff .note{font-size:14px;color:var(--sub);border-top:1px dashed #c6c9e0;padding-top:10px;margin-top:10px}
-@media (max-width:820px){.hook .wrapup{font-size:15px}.who{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.steps li:not(:last-child):after{content:'↓';right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%)}.kv .eyebrow{letter-spacing:.2em}}
-#tourbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:12px;background:#fffaf0;border:2px solid var(--ink);border-radius:999px;padding:8px 10px 8px 8px;box-shadow:0 6px 20px rgba(15,22,48,.35);width:min(520px,calc(100vw - 24px))}
-#tourbar .tp{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--terra);color:#fff;font-size:18px;cursor:pointer;padding:0}
-#tourbar .tt{flex:1;min-width:0;line-height:1.35}
-#tourbar .tt b{display:block;font-family:'YM','ZKG',sans-serif;font-weight:400;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tourbar .tt small{font-size:11px;color:var(--sub)}
-#tourbar .tb{height:5px;border-radius:3px;background:#eadcc4;margin-top:4px;overflow:hidden}#tourbar .tb i{display:block;height:100%;width:0;background:var(--terra)}
-#tourbar .tx{flex:none;border:0;background:none;font-size:22px;cursor:pointer;color:var(--sub);padding:4px 8px}
-.ch.tourhl .pic{box-shadow:0 0 0 5px var(--gold),0 14px 40px rgba(46,34,24,.25)}
-.kvtour{display:inline-flex;align-items:center;gap:10px;margin:22px auto 0;padding:9px 20px 9px 10px;border-radius:999px;background:rgba(255,250,240,.95);border:0;font-size:14px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35);font-family:inherit;color:var(--ink)}
-.kvtour b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;font-size:12px}
-.kvtour small{color:var(--sub);font-size:11px}
-@media (prefers-reduced-motion:reduce){.kv>img{animation:none}.rv{opacity:1;transform:none;transition:none}}
+.hd{position:fixed;inset:0 0 auto 0;height:var(--hd);z-index:50;display:flex;align-items:center;gap:18px;padding:0 clamp(16px,3vw,32px);background:rgba(9,12,23,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .logo{flex:none;font-family:var(--serif);font-size:17px;letter-spacing:.12em;text-decoration:none;white-space:nowrap}
+.hd .logo i{font-family:var(--latin);font-size:15px;color:var(--gold);margin-left:10px;letter-spacing:.05em}
+.hd nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.hd nav::-webkit-scrollbar{display:none}
+.hd nav a{flex:none;font-size:13px;text-decoration:none;padding:6px 12px;white-space:nowrap;color:var(--sub);letter-spacing:.08em}
+.hd nav a:hover{color:var(--gold2)}
+@media (max-width:820px){.hd .logo i{display:none}.hd .logo{font-size:15px;letter-spacing:.06em}.hd nav a{padding:6px 7px;font-size:12px}.hd nav a.pc{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="hd">
- <a class="logo" href="#top">聖書図鑑 天地創造<small>GENESIS</small></a>
+ <a class="logo" href="#top">聖書図鑑　天地創造<i>Genesis</i></a>
  <nav>
-  <a href="#about">はじめに</a>
-  <a href="#days">7日間</a>
-  <a href="#timeline">年表</a>
-  <a href="#sources">出典</a>
-  <a href="#tour" data-tour="1">音声ツアー</a>
-  <a class="vol" href="../">Vol.1 旧約 ↗</a>
+  <a href="#about">はじめに</a><a href="#days">七日間</a><a href="#timeline">年表</a><a href="#sources" class="pc">出典</a><a href="#tour" data-tour="1">音声ツアー</a><a href="../" class="pc">Vol.1 旧約 ↗</a>
  </nav>
 </header>
 
+<style>
+.kv{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:var(--bg)}
+.kv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.82);animation:kvz 30s ease-out both}
+@keyframes kvz{from{transform:scale(1.07)}to{transform:scale(1)}}
+.kv:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,12,23,.55) 0%,rgba(9,12,23,.05) 28%,rgba(9,12,23,.2) 55%,rgba(9,12,23,.96) 100%)}
+.kv .in{position:relative;z-index:2;text-align:center;padding:0 20px 10vh;width:100%;max-width:980px}
+.kv .lbl{font-size:clamp(16px,1.8vw,20px);color:var(--gold2);text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.kv h1{font-family:var(--serif);font-weight:700;white-space:nowrap;font-size:clamp(28px,8.4vw,84px);letter-spacing:.08em;line-height:1.2;margin:.15em 0 .35em;color:#f6f0e2;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.kv .line{width:min(420px,60%);margin:0 auto 1.2em;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.kv .lead{font-size:clamp(14px,1.7vw,17px);color:#d9d3c4;margin:0 0 1.4em;letter-spacing:.06em}
+.kv .kvv{font-family:var(--serif);font-size:clamp(17px,2.1vw,23px);color:var(--gold2);letter-spacing:.12em;margin:0}
+.kv .kvv small{display:block;font-family:var(--sans);font-size:12px;color:var(--sub);letter-spacing:.1em;margin-top:6px}
+.kvtour{display:inline-flex;align-items:center;gap:12px;margin:26px auto 0;padding:10px 22px 10px 10px;border-radius:999px;background:transparent;border:1px solid var(--gold);font:inherit;font-size:14px;letter-spacing:.08em;color:var(--ink);cursor:pointer;transition:background .3s}
+.kvtour:hover{background:rgba(200,169,107,.14)}
+.kvtour b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--bg);font-size:12px}
+.kvtour small{color:var(--sub);font-size:12px}
+.kv .scroll{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;font-family:var(--latin);font-style:italic;font-size:14px;color:var(--sub);letter-spacing:.2em}
+</style>
 <section class="kv" id="top">
  <img src="img/g_kv.webp?v=1" alt="やみの中からあふれ出す光と、銀河、そして若い地球と月" fetchpriority="high">
  <div class="in">
-  <div class="eyebrow">THE ILLUSTRATED BIBLE</div>
+  <div class="lbl">The Illustrated Bible — Genesis</div>
   <h1>宇宙誕生、天地創造</h1>
-  <p class="lead">科学が語る138億年の宇宙の歴史と、創世記の「7日」をならべてみると――</p>
+  <div class="line"></div>
+  <p class="lead">科学が語る138億年と、創世記の「七日」をならべて</p>
   <p class="kvv">はじめに神は天と地とを創造された。<small>創世記1章1節（口語訳）</small></p>
   <button class="kvtour" data-tour="1"><b>▶</b>音声ツアーで聞く<small>約3分</small></button>
  </div>
- <div class="scroll">SCROLL</div>
+ <div class="scroll">scroll</div>
 </section>
 
+<style>
+.about{padding-top:clamp(70px,10vw,120px);padding-bottom:30px}
+.about .intro{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,70px);align-items:start}
+.about .intro p{margin:0 0 1em;color:#d6d0c1}
+.hook{margin-top:clamp(50px,7vw,90px);border-top:1px solid var(--line);padding-top:clamp(36px,5vw,56px)}
+.hook .q{font-family:var(--serif);font-size:clamp(22px,2.8vw,30px);letter-spacing:.05em;margin:.2em 0 .9em;text-wrap:balance}
+.who{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin:0 0 26px}
+.who div{padding:20px 24px;font-size:15px;color:#d6d0c1}
+.who div+div{border-left:1px solid var(--line)}
+.who b{display:block;font-family:var(--serif);font-size:15px;color:var(--gold2);letter-spacing:.1em;margin-bottom:4px}
+.hook p.mid{max-width:760px;color:#d6d0c1}
+.steps{list-style:none;padding:0;margin:34px 0 34px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.steps:before{content:'';position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line)}
+.steps li{position:relative;padding:34px 14px 0 0;font-size:14px;line-height:1.75;color:#cfc9ba}
+.steps li:before{content:'';position:absolute;left:0;top:4px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--gold)}
+.steps li.bib:before{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.steps .y{display:block;font-family:var(--latin);font-size:30px;line-height:1;color:var(--gold2);margin-bottom:8px;font-weight:600}
+.steps li.bib .y{font-family:var(--serif);font-size:19px;line-height:1.5}
+.hook .wrapup{font-family:var(--serif);font-size:clamp(17px,2.1vw,22px);line-height:1.9;letter-spacing:.05em;text-align:center;margin:10px 0 0;color:#f1ead9}
+.daynav{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;margin:clamp(60px,8vw,100px) 0 0}
+.daynav a{text-decoration:none;font-size:12.5px;color:var(--sub);line-height:1.5}
+.daynav img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);margin-bottom:8px;transition:border-color .3s,transform .3s}
+.daynav a:hover img{border-color:var(--gold);transform:translateY(-2px)}
+.daynav b{display:block;font-family:var(--serif);color:var(--ink);font-size:13px}
+@media (max-width:820px){.about .intro{grid-template-columns:1fr}.who{grid-template-columns:1fr}.who div+div{border-left:0;border-top:1px solid var(--line)}
+ .steps{grid-template-columns:1fr;margin-left:6px}.steps:before{left:5px;right:auto;top:6px;bottom:6px;width:1px;height:auto}.steps li{padding:0 0 22px 30px}.steps li:before{top:6px}
+ .daynav{grid-template-columns:repeat(3,minmax(0,1fr))}.hook .wrapup{font-size:16px}.hook .wrapup br{display:none}}
+</style>
 <section class="about wrap" id="about">
- <div class="sec-eyebrow rv">ABOUT</div>
- <h2 class="sec rv">138億年と、7日の物語</h2>
- <p class="rv">宇宙はいつ、どのように始まったのでしょうか。科学は、望遠鏡や化石を手がかりに、138億年におよぶ宇宙と地球と生命の歴史を少しずつ明らかにしてきました。</p>
- <p class="rv">いっぽう、聖書のいちばん最初にある創世記1章は、神が世界を「7日」で造られたと語ります。この図鑑では、科学の語るできごとと、口語訳聖書の言葉をならべて、その順番がどれほど響き合うかを見ていきます。重なって見えるところも、ずれて見えるところも、そのまま紹介します。</p>
+ <div class="intro">
+  <div><div class="lbl rv">About this volume</div><h2 class="sec rv">138億年と、<br>七日の物語</h2></div>
+  <div>
+   <p class="rv">宇宙はいつ、どのように始まったのでしょうか。科学は、望遠鏡や化石を手がかりに、138億年におよぶ宇宙と地球と生命の歴史を少しずつ明らかにしてきました。</p>
+   <p class="rv">いっぽう、聖書のいちばん最初にある創世記1章は、神が世界を「七日」で造られたと語ります。この図鑑では、科学の語るできごとと口語訳聖書の言葉をならべ、その順番がどれほど響き合うかをたどります。一見ちがって見えるところには、聖書の順番どおりに読める可能性も添えました。</p>
+  </div>
+ </div>
  <div class="hook">
-  <p class="q rv">創世記は、いつ、だれが書いたのでしょう？</p>
+  <div class="lbl rv">Who wrote Genesis?</div>
+  <p class="q rv">創世記は、いつ、だれが書いたのでしょう。</p>
   <div class="who rv">
    <div><b>昔からの言い伝え</b>イスラエルを導いたモーセが書いたとされてきました。紀元前1400年代とする説もあります。</div>
    <div><b>いまの多くの研究者</b>創世記1章は、紀元前6〜5世紀ごろに祭司たちによってまとめられたと考えています。</div>
   </div>
-  <p class="rv">どちらにしても、2500年以上も前のこと。望遠鏡も、化石の研究もない時代です。その「はじめに」という言葉に、科学がようやく追いついたのは、なんと20世紀になってからでした。</p>
+  <p class="mid rv">どちらにしても、2500年以上も前のこと。望遠鏡も、化石の研究もない時代です。その「はじめに」という言葉に科学が追いついたのは、20世紀になってからでした。</p>
   <ol class="steps rv">
    <li class="bib"><span class="y">2500年以上前</span>創世記「はじめに神は天と地とを創造された」</li>
-   <li><span class="y">1927年</span>司祭で物理学者のルメートルが「宇宙は広がっている」と発表</li>
-   <li><span class="y">1929年</span>ハッブルが、銀河が遠ざかっていることを観測で確かめる</li>
-   <li><span class="y">1965年</span>宇宙のはじまりの光の名残り（宇宙背景放射）が見つかる</li>
-   <li><span class="y">2013年</span>天文衛星プランクが、宇宙の年齢を138億年と測る</li>
+   <li><span class="y">1927</span>司祭で物理学者のルメートルが「宇宙は広がっている」と発表</li>
+   <li><span class="y">1929</span>ハッブルが、銀河が遠ざかっていることを観測で確かめる</li>
+   <li><span class="y">1965</span>宇宙のはじまりの光の名残り（宇宙背景放射）が見つかる</li>
+   <li><span class="y">2013</span>天文衛星プランクが、宇宙の年齢を138億年と測る</li>
   </ol>
-  <p class="wrapup rv">何千年も前に書かれた順番を、<br>いま、科学で「答え合わせ」できる――。<br>それが、この図鑑のいちばんのおもしろさです。</p>
+  <p class="wrapup rv">何千年も前に書かれた順番を、<br>いま、科学で「答え合わせ」できる。<br>それが、この図鑑のいちばんのおもしろさです。</p>
  </div>
  <div class="daynav rv" id="days"></div>
 </section>
 
+<style>
+.ch{padding-top:clamp(80px,11vw,140px);padding-bottom:10px}
+.ch .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(18px,3vw,34px);align-items:end;margin-bottom:26px}
+.ch .num{font-family:var(--latin);font-weight:500;font-size:clamp(72px,11vw,140px);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--gold);letter-spacing:-.02em}
+.ch .num.w{font-size:clamp(44px,6vw,74px)}
+.ch .meta .lbl{display:block;font-size:16px}
+.ch h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,48px);line-height:1.25;letter-spacing:.06em;margin:.05em 0 .15em}
+.ch .catch{font-family:var(--serif);color:var(--gold2);font-size:clamp(15px,1.7vw,18px);letter-spacing:.08em;margin:0}
+.ch .pic{position:relative;border:1px solid var(--line);padding:8px;background:rgba(255,255,255,.02)}
+.ch .pic img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:saturate(.92)}
+.ch .when{position:absolute;right:20px;bottom:20px;background:rgba(9,12,23,.82);border:1px solid var(--line);color:var(--gold2);font-size:13px;letter-spacing:.1em;padding:5px 14px}
+.ch .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);margin-top:clamp(30px,4vw,48px);align-items:start}
+.verse{border-left:1px solid var(--gold);padding:4px 0 4px clamp(18px,2.4vw,28px);position:sticky;top:calc(var(--hd) + 24px)}
+.verse .lbl{display:block;margin-bottom:10px}
+.verse p{font-family:var(--serif);font-size:clamp(16px,1.6vw,17.5px);line-height:2.15;letter-spacing:.04em;margin:0 0 .5em;color:#f1ead9}
+.verse p.om{font-family:var(--sans);font-size:13px;color:var(--dim)}
+.verse cite{display:block;font-style:normal;font-size:12.5px;color:var(--sub);letter-spacing:.1em;margin-top:12px}
+.box{margin-bottom:30px}
+.box h3{font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.16em;color:var(--gold2);margin:0 0 8px;display:flex;align-items:center;gap:12px}
+.box h3:after{content:'';flex:1;height:1px;background:var(--line)}
+.box p{margin:0 0 .8em;color:#d6d0c1}
+.box.match{background:var(--panel);border:1px solid var(--line2);padding:20px 24px}
+.box.think{background:var(--panel);border:1px solid var(--line2);padding:20px 24px}
+.box.think ul{margin:.2em 0 .9em;padding-left:1.2em;color:#d6d0c1}.box.think li{margin-bottom:.6em}
+.box.think .q{font-family:var(--serif);color:var(--gold2)}
+.frame{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:.6em 0 .4em;font-size:14px}
+.frame div{background:var(--bg2);padding:8px 12px;text-align:center;color:#d6d0c1}
+.frame .h{font-family:var(--serif);color:var(--gold2);font-size:13px;letter-spacing:.1em}
+.box.mame{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0 6px}
+.box.mame h3{color:var(--blue)}
+.box.note p{font-size:14px;color:var(--sub)}
+.diffbtn{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 30px;padding:16px 20px;border:1px solid var(--gold);background:linear-gradient(90deg,rgba(200,169,107,.12),rgba(200,169,107,.02));color:var(--ink);font:inherit;font-size:15px;letter-spacing:.04em;cursor:pointer;text-align:left;transition:background .3s}
+.diffbtn:hover{background:rgba(200,169,107,.18)}
+.diffbtn:before{content:'+';flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;color:var(--gold2);font-family:var(--latin);font-size:20px;line-height:1}
+.diffbtn[aria-expanded=true]:before{content:'−'}
+.diffbtn small{display:block;font-size:12px;color:var(--sub);letter-spacing:.06em}
+.diff{border:1px solid var(--line);border-top:0;margin:-30px 0 30px;padding:24px clamp(18px,2.5vw,30px);background:rgba(15,20,36,.85)}
+.diff h4{font-family:var(--serif);font-size:14px;letter-spacing:.14em;color:var(--gold2);margin:18px 0 6px}.diff h4:first-child{margin-top:0}
+.diff p{margin:0 0 .6em;color:#d6d0c1;font-size:15.5px}
+.diff .two{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line2);border:1px solid var(--line2)}
+.diff .two div{background:var(--bg2);padding:12px 16px}.diff .two h4{margin-top:0}
+.diff ol{list-style:none;margin:6px 0 10px;padding:0;counter-reset:m}
+.diff li{counter-increment:m;position:relative;padding:12px 0 12px 42px;border-top:1px solid var(--line2);color:#d6d0c1;font-size:15.5px}
+.diff li:before{content:counter(m);position:absolute;left:0;top:10px;font-family:var(--latin);font-size:26px;line-height:1;color:var(--gold)}
+.diff li b{display:block;font-family:var(--serif);color:#f1ead9;font-weight:700;margin-bottom:2px}
+.diff .ask{margin-top:14px;padding:16px 18px;border-left:2px solid var(--gold);background:rgba(200,169,107,.07);font-family:var(--serif);color:#f1ead9;line-height:1.9}
+.diff .ask:before{content:'あなたはどう考えますか';display:block;font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--gold)}
+@media (max-width:820px){.ch .grid{grid-template-columns:1fr}.verse{position:static}.diff .two{grid-template-columns:1fr}.ch .pic{padding:5px}.ch .when{right:12px;bottom:12px;font-size:12px}}
+</style>
 <main id="chapters"></main>
 
+<style>
+.tl{margin-top:clamp(90px,12vw,150px);padding:clamp(70px,9vw,110px) 0 80px;background:linear-gradient(180deg,var(--bg2),var(--bg));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tl p.lead{max-width:760px;color:#d6d0c1}
+.tl .tag{display:inline-block;font-size:11px;letter-spacing:.1em;padding:0 8px;border:1px solid var(--gold);color:var(--gold2);margin-left:6px;vertical-align:2px}
+.tl ol{list-style:none;margin:36px 0 0;padding:0;position:relative}
+.tl ol:before{content:'';position:absolute;left:190px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),rgba(143,167,216,.6))}
+.tl li{display:grid;grid-template-columns:176px 28px minmax(0,1fr) auto;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line2)}
+.tl .t{text-align:right;font-family:var(--serif);font-size:14px;color:var(--gold2);padding-right:10px;letter-spacing:.03em}
+.tl .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);justify-self:center;align-self:center}
+.tl .e{font-size:15px;color:#e1dbcc}
+.tl .d{font-size:12px;text-decoration:none;color:var(--sub);border:1px solid var(--line2);padding:2px 10px;white-space:nowrap;margin-left:12px;letter-spacing:.06em}
+.tl .d:hover{color:var(--gold2);border-color:var(--gold)}
+@media (max-width:820px){.tl ol:before{left:4px}.tl li{grid-template-columns:20px minmax(0,1fr)}.tl .dot{grid-row:1/4;grid-column:1;justify-self:start;align-self:start;margin-top:9px}.tl .t{grid-column:2;text-align:left;padding:0}.tl .e{grid-column:2}.tl .d{grid-column:2;justify-self:start;margin:6px 0 0}}
+</style>
 <section class="tl" id="timeline">
  <div class="wrap">
-  <div class="sec-eyebrow">TIMELINE</div>
+  <div class="lbl">Timeline</div>
   <h2 class="sec">138億年の年表</h2>
-  <p class="lead">図鑑で取りあげた19のできごとを、古い順にならべました。右の札は、そのできごとを紹介している章です。<small style="border:1px solid #f2a07b;color:#f6c3a8;border-radius:999px;padding:1px 8px;font-size:11px">対比</small> の3つは、創世記の順番とずれて見えるところです。</p>
+  <p class="lead">図鑑で取りあげた19のできごとを、古い順にならべました。右の札は、そのできごとを紹介している章です。<span class="tag">対比</span> の3つは、創世記の順番と一見ちがって見えるところです。</p>
   <ol id="tlist"></ol>
  </div>
 </section>
 
+<style>
+.src{padding-top:clamp(70px,9vw,110px);padding-bottom:40px;font-size:14px;color:#cfc9ba}
+.src ul{columns:2;column-gap:40px;padding-left:1.1em;margin:18px 0 30px}
+.src li{margin-bottom:6px;break-inside:avoid}.src a{text-decoration-color:var(--line);text-underline-offset:3px}.src a:hover{color:var(--gold2)}
+.vols{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+.vols a{text-decoration:none;border:1px solid var(--line);padding:8px 18px;font-size:14px;letter-spacing:.06em}.vols a:hover{border-color:var(--gold);color:var(--gold2)}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:13px;color:var(--dim);text-align:center}
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}.rv.on{opacity:1;transform:none}
+#tourbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:12px;background:rgba(15,20,36,.95);border:1px solid var(--gold);border-radius:999px;padding:8px 10px 8px 8px;box-shadow:0 10px 30px rgba(0,0,0,.5);width:min(520px,calc(100vw - 24px));backdrop-filter:blur(8px)}
+#tourbar .tp{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:var(--bg);font-size:16px;cursor:pointer;padding:0}
+#tourbar .tt{flex:1;min-width:0;line-height:1.4}
+#tourbar .tt b{display:block;font-family:var(--serif);font-size:15px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tourbar .tt small{font-size:11px;color:var(--sub)}
+#tourbar .tb{height:3px;background:var(--line2);margin-top:5px;overflow:hidden}#tourbar .tb i{display:block;height:100%;width:0;background:var(--gold)}
+#tourbar .tx{flex:none;border:0;background:none;font-size:22px;cursor:pointer;color:var(--sub);padding:4px 8px}
+.ch.tourhl .pic{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 40px rgba(200,169,107,.25)}
+@media (max-width:820px){.src ul{columns:1}}
+</style>
 <section class="src wrap" id="sources">
- <div class="sec-eyebrow">SOURCES</div>
+ <div class="lbl">Sources</div>
  <h2 class="sec">出典</h2>
- <p>聖書の言葉は、すべて口語訳聖書（日本聖書協会、旧約1955年）から引いています。科学の年代は、次のページの説明と照らし合わせた目安です。研究が進むと変わることがあります。</p>
+ <p>聖書の言葉は、すべて口語訳聖書（日本聖書協会、旧約1955年）から引いています。科学の年代は、次のページの説明と照らし合わせた目安で、研究が進むと変わることがあります。</p>
  <ul id="srclist"></ul>
- <p>ほかの巻もどうぞ。</p>
+ <div class="lbl">Other volumes</div>
  <div class="vols">
-  <a href="../">Vol.1 旧約聖書 ↗</a>
-  <a href="../nt/">Vol.2 新約聖書 ↗</a>
-  <a href="../ec/">Vol.3 初代教会 ↗</a>
-  <a href="../church/">Vol.4 中世の教会と宗教改革 ↗</a>
+  <a href="../">Vol.1 旧約聖書 ↗</a><a href="../nt/">Vol.2 新約聖書 ↗</a><a href="../ec/">Vol.3 初代教会 ↗</a><a href="../church/">Vol.4 中世の教会と宗教改革 ↗</a>
  </div>
 </section>
+<footer><div class="wrap">聖書図鑑は、聖書を少しでも身近に感じてほしいという想いから、有志の手でつくった図鑑です。絵はAIを使って描いたイメージで、神さまは人の姿では描かず、光や風で表しています。</div></footer>
 
-<footer>
- <div class="wrap">聖書図鑑は、「聖書を少しでも身近に感じてほしい」という想いから、有志の手でつくった図鑑です。絵はAIを使って描いたイメージです。神さまは人の姿では描かず、光や風で表しています。</div>
-</footer>
-
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script src="tour.js?v=1"></script>
 <script>
 (function(){
  const $=s=>document.querySelector(s);
  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
- function diffHTML(id){const d=G_DIFF[G_DIFFAT[id]],k='df-'+id;return `<button class="diffbtn" aria-expanded="false" aria-controls="${k}">聖書と科学のちがいを詳しく見る：${d.t}</button><div class="diff" id="${k}" hidden><h4>聖書の記述</h4><p>${d.bible}</p><h4>科学の説明</h4><p>${d.sci}</p><h4>どこがちがうの？</h4><p>${d.diff}</p><h4>聖書の順番が正しい可能性を、科学から考える</h4><ol>${d.maybe.map(m=>`<li>${m}</li>`).join('')}</ol><p class="note">${d.note}</p></div>`}
+ const NUM={c0:'0',c1:'1',c2:'2',c3:'3',c4:'4',c5:'5',c6:'6',c7:'7',c8:'∞'};
+ const EN={c0:'Prologue',c8:'Epilogue'};
+ function diffHTML(id){const d=G_DIFF[G_DIFFAT[id]],k='df-'+id;
+  return `<button class="diffbtn" aria-expanded="false" aria-controls="${k}"><span>聖書と科学 ― 一見ちがって見えるところと、その可能性<small>${d.t}</small></span></button>
+  <div class="diff" id="${k}" hidden>
+   <div class="two"><div><h4>聖書の記述</h4><p>${d.bible}</p></div><div><h4>科学の説明</h4><p>${d.sci}</p></div></div>
+   <h4>どこがちがって見えるのか</h4><p>${d.gap}</p>
+   <h4>聖書の順番どおりに読める可能性</h4><ol>${d.maybe.map(m=>`<li>${m}</li>`).join('')}</ol>
+   <p class="ask">${d.ask}</p>
+  </div>`}
  document.addEventListener('click',e=>{const b=e.target.closest('.diffbtn');if(!b)return;const p=document.getElementById(b.getAttribute('aria-controls'));const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));p.hidden=o});
- // day nav
  $('#days').innerHTML=G_CH.map(c=>`<a href="#${c.id}"><img src="img/g_${c.id}_s.webp?v=1" alt="" loading="lazy"><b>${c.day}</b>${c.ttl}</a>`).join('');
- // chapters
  $('#chapters').innerHTML=G_CH.map(c=>{
   const v=c.v.map(t=>`<p${t==='（中略）'?' class="om"':''}>${esc(t)}</p>`).join('');
   let th='';
@@ -249,12 +268,12 @@ footer{background:#efe5d2;padding:26px 0 40px;font-size:13px;color:var(--sub);te
    if(c.think.q) th+=`<p class="q">${c.think.q}</p>`;
    th+='</div>';
   }
+  const n=NUM[c.id],en=EN[c.id]||('Day '+n);
   return `<section class="ch wrap" id="${c.id}">
-   <div class="pic rv"><img src="img/g_${c.id}.webp?v=1" alt="${c.day} ${c.ttl}の絵" loading="lazy"><span class="badge">${c.day}</span>${c.when?`<span class="when">${c.when}</span>`:''}</div>
-   <div class="ttl rv"><h2>${c.ttl}</h2><span class="en">${c.en.toUpperCase()}</span></div>
-   <p class="head rv">${c.head}</p>
+   <div class="head rv"><div class="num${n.length>1||n==='∞'?' w':''}">${c.id==='c0'||c.id==='c8'?'':n}</div><div class="meta"><span class="lbl">${en} — ${c.en}</span><h2>${c.day==='序章'||c.day==='結び'?c.day+'　'+c.ttl:c.day.replace('第','第')+'　'+c.ttl}</h2><p class="catch">${c.head}</p></div></div>
+   <div class="pic rv"><img src="img/g_${c.id}.webp?v=1" alt="${c.day} ${c.ttl}の絵" loading="lazy">${c.when?`<span class="when">${c.when}</span>`:''}</div>
    <div class="grid">
-    <div class="verse rv">${v}<cite>${c.ref}</cite></div>
+    <div class="verse rv"><span class="lbl">口語訳</span>${v}<cite>${c.ref}</cite></div>
     <div class="rv">
      <div class="box"><h3>${c.sciT||'科学のはなし'}</h3>${c.sci.map(p=>`<p>${p}</p>`).join('')}</div>
      ${c.match?`<div class="box match"><h3>重なるところ</h3><p>${c.match}</p></div>`:''}
@@ -264,15 +283,12 @@ footer{background:#efe5d2;padding:26px 0 40px;font-size:13px;color:var(--sub);te
      ${c.note?`<div class="box note"><p>${c.note}</p></div>`:''}
     </div>
    </div>
-   <div class="sep"></div>
   </section>`;
  }).join('');
- // timeline
  const day=id=>G_CH.find(c=>c.id===id);
- $('#tlist').innerHTML=G_TL.map(r=>`<li class="rv"><span class="t">${r[0]}</span><span class="dot"></span><span class="e">${r[1]}${r[3]?'<small>対比</small>':''}</span><a class="d" href="#${r[2]}">${day(r[2]).day}</a></li>`).join('');
+ $('#tlist').innerHTML=G_TL.map(r=>`<li class="rv"><span class="t">${r[0]}</span><span class="dot"></span><span class="e">${r[1]}${r[3]?'<span class="tag">対比</span>':''}</span><a class="d" href="#${r[2]}">${day(r[2]).day}</a></li>`).join('');
  $('#srclist').innerHTML=G_SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('');
- // reveal
- const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'}):null;
  document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('on'));
  /* 音声ツアー */
  var TR=window.TR={a:null,marks:null,i:-1};
