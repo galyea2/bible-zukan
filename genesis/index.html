@@ -21,7 +21,8 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:500;font-size:16.5px;line-height:1.95;-webkit-font-smoothing:antialiased;overflow-x:clip}
-body:before{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(60% 50% at 85% 10%,rgba(70,86,150,.18),transparent 70%),radial-gradient(50% 40% at 5% 70%,rgba(120,90,60,.10),transparent 70%),radial-gradient(70% 60% at 50% 120%,rgba(60,50,110,.16),transparent 70%)}
+body:before{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;background:#0a0e1c url(img/bg_l.webp?v=1) center/cover no-repeat}
+@media (orientation:portrait){body:before{background-image:url(img/bg_p.webp?v=1)}}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -337,7 +338,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:13px;color
  /* 星空：またたく星と、ときどき流れ星。文字のじゃまをしないよう、星は小さく控えめに */
  (function(){const cv=$('#sky'),cx=cv.getContext('2d');let W,H,D,S=[],M=null,next=performance.now()+4000,last=0;
   function init(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
-   const n=Math.min(260,Math.round(W*H/4200));S=[];for(let i=0;i<n;i++){const big=Math.random()<.06;S.push({x:Math.random()*W,y:Math.random()*H*1.6,r:big?1.1+Math.random()*.6:.35+Math.random()*.6,a:big?.55:.12+Math.random()*.3,s:.4+Math.random()*1.6,p:Math.random()*6.3,g:Math.random()<.18})}}
+   const n=Math.min(70,Math.round(W*H/16000));S=[];for(let i=0;i<n;i++){const big=Math.random()<.1;S.push({x:Math.random()*W,y:Math.random()*H*1.6,r:big?1.1+Math.random()*.6:.35+Math.random()*.6,a:big?.55:.12+Math.random()*.3,s:.4+Math.random()*1.6,p:Math.random()*6.3,g:Math.random()<.18})}}
   function draw(t){const off=(scrollY*.04)%(H*1.6);cx.clearRect(0,0,W,H);
    for(const o of S){let y=o.y-off;if(y<0)y+=H*1.6;if(y>H)continue;const al=RM?o.a:o.a*(.55+.45*Math.sin(t/1000*o.s+o.p));
     cx.fillStyle=o.g?`rgba(240,214,160,${al})`:`rgba(235,240,255,${al})`;cx.beginPath();cx.arc(o.x,y,o.r,0,6.283);cx.fill();
