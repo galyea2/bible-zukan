@@ -13,9 +13,9 @@
    絵：章ごとの大きな絵を、金の額縁のように一本線で囲む。
    色と書体：深い夜の藍、生成りの文字、金の差し色。見出しは明朝、本文はゴシック、欧文はガラモン。
    配置：章番号の大きな数字、左に聖句、右に科学の解説。スマホでは一列。 */
-@font-face{font-family:'ZKG';src:url(fonts/zkg-500.woff2?v=3) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'ZKG';src:url(fonts/zkg-700.woff2?v=3) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'SMB';src:url(fonts/smb1-700.woff2?v=3) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'ZKG';src:url(fonts/zkg-500.woff2?v=4) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'ZKG';src:url(fonts/zkg-700.woff2?v=4) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'SMB';src:url(fonts/smb1-700.woff2?v=4) format('woff2');font-weight:700;font-display:swap}
 :root{--bg:#090c17;--bg2:#0f1424;--panel:rgba(255,255,255,.035);--ink:#ece6d8;--sub:#a9a493;--dim:#7d7a6f;--gold:#c8a96b;--gold2:#e6cf9c;--line:rgba(200,169,107,.28);--line2:rgba(236,230,216,.12);--blue:#8fa7d8;--hd:58px;
  --serif:'SMB','Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif;--sans:'ZKG','Hiragino Kaku Gothic ProN',sans-serif;--latin:'Cormorant Garamond','Times New Roman',serif}
 *{box-sizing:border-box;min-width:0}
@@ -76,13 +76,13 @@ h2.sec{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,40px)
   <div class="lbl">The Illustrated Bible — Genesis</div>
   <h1 class="tw">宇宙誕生、天地創造</h1>
   <div class="line"></div>
-  <p class="lead">科学が語る138億年と、創世記の「七日」をならべて</p>
+  <p class="lead">科学が語る138億年と、創世記の「七日」を重ねて</p>
   <p class="kvv"><span class="tw">はじめに神は天と地とを創造された。</span><small>創世記1章1節（口語訳）</small></p>
   <button class="kvtour" data-tour="1"><b>▶</b>音声ツアーで聞く<small>約3分</small></button>
-  <button class="v360" id="v360b" aria-haspopup="dialog" aria-label="360°体験 宇宙にダイブする七日間 の案内を開く">
+  <button class="v360" id="v360b" aria-haspopup="dialog" aria-label="360°体験 宇宙にダイブして天地創造の真ん中へ の案内を開く">
    <span class="v3sky" aria-hidden="true"></span>
    <span class="v360o" aria-hidden="true"><i></i><i class="r2"></i><b>360°</b></span>
-   <span class="v360t"><span class="v3new">NEW・360°体験</span><b>宇宙にダイブする七日間</b><small>スマホを動かして、天地創造のまんなかへ</small></span>
+   <span class="v360t"><span class="v3new">NEW・360°体験</span><b><span>宇宙にダイブして</span><span>天地創造の真ん中へ</span></b><small>スマホを動かして宇宙を360度観察</small></span>
    <span class="v3go" aria-hidden="true">体験する ›</span>
   </button>
  </div>
@@ -90,7 +90,7 @@ h2.sec{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,40px)
 </section>
 <style>
 /* 360°体験への小さなバナーと、くわしい案内 */
-.v360{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:16px;width:min(560px,100%);margin:20px auto 0;padding:14px 16px 14px 14px;border-radius:18px;border:1px solid var(--gold);background:linear-gradient(120deg,#0c1230,#1b1546 55%,#2a1a4a);color:var(--ink);font:inherit;cursor:pointer;text-align:left;box-shadow:0 0 0 1px rgba(230,207,156,.25),0 10px 30px rgba(0,0,0,.55),0 0 40px rgba(200,169,107,.25);transition:transform .3s,box-shadow .3s;animation:v3glow 3.2s ease-in-out infinite}
+.v360{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:16px;width:min(620px,100%);margin:20px auto 0;padding:14px 16px 14px 14px;border-radius:18px;border:1px solid var(--gold);background:linear-gradient(120deg,#0c1230,#1b1546 55%,#2a1a4a);color:var(--ink);font:inherit;cursor:pointer;text-align:left;box-shadow:0 0 0 1px rgba(230,207,156,.25),0 10px 30px rgba(0,0,0,.55),0 0 40px rgba(200,169,107,.25);transition:transform .3s,box-shadow .3s;animation:v3glow 3.2s ease-in-out infinite}
 .v360:hover,.v360:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 1px var(--gold2),0 14px 36px rgba(0,0,0,.6),0 0 60px rgba(230,207,156,.45)}
 @keyframes v3glow{50%{box-shadow:0 0 0 1px rgba(230,207,156,.45),0 10px 30px rgba(0,0,0,.55),0 0 60px rgba(230,207,156,.45)}}
 .v3sky{position:absolute;inset:0;z-index:-1;background:radial-gradient(1px 1px at 12% 30%,#fff,transparent),radial-gradient(1px 1px at 35% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 62% 22%,#fff6dd,transparent),radial-gradient(1px 1px at 80% 65%,#fff,transparent),radial-gradient(1px 1px at 92% 35%,#cfe0ff,transparent),radial-gradient(1.5px 1.5px at 48% 88%,#fff,transparent),radial-gradient(ellipse at 85% 50%,rgba(230,207,156,.35),transparent 55%);animation:v3tw 4s ease-in-out infinite alternate}
@@ -103,7 +103,7 @@ h2.sec{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,40px)
 .v360o i.r2::after{display:none}
 .v360t{flex:1;min-width:0}
 .v3new{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;color:#14100a;background:linear-gradient(#f3e2b5,#c8a96b);padding:3px 10px;border-radius:999px;margin-bottom:5px}
-.v360t b{display:block;font-family:var(--serif);font-size:clamp(17px,2.2vw,21px);letter-spacing:.06em;font-weight:700;line-height:1.35;color:#fff}
+.v360t b span{display:inline-block}.v360t b{display:block;font-family:var(--serif);font-size:clamp(17px,2.2vw,21px);letter-spacing:.06em;font-weight:700;line-height:1.35;color:#fff}
 .v360t small{display:block;font-size:12.5px;color:var(--sub);letter-spacing:.04em;margin-top:2px}
 .v3go{flex:none;font-weight:700;font-size:13.5px;color:#14100a;background:linear-gradient(#f3e2b5,#c8a96b);padding:9px 14px;border-radius:999px;box-shadow:0 0 18px rgba(200,169,107,.5)}
 @media (max-width:520px){.v360{gap:11px;padding:12px}.v360o{width:58px;height:58px}.v360o b{font-size:18px}.v3go{display:none}.v360t b{font-size:16px}}
