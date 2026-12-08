@@ -13,9 +13,9 @@
    絵：章ごとの大きな絵を、金の額縁のように一本線で囲む。
    色と書体：深い夜の藍、生成りの文字、金の差し色。見出しは明朝、本文はゴシック、欧文はガラモン。
    配置：章番号の大きな数字、左に聖句、右に科学の解説。スマホでは一列。 */
-@font-face{font-family:'ZKG';src:url(fonts/zkg-500.woff2?v=2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'ZKG';src:url(fonts/zkg-700.woff2?v=2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'SMB';src:url(fonts/smb1-700.woff2?v=2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'ZKG';src:url(fonts/zkg-500.woff2?v=3) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'ZKG';src:url(fonts/zkg-700.woff2?v=3) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'SMB';src:url(fonts/smb1-700.woff2?v=3) format('woff2');font-weight:700;font-display:swap}
 :root{--bg:#090c17;--bg2:#0f1424;--panel:rgba(255,255,255,.035);--ink:#ece6d8;--sub:#a9a493;--dim:#7d7a6f;--gold:#c8a96b;--gold2:#e6cf9c;--line:rgba(200,169,107,.28);--line2:rgba(236,230,216,.12);--blue:#8fa7d8;--hd:58px;
  --serif:'SMB','Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif;--sans:'ZKG','Hiragino Kaku Gothic ProN',sans-serif;--latin:'Cormorant Garamond','Times New Roman',serif}
 *{box-sizing:border-box;min-width:0}
@@ -79,9 +79,78 @@ h2.sec{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,40px)
   <p class="lead">科学が語る138億年と、創世記の「七日」をならべて</p>
   <p class="kvv"><span class="tw">はじめに神は天と地とを創造された。</span><small>創世記1章1節（口語訳）</small></p>
   <button class="kvtour" data-tour="1"><b>▶</b>音声ツアーで聞く<small>約3分</small></button>
+  <button class="v360" id="v360b" aria-haspopup="dialog" aria-label="360°体験 宇宙にダイブする七日間 の案内を開く">
+   <span class="v3sky" aria-hidden="true"></span>
+   <span class="v360o" aria-hidden="true"><i></i><i class="r2"></i><b>360°</b></span>
+   <span class="v360t"><span class="v3new">NEW・360°体験</span><b>宇宙にダイブする七日間</b><small>スマホを動かして、天地創造のまんなかへ</small></span>
+   <span class="v3go" aria-hidden="true">体験する ›</span>
+  </button>
  </div>
  <div class="scroll">scroll</div>
 </section>
+<style>
+/* 360°体験への小さなバナーと、くわしい案内 */
+.v360{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:16px;width:min(560px,100%);margin:20px auto 0;padding:14px 16px 14px 14px;border-radius:18px;border:1px solid var(--gold);background:linear-gradient(120deg,#0c1230,#1b1546 55%,#2a1a4a);color:var(--ink);font:inherit;cursor:pointer;text-align:left;box-shadow:0 0 0 1px rgba(230,207,156,.25),0 10px 30px rgba(0,0,0,.55),0 0 40px rgba(200,169,107,.25);transition:transform .3s,box-shadow .3s;animation:v3glow 3.2s ease-in-out infinite}
+.v360:hover,.v360:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 1px var(--gold2),0 14px 36px rgba(0,0,0,.6),0 0 60px rgba(230,207,156,.45)}
+@keyframes v3glow{50%{box-shadow:0 0 0 1px rgba(230,207,156,.45),0 10px 30px rgba(0,0,0,.55),0 0 60px rgba(230,207,156,.45)}}
+.v3sky{position:absolute;inset:0;z-index:-1;background:radial-gradient(1px 1px at 12% 30%,#fff,transparent),radial-gradient(1px 1px at 35% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 62% 22%,#fff6dd,transparent),radial-gradient(1px 1px at 80% 65%,#fff,transparent),radial-gradient(1px 1px at 92% 35%,#cfe0ff,transparent),radial-gradient(1.5px 1.5px at 48% 88%,#fff,transparent),radial-gradient(ellipse at 85% 50%,rgba(230,207,156,.35),transparent 55%);animation:v3tw 4s ease-in-out infinite alternate}
+@keyframes v3tw{to{opacity:.55}}
+.v360o{position:relative;width:74px;height:74px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,246,221,.55),rgba(230,207,156,.15) 45%,transparent 70%)}
+.v360o b{font-family:var(--latin);font-style:italic;font-size:22px;color:#fff;text-shadow:0 0 12px var(--gold2)}
+.v360o i{position:absolute;inset:0;border-radius:50%;border:1.5px dashed var(--gold);animation:v360s 14s linear infinite}
+.v360o i.r2{inset:9px;border:1px solid rgba(230,207,156,.5);border-left-color:transparent;border-right-color:transparent;animation-duration:5s;animation-direction:reverse}
+.v360o i::after{content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px var(--gold2)}
+.v360o i.r2::after{display:none}
+.v360t{flex:1;min-width:0}
+.v3new{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;color:#14100a;background:linear-gradient(#f3e2b5,#c8a96b);padding:3px 10px;border-radius:999px;margin-bottom:5px}
+.v360t b{display:block;font-family:var(--serif);font-size:clamp(17px,2.2vw,21px);letter-spacing:.06em;font-weight:700;line-height:1.35;color:#fff}
+.v360t small{display:block;font-size:12.5px;color:var(--sub);letter-spacing:.04em;margin-top:2px}
+.v3go{flex:none;font-weight:700;font-size:13.5px;color:#14100a;background:linear-gradient(#f3e2b5,#c8a96b);padding:9px 14px;border-radius:999px;box-shadow:0 0 18px rgba(200,169,107,.5)}
+@media (max-width:520px){.v360{gap:11px;padding:12px}.v360o{width:58px;height:58px}.v360o b{font-size:18px}.v3go{display:none}.v360t b{font-size:16px}}
+/* 下へ進んだあとも、右下に小さな 360° ボタン */
+.v3fab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;width:62px;height:62px;border-radius:50%;border:1px solid var(--gold);background:radial-gradient(circle,#2a1a4a,#0c1230);color:#fff;font:italic 600 16px/1 var(--latin);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.6),0 0 24px rgba(200,169,107,.4);opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .4s,transform .4s}
+.v3fab.on{opacity:1;transform:none;pointer-events:auto}
+.v3fab small{display:block;font:700 9px/1.2 var(--sans);letter-spacing:.06em;color:var(--gold2);margin-top:3px;font-style:normal}
+@keyframes v360s{to{transform:rotate(360deg)}}
+#v360d{width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 40px);padding:0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#141a30,#090c17 70%);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(200,169,107,.15);overflow:auto}
+#v360d::backdrop{background:rgba(3,5,12,.72);backdrop-filter:blur(4px)}
+#v360d .vb{padding:30px clamp(20px,5vw,36px) 28px;position:relative}
+#v360d .vx{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:none;color:var(--sub);font-size:20px;line-height:1;cursor:pointer}
+#v360d .vx:hover{color:var(--ink);border-color:var(--gold)}
+#v360d .ve{font-family:var(--latin);font-style:italic;color:var(--gold);font-size:15px;letter-spacing:.08em}
+#v360d h2{font-family:var(--serif);font-size:clamp(28px,6vw,38px);letter-spacing:.1em;margin:6px 0 2px;line-height:1.3}
+#v360d .vs{font-family:var(--serif);color:var(--gold2);font-size:17px;letter-spacing:.14em;margin:0 0 16px}
+#v360d p.vd{font-size:15px;line-height:1.95;color:var(--ink);margin:0 0 16px}
+#v360d .vc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+#v360d .vc li{font-size:12.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--gold2)}
+#v360d .vday{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 22px;padding:0;list-style:none}
+#v360d .vday li{text-align:center;font-size:11px;line-height:1.4;color:var(--sub);padding:8px 2px;border-radius:8px;background:var(--panel);border:1px solid var(--line2)}
+#v360d .vday b{display:block;font-family:var(--latin);font-style:italic;font-size:18px;color:var(--gold2)}
+#v360d .vgo{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;background:linear-gradient(#f3e2b5,#c8a96b);color:#14100a;font-weight:700;font-size:16px;letter-spacing:.08em;text-decoration:none;box-shadow:0 0 30px rgba(200,169,107,.35)}
+#v360d .vgo:hover{filter:brightness(1.06)}
+#v360d .vn{font-size:12px;color:var(--dim);text-align:center;margin:10px 0 0}
+@media (max-width:520px){#v360d .vday{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.v360o i{animation:none}}
+</style>
+<dialog id="v360d" aria-labelledby="v360h">
+ <div class="vb">
+  <button class="vx" id="v360x" aria-label="閉じる">×</button>
+  <div class="ve">Special Experience · 360°</div>
+  <h2 id="v360h">天地創造</h2>
+  <p class="vs">宇宙にダイブする七日間</p>
+  <p class="vd">「光あれ」。本物の星のデータでつくった宇宙の中で、創世記1章の七日間を体験します。スマホを動かせば、まわり360度すべてが天地創造の舞台です。</p>
+  <ul class="vc"><li>約6分</li><li>音声あり</li><li>スマホは動かして見わたす</li><li>パソコンはドラッグ</li></ul>
+  <ul class="vday" aria-label="七日間"><li><b>1</b>光</li><li><b>2</b>大空</li><li><b>3</b>地と植物</li><li><b>4</b>太陽・月・星</li><li><b>5</b>魚と鳥</li><li><b>6</b>獣と人</li><li><b>7</b>休み</li></ul>
+  <a class="vgo" href="https://galyea2.github.io/idou-ai/genesis/" target="_blank" rel="noopener">宇宙へダイブする <span aria-hidden="true">→</span></a>
+  <p class="vn">新しいタブで開きます</p>
+ </div>
+</dialog>
+<script>
+{const d=document.getElementById('v360d');document.getElementById('v360b').onclick=()=>d.showModal();
+const f=document.createElement('button');f.className='v3fab';f.setAttribute('aria-label','360°体験の案内を開く');f.innerHTML='360°<small>体験</small>';document.body.appendChild(f);f.onclick=()=>d.showModal();
+new IntersectionObserver(es=>f.classList.toggle('on',!es[0].isIntersecting)).observe(document.getElementById('v360b'));document.getElementById('v360x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+</script>
+
 
 <style>
 .about{padding-top:clamp(70px,10vw,120px);padding-bottom:30px}
