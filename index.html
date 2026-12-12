@@ -1052,6 +1052,9 @@ footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color
 .aupg .grid b{display:block;font:400 15px/1.4 "Mochiy Pop One",sans-serif}
 .aupg .grid small{font-size:12px;color:var(--sub)}
 .aupg h2{text-align:center}
+.mtjump{position:fixed;right:10px;bottom:196px;z-index:41;width:88px;height:88px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:#fff;background:radial-gradient(circle at 35% 30%,#e0b94c,#a5781c 75%);border:3px solid #fff3cf;box-shadow:0 4px 0 #6f4f10;font-family:"Mochiy Pop One",sans-serif;line-height:1.15;transition:transform .2s}.mtjump:hover{transform:scale(1.08) rotate(4deg)}.mtjump .d{font-size:18px;line-height:1}.mtjump b{font-size:15px;font-weight:400;margin-top:2px}.mtjump small{font-size:10px}
+@media (max-width:760px){.mtjump{width:70px;height:70px;bottom:172px;right:8px}.mtjump .d{font-size:14px}.mtjump b{font-size:12.5px}}
+.mtgo{background:linear-gradient(180deg,#e0b94c,#b0841f)!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -1061,6 +1064,7 @@ footer .nlink{display:inline-block;margin-top:6px;background:none;border:0;color
 <nav class="dots" id="dots" aria-label="時代"></nav>
 <a class="back" id="back" href="#top" hidden><svg viewBox="0 0 54 40" aria-hidden="true"><path d="M27 8 Q16 2 3 4 V36 Q16 34 27 39 Q38 34 51 36 V4 Q38 2 27 8Z" fill="#fff"/><path d="M27 8 V39" stroke="#c8463c" stroke-width="2"/></svg>表紙に<br>もどる</a>
 <a class="ntjump" href="https://galyea2.github.io/bible-zukan/nt/" target="_blank" rel="noopener" aria-label="新約バージョンへ"><span class="d">🕊</span><b>新約</b><small>バージョン</small><i>➜</i></a>
+<a class="mtjump" href="match/" aria-label="わたしに似た人物さがし"><span class="d">🔍</span><b>似た人</b><small>さがす</small></a>
 <a class="pagetop" href="#" id="ptop">▲<br>PAGE<br>TOP</a>
 <div class="menu" id="menu"><div class="in tex"><button class="x" id="close" aria-label="とじる">✕</button><h2>もくじ</h2><ul id="toc"></ul></div></div>
 <main id="view"></main>
@@ -1229,7 +1233,7 @@ function nextVol(){return `<section class="nextv" id="next"><div class="nvbg"></
   <div class="nvfig"><span class="nvlight"></span><img src="img/w/c_jesus_sil.webp" alt="シルエットの人物"></div>
   <p class="nv2">約束は次の時代へとつながっていく。</p>
   <p class="nv3"><span>新約聖書へ つづく</span></p>
-  <a class="mbtn nt nvgo" href="https://galyea2.github.io/bible-zukan/nt/" target="_blank" rel="noopener">聖書図鑑 Vol.2 新約聖書をひらく <b>✦</b></a><a class="mbtn nt nvgo" style="margin-top:10px" href="https://galyea2.github.io/bible-zukan/ec/" target="_blank" rel="noopener">聖書図鑑 Vol.3 初代教会をひらく <b>✦</b></a><a class="mbtn nt nvgo" style="margin-top:10px" href="https://galyea2.github.io/bible-zukan/church/" target="_blank" rel="noopener">聖書図鑑 Vol.4 中世の教会と宗教改革をひらく <b>✦</b></a></div></section>`}
+  <a class="mbtn nt nvgo" href="https://galyea2.github.io/bible-zukan/nt/" target="_blank" rel="noopener">聖書図鑑 Vol.2 新約聖書をひらく <b>✦</b></a><a class="mbtn nt nvgo" style="margin-top:10px" href="https://galyea2.github.io/bible-zukan/ec/" target="_blank" rel="noopener">聖書図鑑 Vol.3 初代教会をひらく <b>✦</b></a><a class="mbtn nt nvgo" style="margin-top:10px" href="https://galyea2.github.io/bible-zukan/church/" target="_blank" rel="noopener">聖書図鑑 Vol.4 中世の教会と宗教改革をひらく <b>✦</b></a><a class="mbtn nvgo mtgo" style="margin-top:14px" href="match/">🔍 わたしに似た人物をさがす（総勢204人） <b>✦</b></a></div></section>`}
 function cover(){
   return `<section class="cover land zk" id="top"><div class="zkbg" aria-hidden="true"><img class="zkimg" src="img/w/cover_bg.webp" alt="" onerror="this.remove()"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span class="zlab l1">No.01 ─ OLD TESTAMENT</span><span class="zlab l2">BIBLE ENCYCLOPEDIA</span><span class="spec s1"></span><span class="spec s2"></span></div><div class="in wrap">
    <h1 class="title"><img class="logo-t" src="img/w/title_logo.webp" width="1200" height="${Math.round(1200*504/1200)}" alt="聖書図鑑 ～Vol.1 旧約聖書～"></h1>

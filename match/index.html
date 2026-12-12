@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>わたしに似た人物さがし | 聖書図鑑</title>
+<meta name="description" content="いまの状況とこれからのビジョンを書くと、聖書図鑑に登場する人物の中から、あなたにいちばん近い人が見つかります。">
+<meta property="og:title" content="わたしに似た人物さがし | 聖書図鑑">
+<meta property="og:description" content="いまの状況とビジョンを書くと、聖書の人物の中からあなたに近い人が見つかります。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--green:#44843f;--green2:#2f6a2c;--mustard:#c6a23c;--cream:#f7f1df;--paper:#efe7d2;--ink:#4e4636;--sub:#7a705c;--red:#c8463c;--hl:#f6e27a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;line-height:1.8}
+.pop{font-family:"Mochiy Pop One","Zen Maru Gothic",sans-serif;font-weight:400}
+a{color:var(--green2)}
+.mast{background:var(--green);color:#fff;padding:10px 18px}
+.mast .w{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mast a{color:#fff;text-decoration:none;font-family:"Mochiy Pop One",sans-serif;font-size:17px}
+.mast small{font-size:12px;opacity:.85;margin-left:4px}
+.mast nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.mast nav a{font-family:inherit;font-size:12.5px;font-weight:700;padding:4px 11px;border:1px solid #ffffff80;border-radius:99px}
+.mast nav a:hover{background:#ffffff22}
+main{max-width:1040px;margin:0 auto;padding:34px 18px 70px}
+.hero{text-align:center;margin-bottom:26px}
+.hero .lb{display:inline-block;background:var(--mustard);color:#fff;font-size:13px;font-weight:700;padding:3px 14px;border-radius:99px;letter-spacing:.08em}
+.hero h1{margin:12px 0 8px;font-size:clamp(28px,5vw,44px);line-height:1.3;color:var(--green2)}
+.hero h1 span{display:inline-block}
+.hero p{margin:0;color:var(--sub);font-size:clamp(14px,1.8vw,16px)}
+.hero p b{color:var(--red);font-size:1.25em}
+.strip{display:flex;justify-content:center;margin:18px auto 0;height:56px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);max-width:760px}
+.strip .tr{display:flex;gap:8px;animation:mq 60s linear infinite;width:max-content}
+.strip img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:#fffaf0;border:2px solid #fff;box-shadow:0 2px 6px #0002}
+@keyframes mq{to{transform:translateX(-50%)}}
+.form{background:var(--cream);border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 6px 0 #d9ceb1,0 14px 30px #4e463622;border:2px solid #fff}
+.q{margin-bottom:22px}
+.q label{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--green2);margin-bottom:8px}
+.q label i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-size:15px;flex:none}
+.q label small{font-family:"Zen Maru Gothic",sans-serif;color:var(--sub);font-size:13px;font-weight:500}
+textarea{width:100%;min-height:96px;resize:vertical;border:2px solid #e2d7bb;border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);background:#fffdf6;outline:none;transition:border-color .2s,box-shadow .2s}
+textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px #44843f22}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chips button{font:inherit;font-size:13px;font-weight:700;color:var(--green2);background:#fff;border:1.5px solid #cfe0c8;border-radius:99px;padding:4px 12px;cursor:pointer;transition:background .2s,transform .15s}
+.chips button:hover{background:#eaf3e6;transform:translateY(-1px)}
+.chips button.on{background:var(--green);border-color:var(--green);color:#fff}
+.go{display:block;margin:6px auto 0;font-family:"Mochiy Pop One",sans-serif;font-size:19px;color:#fff;background:var(--red);border:0;border-radius:99px;padding:15px 40px;cursor:pointer;box-shadow:0 5px 0 #9c3029;transition:transform .12s,box-shadow .12s}
+.go:hover{transform:translateY(-1px)}.go:active{transform:translateY(4px);box-shadow:0 1px 0 #9c3029}
+.note{text-align:center;font-size:12.5px;color:var(--sub);margin:12px 0 0}
+#err{text-align:center;color:var(--red);font-weight:700;min-height:1.6em;margin:10px 0 0}
+/* 検索中 */
+#busy{display:none;text-align:center;padding:40px 0 10px}
+#busy.on{display:block}
+#busy .fl{width:140px;height:140px;margin:0 auto 14px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 6px 20px #0002;background:#fffaf0}
+#busy .fl img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+#busy p{margin:0;color:var(--green2);font-size:16px}
+/* 結果 */
+#res{display:none;margin-top:34px}
+#res.on{display:block;animation:up .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.r1{position:relative;display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:clamp(16px,3vw,34px);align-items:center;background:#fffdf6;border-radius:24px;padding:clamp(18px,3vw,32px);border:3px solid var(--mustard);box-shadow:0 8px 0 #e0c77a,0 18px 40px #4e463626}
+.r1 .tag{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:var(--mustard);color:#fff;font-family:"Mochiy Pop One",sans-serif;font-size:15px;padding:5px 18px;border-radius:99px;white-space:nowrap;box-shadow:0 3px 0 #a7862a}
+.r1 .ph{aspect-ratio:1;border-radius:20px;background:radial-gradient(circle at 50% 40%,#fff,#f3ead1);display:grid;place-items:center;overflow:hidden}
+.r1 .ph img{width:100%;height:100%;object-fit:contain}
+.vol{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--green);border-radius:99px;padding:2px 11px}
+.r1 h2{margin:8px 0 0;font-size:clamp(28px,4.4vw,42px);line-height:1.25;color:var(--ink)}
+.r1 .en{color:var(--sub);font-size:14px;font-style:italic}
+.r1 .one{margin:12px 0 14px;font-size:clamp(16px,2vw,19px);font-weight:700;color:var(--green2);line-height:1.7}
+.pt{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.pts{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.pts span{background:var(--hl);color:var(--ink);font-weight:700;font-size:14px;padding:3px 12px;border-radius:8px}
+.why{margin:0 0 18px;font-size:15px;line-height:1.9;background:var(--cream);border-left:4px solid var(--mustard);padding:10px 14px;border-radius:0 10px 10px 0}
+.why q{font-weight:700;color:var(--red)}
+.rd{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#fff;background:var(--green);text-decoration:none;padding:11px 22px;border-radius:99px;box-shadow:0 4px 0 var(--green2)}
+.rd:hover{filter:brightness(1.06)}
+.more{margin-top:34px}
+.more h3{text-align:center;color:var(--green2);font-size:18px;margin:0 0 14px}
+.r2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.r2 a{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;background:#fffdf6;border-radius:18px;padding:14px;text-decoration:none;color:var(--ink);border:2px solid #fff;box-shadow:0 4px 0 #d9ceb1;transition:transform .2s}
+.r2 a:hover{transform:translateY(-3px)}
+.r2 img{width:92px;height:92px;object-fit:contain;border-radius:14px;background:radial-gradient(circle at 50% 40%,#fff,#f3ead1)}
+.r2 b{display:block;font-size:19px;margin:3px 0 2px}
+.r2 small{display:block;font-size:13px;color:var(--sub);line-height:1.6}
+.again{display:block;margin:30px auto 0;font:inherit;font-weight:700;font-size:15px;color:var(--green2);background:#fff;border:2px solid var(--green);border-radius:99px;padding:9px 26px;cursor:pointer}
+.ft{text-align:center;color:var(--sub);font-size:12.5px;margin-top:50px}
+@media (max-width:720px){
+ .r1{grid-template-columns:1fr;text-align:center;padding-top:30px}.r1 .ph{max-width:240px;margin:0 auto}
+ .pts{justify-content:center}.why{text-align:left}
+ .r2{grid-template-columns:1fr}
+ .mast nav{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.strip .tr{animation:none}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="w"><a href="../">聖書図鑑 <small>～わたしに似た人物さがし～</small></a>
+<nav aria-label="図鑑"><a href="../">Vol.1 旧約</a><a href="../nt/">Vol.2 新約</a><a href="../ec/">Vol.3 初代教会</a><a href="../church/">Vol.4 中世・宗教改革</a></nav></div></header>
+<main>
+ <section class="hero">
+  <span class="lb">聖書図鑑の総勢 <span id="cntA">204</span>人から</span>
+  <h1 class="pop"><span>わたしに似た</span><span>人物さがし</span></h1>
+  <p>いまの状況と、これからのビジョンを書いてください。<br>旧約から宗教改革まで、<b id="cntB">204</b>人の歩みの中から、あなたにいちばん近い人が見つかります。</p>
+  <div class="strip" aria-hidden="true"><div class="tr" id="strip"></div></div>
+ </section>
+
+ <form class="form" id="f" autocomplete="off">
+  <div class="q"><label for="t1" class="pop"><i>1</i>いまの状況・悩み<small>（どんなことでも）</small></label>
+   <textarea id="t1" placeholder="例：人前で話すのが苦手で、自信が持てません。来年から新しい環境に移ることになって不安です。"></textarea>
+   <div class="chips" data-for="t1"></div></div>
+  <div class="q"><label for="t2" class="pop"><i>2</i>これからのビジョン<small>（こうなりたい・やりたいこと）</small></label>
+   <textarea id="t2" placeholder="例：いつかチームを引っぱるリーダーになって、困っている人を支える仕組みをつくりたい。"></textarea>
+   <div class="chips" data-for="t2"></div></div>
+  <button class="go" type="submit">似ている人物をさがす</button>
+  <p id="err" role="alert"></p>
+  <p class="note">書いた内容はこの画面の中だけで使い、どこにも送信・保存しません。</p>
+ </form>
+
+ <div id="busy" aria-live="polite"><div class="fl"><img id="flip" alt=""></div><p class="pop">204人の物語をめくっています…</p></div>
+
+ <section id="res" aria-live="polite"></section>
+ <p class="ft">聖書図鑑　旧約65・新約56・初代教会32・中世と宗教改革45のページ（書物の1ページをのぞく）に登場する、総勢204人の中からさがします。</p>
+</main>
+<script src="data.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const VOL=['','旧約','新約','初代教会','中世・宗教改革'];
+const P=MP.map(([v,n,en,one,img,href,th,dk])=>({v,n,en,one,img,href,th,dk})).filter(p=>p.dk>=.6);
+/* 顔ぶれの帯 */
+const sh=[...P].sort(()=>Math.random()-.5).slice(0,40);$('strip').innerHTML=[...sh,...sh].map(p=>`<img src="${p.img}" alt="" loading="lazy" decoding="async">`).join('');
+/* よくある状況・ビジョンのチップ */
+const CH={t1:['自信がない','失敗して落ちこんでいる','先が見えなくて不安','新しい環境に移る','人間関係で傷ついた','家族のことで悩んでいる','結果が出ない時期が長い','大切な人を失った','人と比べてしまう','体や心の調子が悪い'],
+ t2:['人を導くリーダーになりたい','世の中の仕組みを変えたい','ゼロから何かをつくりたい','困っている人を支えたい','学び続けて専門家になりたい','世界に出て活躍したい','言葉や作品で表現したい','生まれ変わって新しい自分になりたい','右腕として誰かを支えたい','教えて次の世代に伝えたい']};
+document.querySelectorAll('.chips').forEach(box=>{const t=$(box.dataset.for);box.innerHTML=CH[box.dataset.for].map(c=>`<button type="button">${c}</button>`).join('');
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=b.textContent;
+  if(b.classList.toggle('on'))t.value=(t.value.trim()?t.value.trim()+'。':'')+w;else t.value=t.value.replace(new RegExp('。?'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')),'').replace(/^。/,'');t.focus()})});
+/* テーマを読み取る */
+function read(text,wt,acc){const s=text.replace(/\s+/g,''),M=[];
+ for(const [k,[lb,ws]] of Object.entries(MT))for(const w of ws){let i=s.indexOf(w);while(i>=0){M.push({k,w,i,e:i+w.length});i=s.indexOf(w,i+1)}}
+ M.sort((a,b)=>(b.e-b.i)-(a.e-a.i));const cov=[];const seen={};
+ for(const m of M){if(cov.some(c=>m.i>=c.i&&m.e<=c.e&&!(c.i===m.i&&c.e===m.e)))continue;cov.push(m);
+  const key=m.k+'|'+m.w;if(seen[key])continue;seen[key]=1;acc[m.k]=acc[m.k]||{s:0,n:0,w:[]};if(acc[m.k].n<2){acc[m.k].n++;acc[m.k].s+=wt;acc[m.k].w.push(m.w)}}
+ return acc}
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967296}
+function rank(t1,t2){const U=read(t2,1.15,read(t1,1,{}));const keys=Object.keys(U);if(!keys.length)return null;
+ const R=P.map(p=>{let s=0;const m=[];p.th.forEach((t,i)=>{if(U[t]){const w=[1.6,1.3][i]||1;s+=U[t].s*w;m.push(t)}});
+  s=s/Math.pow(p.th.length,.2)*p.dk+hash(t1+t2+p.n)*.04;return {p,s,m}}).filter(r=>r.m.length).sort((a,b)=>b.s-a.s);
+ return {U,R}}
+/* 結果 */
+function quoteOf(U,ts){const w=[];ts.forEach(t=>U[t].w.forEach(x=>{if(!w.includes(x))w.push(x)}));return w.slice(0,3)}
+function show({U,R}){const [a,...rest]=R;const top=a.m.sort((x,y)=>U[y].s-U[x].s);
+ const qs=quoteOf(U,top);
+ $('res').innerHTML=`<div class="r1"><span class="tag">あなたにいちばん近いのは…</span>
+  <div class="ph"><img src="${a.p.img}" alt="${esc(a.p.n)}"></div>
+  <div><span class="vol">聖書図鑑 ${VOL[a.p.v]}</span><h2 class="pop">${esc(a.p.n)}</h2><div class="en">${esc(a.p.en)}</div>
+  <p class="one">${esc(a.p.one)}</p>
+  <div class="pt">あなたと重なるところ</div><div class="pts">${top.slice(0,4).map(t=>`<span>${MT[t][0]}</span>`).join('')}</div>
+  <p class="why">あなたが書いた${qs.map(w=>`<q>${esc(w)}</q>`).join('・')}ということばが、${esc(a.p.n)}の歩みと重なりました。${esc(a.p.n)}も「${top.slice(0,2).map(t=>MT[t][0]).join('」「')}」の中を生きた人です。</p>
+  <a class="rd" href="${a.p.href}">${esc(a.p.n)}のページを読む →</a></div></div>
+  ${rest.length?`<div class="more"><h3 class="pop">こんな人とも似ています</h3><div class="r2">${rest.slice(0,2).map(r=>`<a href="${r.p.href}"><img src="${r.p.img}" alt="" loading="lazy"><span><span class="vol">${VOL[r.p.v]}</span><b>${esc(r.p.n)}</b><small>${r.m.slice(0,3).map(t=>MT[t][0]).join('・')}</small></span></a>`).join('')}</div></div>`:''}
+  <button class="again" type="button" id="again">書きなおして、もう一度さがす</button>`;
+ $('res').classList.add('on');$('again').onclick=()=>{$('res').classList.remove('on');$('t1').focus();$('f').scrollIntoView({behavior:'smooth'})};
+ $('res').scrollIntoView({behavior:'smooth',block:'start'})}
+$('f').addEventListener('submit',e=>{e.preventDefault();const t1=$('t1').value.trim(),t2=$('t2').value.trim();$('err').textContent='';
+ if((t1+t2).length<4){$('err').textContent='いまの状況か、これからのビジョンを書いてください。下のボタンから選ぶこともできます。';return}
+ const r=rank(t1,t2);
+ if(!r||!r.R.length){$('err').textContent='もう少しくわしく書いてみてください（例：「自信がない」「人を支えたい」）。下のボタンから選ぶこともできます。';return}
+ $('res').classList.remove('on');$('busy').classList.add('on');$('busy').scrollIntoView({behavior:'smooth',block:'center'});
+ let i=0;const fl=$('flip'),iv=setInterval(()=>{fl.src=P[(Math.random()*P.length)|0].img;i++},110);
+ setTimeout(()=>{clearInterval(iv);$('busy').classList.remove('on');show(r)},1500)});
+})();
+</script>
+</body>
+</html>
