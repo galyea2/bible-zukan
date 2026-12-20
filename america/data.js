@@ -61,5 +61,5 @@ stowe:[155,0],douglass:[185,0],truth:[180,0],tubman:[152,0],lincoln:[193,0],
 moody:[170,0],crosby:[150,0],hepburn:[175,0],clark:[180,0],niijima:[160,0]};
 
 // 章扉の絵（img/ch_*.webp）と年表の場面の絵（img/s*.webp）のうち、届いたもの
-window.EC_HASCH=['c1', 'c2', 'c3', 'c4', 'c5', 'c6'];
+window.EC_HASCH=['c1','c2','c3','c4','c5','c6'];
 window.EC_HASSCENE=['s1607', 's1741', 's1791', 's1838', 's1861', 's1865', 's1869', 's1886'];
