@@ -393,10 +393,10 @@ footer small{display:block;margin-top:24px;font-size:11px;opacity:.75}
 <div id="pm" role="dialog" aria-modal="true"><div class="box"></div></div>
 <div id="notice"><div class="box"><b>ようこそ</b>この図鑑の文章や絵は、有志が手づくりしたものです。この巻では、信仰の歩みとともに、先住民の人々や奴隷とされた人々の苦しみにもふれています。くわしく知りたいときは、教会などくわしい方にもぜひ聞いてみてください。<br><button>はじめる</button></div></div>
 
-<script src="data.js?v=1"></script>
+<script src="data.js?v=2"></script>
 <script src="detail.js?v=1"></script>
-<script src="history.js?v=1"></script>
-<script src="dims.js?v=1"></script>
+<script src="history.js?v=2"></script>
+<script src="dims.js?v=2"></script>
 <script>
 (function(){
 var E=EC_ERAS,P=EC_PEOPLE,D=window.EC_DETAIL||{},ROMAN=['I','II','III','IV','V','VI','VII'];
@@ -421,7 +421,7 @@ var gh='';ROWS.forEach(function(r,ri){gh+='<div class="row r'+ri+'">'+r.map(func
 document.getElementById('grp').insertAdjacentHTML('beforeend',gh);
 /* 年表の絵：鉛筆の下がき → 色 の順にスクロールで描かれる */
 var AR=window.EC_AR||{},ZZ='M-12,-8 L127,6 L-12,20 L127,34 L-12,48 L127,62 L-12,76 L127,90 L-12,104 L127,118';
-function drawArt(h,i,c){if(!h.img)return '';var L='',k='img/k/',m='mk'+i,ims=[];var HS=window.EC_HASSCENE||[];
+function drawArt(h,i,c){if(!h.img)return '';var L='',k='img/k/',m='mk'+i,ims=[];var HS=window.EC_HASSCENE||[];if(h.img.s&&HS.indexOf(h.img.s)<0)return '';
  if(h.img.s){ims=[{s:h.img.s,x:-9,y:-9,w:133,h:118,par:'xMidYMid slice'}]}
  else{var ps=h.img.p,H=ps.length>1?90:104,ws=ps.map(function(id){return (AR[id]||.38)*H}),tw=ws.reduce(function(a,b){return a+b},0)+(ps.length-1)*2,x=(115-tw)/2;
   ps.forEach(function(id,j){ims.push({s:'c_'+id,id:id,x:x,y:98-H,w:ws[j],h:H,par:'xMidYMax meet'});x+=ws[j]+2})}
