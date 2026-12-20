@@ -502,7 +502,7 @@ body.touring .mtpill{display:none}
 <script src="detail.js?v=1"></script>
 <script src="history.js?v=2"></script>
 <script src="dims.js?v=2"></script>
-<script src="tour.js?v=1"></script>
+<script src="tour.js?v=2"></script>
 <script>
 (function(){
 var E=EC_ERAS,P=EC_PEOPLE,D=window.EC_DETAIL||{},ROMAN=['I','II','III','IV','V','VI','VII'];
@@ -691,15 +691,15 @@ function tourGo(j){var tg=TOUR[j][0],el=null,hl=null,nm='聖書図鑑 第五巻'
  var bar=document.getElementById('tourbar');if(bar){bar.querySelector('.tt b').textContent=nm;bar.querySelector('.stub b').textContent=(j<9?'0':'')+(j+1)}}
 function tourStart(){tourStop();closeP();document.body.classList.add('touring');var bar=document.createElement('div');bar.id='tourbar';bar.setAttribute('role','region');bar.setAttribute('aria-label','音声ツアー');
  bar.innerHTML='<div class="stub"><small>STATION</small><b>01</b><small>of '+TOUR.length+'</small></div><div class="main"><button class="tp" aria-label="一時停止">'+ICP+'</button><div class="tt"><small>All Aboard! · 音声ツアー</small><b>聖書図鑑 第五巻</b><div class="tb"><i></i><em></em></div></div><button class="tx" aria-label="ツアーを終える">×</button></div>';document.body.appendChild(bar);
- var a=new Audio();TR.a=a;TR.user=1;fetch('media/voice_tour.json?v=1').then(function(r){return r.json()}).then(function(m){TR.marks=m});
+ var a=new Audio();TR.a=a;TR.user=1;fetch('media/voice_tour.json?v=2').then(function(r){return r.json()}).then(function(m){TR.marks=m});
  var tp=bar.querySelector('.tp'),bi=bar.querySelector('.tb i'),be=bar.querySelector('.tb em');
  tp.onclick=function(){if(a.paused){if(a.ended)return;TR.user=1;a.play()}else a.pause()};bar.querySelector('.tx').onclick=tourStop;
  bar.querySelector('.tb').onclick=function(ev){if(!a.duration||a.muted)return;var r=this.getBoundingClientRect();a.currentTime=a.duration*Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))};
  a.onplay=function(){if(!TR.user){a.pause();return}TR.user=0;tp.innerHTML=ICP;tp.setAttribute('aria-label','一時停止')};a.onpause=function(){tp.innerHTML=ICL;tp.setAttribute('aria-label','再生')};
  a.ontimeupdate=function(){if(!TR.marks||a.muted)return;var j=0;for(var k=0;k<TR.marks.length;k++){if(TR.marks[k]<=a.currentTime+.1)j=k;else break}if(j!==TR.i){TR.i=j;tourGo(j)}var p=(a.currentTime/(a.duration||1)*100)+'%';bi.style.width=p;be.style.left=p};
  a.onended=function(){a.onended=a.ontimeupdate=null;tp.innerHTML=ICL;setTimeout(function(){if(TR.a===a)tourStop()},1500)};
- tp.innerHTML='…';a.src='media/voice_tour.mp3?v=1';a.muted=true;TR.user=1;a.play().catch(function(){});
- fetch('media/voice_tour.mp3?v=1').then(function(r){return r.blob()}).then(function(b){if(TR.a!==a)return;a.pause();a.src=URL.createObjectURL(b);a.addEventListener('loadedmetadata',function(){a.currentTime=0;a.muted=false;TR.user=1;TR.i=-1;a.play().catch(function(){tp.innerHTML=ICL})},{once:true});a.load()}).catch(function(){a.muted=false})}
+ tp.innerHTML='…';a.src='media/voice_tour.mp3?v=2';a.muted=true;TR.user=1;a.play().catch(function(){});
+ fetch('media/voice_tour.mp3?v=2').then(function(r){return r.blob()}).then(function(b){if(TR.a!==a)return;a.pause();a.src=URL.createObjectURL(b);a.addEventListener('loadedmetadata',function(){a.currentTime=0;a.muted=false;TR.user=1;TR.i=-1;a.play().catch(function(){tp.innerHTML=ICL})},{once:true});a.load()}).catch(function(){a.muted=false})}
 window.tourGo=tourGo;window.tourStop=tourStop;
 if(location.hash==='#tour'){history.replaceState(null,'',location.pathname);setTimeout(tourStart,400)}
 /* ===== スクロールに合わせて描く ===== */
