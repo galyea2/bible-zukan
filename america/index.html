@@ -423,6 +423,53 @@ body.touring .mtpill{display:none}
 .ev .chip.tourhl{background:var(--ox);color:#f8eed6;border-color:var(--ox);transform:translateY(-2px)}
 .chap.tourhl{box-shadow:0 0 0 3px var(--ox),0 20px 40px -20px rgba(60,35,15,.6)}
 @media(max-width:820px){#tourbar .stub{width:62px}#tourbar .stub b{font-size:22px}#tourbar .tt b{font-size:15px}#tourbar .tp{width:42px;height:42px}}
+
+/* ===== 音声ツアー バナー（ChatGPT の汽車の絵） ===== */
+#aboard{position:relative;padding:40px 4vw 30px}
+.abd{position:relative;max-width:1180px;margin:0 auto;aspect-ratio:1536/700;min-height:360px;overflow:hidden;color:#f6e7c4;border:1.5px solid var(--ink);outline:6px double var(--ink);outline-offset:6px;box-shadow:0 30px 60px -28px rgba(40,18,6,.75);background:#2a1a12;cursor:pointer;isolation:isolate}
+.abd .ph{position:absolute;inset:0;z-index:-2;background:url(img/tour_banner.webp?v=1) 50% 62%/cover;transform-origin:70% 50%;animation:abzoom 26s ease-in-out infinite alternate}
+@keyframes abzoom{from{transform:scale(1.02)}to{transform:scale(1.12) translateX(-1.5%)}}
+.abd::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(22,14,30,.82) 0%,rgba(30,18,28,.55) 34%,rgba(30,18,28,0) 58%),linear-gradient(0deg,rgba(20,10,6,.55),transparent 40%)}
+.abd .lamp{position:absolute;left:69.5%;top:calc(50% + (47.6% - 50%) * 1);width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff6c8 0,#ffd77a55 18%,#ffb84a22 40%,transparent 66%);mix-blend-mode:screen;animation:lamp 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes lamp{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
+.abd .grain{position:absolute;inset:0;z-index:0;background:var(--grain);opacity:.35;mix-blend-mode:multiply;pointer-events:none}
+.abd .tx{position:absolute;left:clamp(22px,5%,64px);top:50%;transform:translateY(-50%);width:min(470px,52%);z-index:1}
+.abd .now{display:inline-flex;align-items:center;gap:10px;font-family:'FellSC';font-size:13px;letter-spacing:.32em;color:#f0c46a}
+.abd .now i{width:9px;height:9px;border-radius:50%;background:#ff6a3d;box-shadow:0 0 0 0 #ff6a3d;animation:blink 1.6s infinite}
+@keyframes blink{0%{box-shadow:0 0 0 0 #ff6a3daa}70%{box-shadow:0 0 0 10px #ff6a3d00}100%{box-shadow:0 0 0 0 #ff6a3d00}}
+.abd h2{margin:8px 0 2px;font-family:'Rye';font-weight:400;font-size:clamp(44px,6.2vw,86px);line-height:.95;letter-spacing:.03em;color:#f3d48a;background:linear-gradient(180deg,#fff1c4 0%,#f0c46a 45%,#b77a2c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(3px 3px 0 #5a1e10) drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.abd .rule{display:flex;align-items:center;gap:12px;margin:14px 0 12px;font-family:'FellI';font-size:15px;color:#e8d3a6}
+.abd .rule::before,.abd .rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#e8c27a)}.abd .rule::after{background:linear-gradient(90deg,#e8c27a,transparent)}
+.abd .jp{font-family:'ZA','SM',serif;font-size:clamp(19px,1.9vw,25px);letter-spacing:.12em;line-height:1.6;color:#fff4dc;text-shadow:0 2px 8px rgba(0,0,0,.6);word-break:keep-all}
+.abd .sub{margin-top:8px;font-size:13.5px;line-height:1.9;color:#e8d8b6;text-shadow:0 1px 4px rgba(0,0,0,.7);word-break:keep-all}
+.abd .go{display:flex;align-items:center;gap:18px;margin-top:20px}
+.abd .pb{position:relative;flex:none;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe7a6,#d9a24a 45%,#8a5a1e 100%);box-shadow:0 0 0 3px #2a1a12,0 0 0 5px #e8c27a,0 10px 24px rgba(0,0,0,.55);color:#3a1d0e;transition:transform .3s}
+.abd .pb svg{width:28px;height:28px;margin-left:4px}
+.abd .pb::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #f0c46a;animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.55);opacity:0}}
+.abd:hover .pb{transform:scale(1.08) rotate(-6deg)}
+.abd .stats{display:flex;gap:0;font-family:'FellSC';letter-spacing:.14em;color:#f6e7c4}
+.abd .stats span{padding:2px 14px;border-left:1px solid #e8c27a88;font-size:11px;line-height:1.5;text-align:center}.abd .stats span:first-child{border-left:0;padding-left:0}
+.abd .stats b{display:block;font-family:'Rye';font-weight:400;font-size:22px;letter-spacing:.04em;color:#f0c46a}
+.abd .tk{position:absolute;right:18px;bottom:18px;z-index:1;display:flex;align-items:stretch;transform:rotate(-4deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.abd .tk .s{display:grid;place-items:center;width:30px;background:var(--ox);color:#f8eed6;font-family:'FellSC';font-size:9px;letter-spacing:.2em;writing-mode:vertical-rl;border-radius:4px 0 0 4px}
+.abd .tk .m{padding:6px 14px;background:#f8efd9;color:var(--ink);border:1px solid var(--ink);border-left:2px dashed var(--ink);border-radius:0 4px 4px 0;font-family:'FellSC';font-size:10px;letter-spacing:.18em;line-height:1.5}
+.abd .tk .m b{display:block;font-family:'Rye';font-weight:400;font-size:15px;letter-spacing:.06em;color:var(--ox)}
+.abd:focus-visible{outline-color:var(--ox)}
+@media(max-width:820px){
+ #aboard{padding:26px 14px 20px}
+ .abd{aspect-ratio:auto;min-height:0;outline-width:4px;outline-offset:4px}
+ .abd .ph{position:relative;display:block;height:56vw;z-index:0;background-position:72% 60%}
+ .abd::before{background:linear-gradient(180deg,transparent 0,transparent 40vw,#24160f 56vw)}
+ .abd .lamp{left:61%;top:28vw;width:44vw}
+ .abd .tx{position:relative;left:auto;top:auto;transform:none;width:auto;margin-top:0;padding:16px 20px 24px 24px}
+ .abd .now{text-shadow:0 1px 6px #000}
+ .abd h2{font-size:min(54px,12.6vw);white-space:nowrap}
+ .abd .go{gap:14px}.abd .pb{width:62px;height:62px}
+ .abd .stats span{padding:2px 10px}.abd .stats b{font-size:18px}
+ .abd .tk{top:12px;right:10px;bottom:auto;transform:rotate(3deg) scale(.85);transform-origin:top right}
+}
+@media(prefers-reduced-motion:reduce){.abd .ph,.abd .lamp,.abd .pb::after,.abd .now i{animation:none}}
 </style>
 </head>
 <body>
@@ -453,6 +500,22 @@ body.touring .mtpill{display:none}
  <div class="proc" id="grp"></div>
  <span class="kvhint">人物をえらぶと紹介がひらきます</span>
  <a class="kvdown" href="#intro">scroll</a>
+</section>
+
+<section id="aboard">
+ <div class="abd" data-tour role="button" tabindex="0" aria-label="音声ツアーを始める">
+  <div class="ph" role="img" aria-label="夕暮れの大平原を走る蒸気機関車"></div><div class="lamp"></div><div class="grain"></div>
+  <div class="tx">
+   <span class="now"><i></i>Now Boarding · 音声ツアー</span>
+   <h2>All Aboard!</h2>
+   <div class="rule">The Narrated Journey</div>
+   <p class="jp">汽笛とともに、<wbr>三百年の旅へ。</p>
+   <p class="sub">案内人の声と、<wbr>ギターの「アメイジング・グレイス」に<wbr>のって、<wbr>37の駅をめぐります。<wbr>画面は語りに<wbr>あわせて進みます。</p>
+   <div class="go"><span class="pb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+    <div class="stats"><span><b>37</b>Stations</span><span><b>6</b>Minutes</span><span><b>1607</b>Depart</span></div></div>
+  </div>
+  <div class="tk"><span class="s">ADMIT ONE</span><span class="m">Jamestown → Sapporo<b>No. 1607</b>Valid for one journey</span></div>
+ </div>
 </section>
 
 <section id="intro">
@@ -676,6 +739,7 @@ document.querySelector('#notice button').onclick=function(){document.getElementB
 /* ===== 音声ツアー（All Aboard!） ===== */
 var TR=window.TR={a:null,marks:null,i:-1},TOUR=window.TOUR||[];
 var ICP='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',ICL='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('abd')){e.preventDefault();tourStart()}});
 document.addEventListener('click',function(e){var c=e.target.closest('[data-tour]');if(!c)return;e.preventDefault();document.body.classList.remove('menu');tourStart()});
 function tourClear(){document.querySelectorAll('.tourhl').forEach(function(r){r.classList.remove('tourhl')})}
 function tourStop(){if(TR.a){TR.a.pause();TR.a=null}TR.i=-1;var b=document.getElementById('tourbar');if(b)b.remove();tourClear();document.body.classList.remove('touring')}
@@ -691,15 +755,15 @@ function tourGo(j){var tg=TOUR[j][0],el=null,hl=null,nm='聖書図鑑 第五巻'
  var bar=document.getElementById('tourbar');if(bar){bar.querySelector('.tt b').textContent=nm;bar.querySelector('.stub b').textContent=(j<9?'0':'')+(j+1)}}
 function tourStart(){tourStop();closeP();document.body.classList.add('touring');var bar=document.createElement('div');bar.id='tourbar';bar.setAttribute('role','region');bar.setAttribute('aria-label','音声ツアー');
  bar.innerHTML='<div class="stub"><small>STATION</small><b>01</b><small>of '+TOUR.length+'</small></div><div class="main"><button class="tp" aria-label="一時停止">'+ICP+'</button><div class="tt"><small>All Aboard! · 音声ツアー</small><b>聖書図鑑 第五巻</b><div class="tb"><i></i><em></em></div></div><button class="tx" aria-label="ツアーを終える">×</button></div>';document.body.appendChild(bar);
- var a=new Audio();TR.a=a;TR.user=1;fetch('media/voice_tour.json?v=2').then(function(r){return r.json()}).then(function(m){TR.marks=m});
+ var a=new Audio();TR.a=a;TR.user=1;fetch('media/voice_tour.json?v=3').then(function(r){return r.json()}).then(function(m){TR.marks=m});
  var tp=bar.querySelector('.tp'),bi=bar.querySelector('.tb i'),be=bar.querySelector('.tb em');
  tp.onclick=function(){if(a.paused){if(a.ended)return;TR.user=1;a.play()}else a.pause()};bar.querySelector('.tx').onclick=tourStop;
  bar.querySelector('.tb').onclick=function(ev){if(!a.duration||a.muted)return;var r=this.getBoundingClientRect();a.currentTime=a.duration*Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))};
  a.onplay=function(){if(!TR.user){a.pause();return}TR.user=0;tp.innerHTML=ICP;tp.setAttribute('aria-label','一時停止')};a.onpause=function(){tp.innerHTML=ICL;tp.setAttribute('aria-label','再生')};
  a.ontimeupdate=function(){if(!TR.marks||a.muted)return;var j=0;for(var k=0;k<TR.marks.length;k++){if(TR.marks[k]<=a.currentTime+.1)j=k;else break}if(j!==TR.i){TR.i=j;tourGo(j)}var p=(a.currentTime/(a.duration||1)*100)+'%';bi.style.width=p;be.style.left=p};
  a.onended=function(){a.onended=a.ontimeupdate=null;tp.innerHTML=ICL;setTimeout(function(){if(TR.a===a)tourStop()},1500)};
- tp.innerHTML='…';a.src='media/voice_tour.mp3?v=2';a.muted=true;TR.user=1;a.play().catch(function(){});
- fetch('media/voice_tour.mp3?v=2').then(function(r){return r.blob()}).then(function(b){if(TR.a!==a)return;a.pause();a.src=URL.createObjectURL(b);a.addEventListener('loadedmetadata',function(){a.currentTime=0;a.muted=false;TR.user=1;TR.i=-1;a.play().catch(function(){tp.innerHTML=ICL})},{once:true});a.load()}).catch(function(){a.muted=false})}
+ tp.innerHTML='…';a.src='media/voice_tour.mp3?v=3';a.muted=true;TR.user=1;a.play().catch(function(){});
+ fetch('media/voice_tour.mp3?v=3').then(function(r){return r.blob()}).then(function(b){if(TR.a!==a)return;a.pause();a.src=URL.createObjectURL(b);a.addEventListener('loadedmetadata',function(){a.currentTime=0;a.muted=false;TR.user=1;TR.i=-1;a.play().catch(function(){tp.innerHTML=ICL})},{once:true});a.load()}).catch(function(){a.muted=false})}
 window.tourGo=tourGo;window.tourStop=tourStop;
 if(location.hash==='#tour'){history.replaceState(null,'',location.pathname);setTimeout(tourStart,400)}
 /* ===== スクロールに合わせて描く ===== */
